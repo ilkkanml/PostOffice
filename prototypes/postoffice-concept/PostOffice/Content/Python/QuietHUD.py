@@ -292,7 +292,9 @@ class QuietHUD:
         cue=g.guide.cue
         if cue=='complete' and not g.sale.busy:
             cue=None
-        tip=FollowGuide.cue(g.campaign)
+        if hasattr(g,'coop'):
+            g.coop.hud(self)
+        tip=None if hasattr(g,'coop') else FollowGuide.cue(g.campaign)
         if tip:
             self._lesson(g,tip)
         elif cue and g.sale.state!='quote':

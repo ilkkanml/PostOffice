@@ -20,6 +20,7 @@ from ShiftRoute import Run, put, show, prepare_paper
 G,V,R=u.GameplayStatics,u.Vector,u.Rotator
 CHECK='ShiftTest' in u.SystemLibrary.get_command_line()
 CAMPAIGN='-Campaign' in u.SystemLibrary.get_command_line()
+COOP=CAMPAIGN and '-Coop' in u.SystemLibrary.get_command_line().split()
 FIRST30=CAMPAIGN and '-First30Pilot' in u.SystemLibrary.get_command_line().split()
 VERIFY30=CAMPAIGN and '-First30Verify' in u.SystemLibrary.get_command_line().split()
 CHECK_PRESS=CHECK and '-PressTest' in u.SystemLibrary.get_command_line()
@@ -80,7 +81,7 @@ class Game:
         state=None
         if CAMPAIGN:
             import Campaign
-            if not CHECK or '-RestoreCampaign' in u.SystemLibrary.get_command_line():
+            if not COOP and (not CHECK or '-RestoreCampaign' in u.SystemLibrary.get_command_line()):
                 state=Campaign.S.load(Campaign.PATH)
         self.actors={str(o.tags[1]).lower():o for o in props}
         unlit=u.load_asset('/Game/Night/Stationery/M_ShiftType')
@@ -192,6 +193,9 @@ class Game:
             self.quiet=QuietHUD(self)
             from FocusPickup import FocusPickup
             self.focus_pickup=FocusPickup(self)
+            if COOP:
+                from CoopSession import Session
+                self.coop=Session(self)
             if FIRST30:
                 from FirstShiftStudy import Pilot
                 self.pilot=Pilot(self,Campaign.PATH)
@@ -640,7 +644,11 @@ class Game:
         self.look=point((0,0,0),self.pitch,self.yaw,1,0,0)
         held={n for n,k in self.keys.items() if self.pc.is_input_key_down(k) or self.pc.was_input_key_just_pressed(k)}
         mouse_delta=None
-        if CHECK and CAMPAIGN:
+        if COOP:
+            self.coop.poll(dt)
+            if self.coop.probe:
+                held,mouse_delta=next(self.coop.probe) or (set(),None)
+        elif CHECK and CAMPAIGN:
             import CampaignTest
             held,mouse_delta=CampaignTest.input_for(self)
         elif FIRST30:
@@ -658,6 +666,8 @@ class Game:
             import PressTest
             held,mouse_delta=PressTest.input_for(self)
         handler=self.campaign.control if self.campaign else self.control
+        if COOP:
+            handler=self.coop.control
         hint=handler(dt,held-self.was,held,mouse_delta)
         if self.campaign and self.campaign.page=='pause':
             self.clock-=dt
@@ -678,6 +688,9 @@ class Game:
         if self.furnished and not self.campaign:
             self.simulate(dt*self.speed,p.x,p.y)
         if self.campaign:
+            if COOP:
+                self.coop.draw(dt,hint)
+                return
             if not self.guide.done or self.guide.cue:
                 self.guide.update(self)
             self.campaign.tick(dt)
@@ -798,7 +811,7 @@ def tick(dt):
     except Exception:
         u.log_error('SHIFT '+traceback.format_exc())
         u.unregister_slate_post_tick_callback(HANDLE)
-        if CHECK or FIRST30 or VERIFY30:
+        if COOP or CHECK or FIRST30 or VERIFY30:
             u.SystemLibrary.execute_console_command(S.w if S else w,'Quit')
 
 
