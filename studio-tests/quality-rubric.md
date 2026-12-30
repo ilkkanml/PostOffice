@@ -197,7 +197,7 @@ No category fixes a model. Roles inherit the session unless a supported authoriz
 ### `lead`
 
 **Agents**: lead-programmer, qa-lead, narrative-director, audio-director, game-designer,
-systems-designer, level-designer
+systems-designer, level-designer, blender-lead
 
 | Metric | PASS criteria |
 |---|---|
@@ -209,7 +209,8 @@ systems-designer, level-designer
 **Agents**: gameplay-programmer, ai-programmer, technical-artist, sound-designer,
 engine-programmer, tools-programmer, network-programmer, security-engineer,
 accessibility-specialist, ux-designer, ui-programmer, performance-analyst, prototyper,
-writer, world-builder
+writer, world-builder, blender-modeler, blender-material-artist, blender-animator,
+blender-procedural-artist, blender-pipeline-engineer
 
 | Metric | PASS criteria |
 |---|---|

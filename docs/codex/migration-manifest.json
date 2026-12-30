@@ -918,7 +918,7 @@
       "status": "EQUIVALENT",
       "task": "CGS-26",
       "target": ".agents/docs/agent-roster.md",
-      "target_sha256": "f9b7c2a61b703464736f135d5b18ed856b9901cd30345c84ec7237ab1ebf744d",
+      "target_sha256": "6082a877e3154f6b2bd933252088d39659d401f929036a5cd90650ae0cb6e829",
       "related_targets": []
     },
     {

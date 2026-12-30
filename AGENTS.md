@@ -1,5 +1,23 @@
 # Codex Game Studios
 
+## PostOffice consultation rule
+
+In every session, the main coordinator must consult the relevant specialist agents for every project topic, including questions, suggestions, routine requests and changes of direction. Before giving a substantive answer, recommending a course of action or implementing a change, identify the relevant roles, delegate focused questions to them and review their replies. The owner authorizes this consultation. Include only roles needed for the topic. Reuse replies within the same discussion only while the question, facts and constraints remain unchanged. This rule does not require consulted agents to delegate again.
+
+Briefly attribute each agent's view, including any disagreement. Present the coordinator's assessment and recommendation separately. If a role is unavailable or does not respond, name the missing input and clearly label any in-session fallback. Never attribute an answer to an agent that did not provide it. The project owner makes the final decision. Respect the latest scope and permissions, and wait for the owner's answer on unresolved choices.
+
+## PostOffice revisited decisions
+
+When the owner revisits a topic, reopen the decisions within that scope. Earlier approvals are context for comparison only. Reassess the current goal with the relevant specialists. Remove constraints and acceptance criteria based solely on that earlier approval from the brief, delegated work and tests. Consider different designs, mechanics, controls, animations and feedback as relevant. Apply the owner's latest direction within the authorized task. A review request authorizes review, and an implementation request authorizes the requested changes. A new decision supersedes the earlier one for that scope.
+
+Keep unrelated decisions and any constraints the owner explicitly retains. Before changing agreed behavior outside the reopened topic, explain the proposed change and its impact and obtain the owner's explicit approval. A specialist recommendation alone cannot expand the scope.
+
+## PostOffice Blender workflow
+
+For work that benefits from 3D modeling, posing or animation, use Blender at the outset to study scale, silhouette and, where relevant, motion from the intended camera. Keep concept illustrations distinct from playable assets and verify the chosen implementation in Unreal. Pure 2D tasks do not require a Blender pass.
+
+## Studio instructions
+
 Preserve upstream content and Git history. Work within the user's authorized scope and preserve unrelated edits. User instructions and host permissions govern; prior authorization persists. Before a still-unresolved decision or approval, prepare a reviewable draft and wait for an actual answer. An unanswered required question is not consent. Commit, push, delete and external writes require authorization; modes never supply it.
 
 `project.yaml` is shared configuration. Resolve allowed `project.local.yaml` overrides, shared settings, legacy mirrors, rigor expansion and documented defaults in that order. Invalid enums fall through with diagnostics. Do not seed the six rigor-fronted knobs. Resolve the current engine, specialists, workflow, automation and stage from actual state. Consult `.agents/docs/config-resolution.md`, `workflow-modes.md` and `automation-modes.md` on demand.

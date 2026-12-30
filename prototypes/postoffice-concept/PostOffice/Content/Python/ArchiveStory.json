@@ -1,0 +1,341 @@
+{
+  "source": "design/story-combined.md • Altıncı Satır",
+  "provinces": [
+    "Adana",
+    "Adıyaman",
+    "Afyonkarahisar",
+    "Ağrı",
+    "Amasya",
+    "Ankara",
+    "Antalya",
+    "Artvin",
+    "Aydın",
+    "Balıkesir",
+    "Bilecik",
+    "Bingöl",
+    "Bitlis",
+    "Bolu",
+    "Burdur",
+    "Bursa",
+    "Çanakkale",
+    "Çankırı",
+    "Çorum",
+    "Denizli",
+    "Diyarbakır",
+    "Edirne",
+    "Elazığ",
+    "Erzincan",
+    "Erzurum",
+    "Eskişehir",
+    "Gaziantep",
+    "Giresun",
+    "Gümüşhane",
+    "Hakkâri",
+    "Hatay",
+    "Isparta",
+    "Mersin",
+    "İstanbul",
+    "İzmir",
+    "Kars",
+    "Kastamonu",
+    "Kayseri",
+    "Kırklareli",
+    "Kırşehir",
+    "Kocaeli",
+    "Konya",
+    "Kütahya",
+    "Malatya",
+    "Manisa",
+    "Kahramanmaraş",
+    "Mardin",
+    "Muğla",
+    "Muş",
+    "Nevşehir",
+    "Niğde",
+    "Ordu",
+    "Rize",
+    "Sakarya",
+    "Samsun",
+    "Siirt",
+    "Sinop",
+    "Sivas",
+    "Tekirdağ",
+    "Tokat",
+    "Trabzon",
+    "Tunceli",
+    "Şanlıurfa",
+    "Uşak",
+    "Van",
+    "Yozgat",
+    "Zonguldak",
+    "Aksaray",
+    "Bayburt",
+    "Karaman",
+    "Kırıkkale",
+    "Batman",
+    "Şırnak",
+    "Bartın",
+    "Ardahan",
+    "Iğdır",
+    "Yalova",
+    "Karabük",
+    "Kilis",
+    "Osmaniye",
+    "Düzce"
+  ],
+  "themes": [
+    "Mimari",
+    "Coğrafya",
+    "Bitki",
+    "Zanaat",
+    "Hayvan"
+  ],
+  "wonders": [
+    "Keops Piramidi",
+    "Babil Asma Bahçeleri",
+    "Zeus Heykeli",
+    "Artemis Tapınağı",
+    "Halikarnas Mozolesi",
+    "Rodos Heykeli",
+    "İskenderiye Feneri"
+  ],
+  "words": [
+    "Çuvalları",
+    "gönderdik.",
+    "Bizi",
+    "de",
+    "teslim",
+    "al,",
+    "Gülseren."
+  ],
+  "seals": [
+    37,
+    49,
+    68,
+    73,
+    81,
+    96,
+    104
+  ],
+  "magnifier": [
+    1,
+    1.5,
+    2
+  ],
+  "echoDelay": 1.25,
+  "arrival": [
+    -4830,
+    0,
+    -4,
+    45
+  ],
+  "returnPose": [
+    1420,
+    -1950,
+    -10,
+    -90
+  ],
+  "landmarks": {
+    "desk": [
+      458,
+      188,
+      184
+    ],
+    "poster": [
+      242,
+      177,
+      203
+    ],
+    "print": [
+      531,
+      781,
+      187
+    ],
+    "wire": [
+      901,
+      819,
+      227
+    ],
+    "shutter": [
+      1420,
+      -2098,
+      198
+    ],
+    "bell": [
+      -4737,
+      95,
+      165
+    ],
+    "train": [
+      -5195,
+      -168,
+      177
+    ],
+    "cabinet": [
+      -5537,
+      125,
+      165
+    ]
+  },
+  "rooms": {
+    "print": 6,
+    "wire": 11,
+    "shutter": 14
+  },
+  "hints": {
+    "desk": "Gişe 2’deki yeşil lambaya yaklaş.",
+    "poster": "Gişe 2 ile giriş arasındaki sergi panosuna yaklaş.",
+    "print": "06’da orta sütuna doğru yürü. Dur ve ıslak izi incele.",
+    "wire": "11’de sağ duvar boyunca bakır teli izle.",
+    "shutter": "14’ün sonundaki ahşap kepenge yaklaş.",
+    "bell": "Peronda yeşil camın yanındaki zile yaklaş.",
+    "train": "Raylara doğru ilerle. Açık vagonu bul.",
+    "cabinet": "Peronun ucundaki telefon dolabına yaklaş."
+  },
+  "chapters": [
+    [
+      "Boyun yetmez",
+      "",
+      "Yedi yaşındaydım. Ankara’da yağmur yağıyordu.|“Baba, ne zaman geleceksin?”|“Biri gelip vardiyayı devralmadan çıkamam.”|“Ben gelirim.”|“Senin daha boyun gişedeki zile yetmez,|Gülseren.” O gece köprü yıkıldı.",
+      "Kırk yıl sonra • Müze Arşivi"
+    ],
+    [
+      "Kayıp tutanağı",
+      "",
+      "Yedi çuvalla kayıplara karışan yedi memur.|Afişte soldan ikinci adam babam. Gözlüğündeki|beyaz ipliği ben bağlamıştım. Yedi çuvalın|mühür numarası kayıp tutanağında. Bekçiye|göre o gece tek posta arabası çıkmamış.",
+      "Başvuru dosyamı aç"
+    ],
+    [
+      "Ankara çıkış damgası",
+      "",
+      "Yıllarca boş zarfları bana yollamalarını|istedim. İlk zarf Sivas’tan geldi. Ardından|yüzlerce koli. Müze 14 odayı doldurmuş.|Mektuplar yerine ulaştıysa kanıt burada.|Postanın nasıl çıktığını öğrenirsem müze|o afişin başlığını değiştirecek.",
+      "Gişe 2’nin anahtarını al"
+    ],
+    [
+      "Siyah ahize",
+      "desk",
+      "Duvardaki ahizeye bir yüzük iki kez vurdu.|Ben de düşünürken aynı şeyi yaparım.|“Gece vardiyasına sen mi geldin?”|“Babam hâlâ orada mı?”|“Daha çıkmadı.”",
+      "Ahizeyi kapat. 001–005 şeridini sakla"
+    ],
+    [
+      "Islak makbuz",
+      "desk",
+      "Pirinç zile duvarın ardından ince bir ses|karşılık verdi. Kapının altından ıslak bir|makbuz kaydı. Kırmızı bir ALINDI damgası.|001–005 • Hepsi teslim edilmiş.|Altıncı satır da var. Mürekkebi dağılmış.",
+      "Makbuzu lambanın altına koy"
+    ],
+    [
+      "Kırık çember",
+      "desk",
+      "Babamın çekmecesinden tarih damgası çıktı.|Boş kâğıda bastım. GİŞE 2 yazısının çevresi|sağ alttan kırık. Sivas’ın zarfında da aynı|üçgen eksik. Çıkış tarihi sel gecesi.",
+      "Zarfın arkasını çevir"
+    ],
+    [
+      "İlk delil",
+      "desk",
+      "İki gün sonra Sivas’a ulaşmış.|“Bu mektupta kızımızın ilk fotoğrafı vardı.|Annesi fotoğrafı hâlâ cüzdanında taşır.”|Çekmecede bir liste daha var. Yedi Harika,|yedi adres ve yedi çuvalın mühür numarası.",
+      "Delili dosyaya yerleştir"
+    ],
+    [
+      "Yarım iz",
+      "print",
+      "Soldaki ayak izinde topuğun köşesi yok.|Ayakkabımı çıkarıp yanına koydum.|Geçen kış kopan parça tam bu büyüklükteydi.|İçeri henüz ilk adımımı atmıştım.",
+      "İzi çiz. 11’de süpürgeliğe bak"
+    ],
+    [
+      "Bir vuruş geriden",
+      "wire",
+      "Makine durdu. Ardından bir zarf daha öğütüldü.|Süpürgeliğe ince bakır tel çakılmış.|Bir ucu Gişe 2’de. Öbür ucu eski planda|üstü kırmızı kalemle çizilmiş bir yere gidiyor.",
+      "Planda 14’ün arkasını işaretle"
+    ],
+    [
+      "Yükleme peronu",
+      "shutter",
+      "Kepengin altında aynı tel.|“Çökme tehlikesi nedeniyle kapatılmıştır.”|Tarih selden bir gün sonrası.",
+      "Sürgüyü çek ve perona gir"
+    ],
+    [
+      "İkinci zil",
+      "bell",
+      "Buzlu camın ardından yeşil bir ışık sızıyor.|Gişemin tam arkasına çıkmışım. İlk gece|duyduğum ince sesin kaynağı burada.",
+      "Bakır teli çek"
+    ],
+    [
+      "Fotoğrafı kim çekti?",
+      "train",
+      "Suyun üstündeki son basamak, pencere,|duvardaki çatlak... Fotoğrafın afişten|kesilen kenarında demir bir tutamak var.|Üç çizgiyi aynı hizaya getirmeliyim.",
+      "Fotoğrafı açık vagona doğru kaldır"
+    ],
+    [
+      "Karbon kopya",
+      "cabinet",
+      "Fotoğraf yük vagonunun kapısından çekilmiş.|Telefon dolabının arkasında muşamba bir paket.|“Gişe 2’deki arkadaşa.” Peron kapatıldıktan|üç gün sonra bırakılmış. Kondüktörün imzası.|Sevk kopyasındaki vagon fotoğraftakiyle aynı.",
+      "Paketi aç"
+    ],
+    [
+      "Beyaz iplik",
+      "cabinet",
+      "“Son çuvalı kaldırırken gözlüğünü vermiştin.|Tren kalkınca cebimde buldum. Seslendim ama|duymadın. Yediniz de içeri giriyordunuz.”|Sapında benim bağladığım beyaz iplik var.",
+      "Gözlüğü ve sevk kopyasını sakla"
+    ],
+    [
+      "Yedi mühür",
+      "poster",
+      "Kondüktörün kaydı ile kayıp tutanağını|ışığın altına koydum. Yedi satır, yedi çuval.|Çuval mühürlerini karşılaştırmalıyım.",
+      "İki kaydı satır satır karşılaştır"
+    ],
+    [
+      "Köprü yıkıldığında postayı yetiştirenler",
+      "poster",
+      "Yedi çuval da kondüktöre teslim edilmiş.|Yedi memur suçsuz. Babam o gece işini bitirmiş.|Peki içeri döndükten sonra neden eve gelmedi?",
+      "Düzeltmeyi mühürle"
+    ],
+    [
+      "Siyah kaplı defter",
+      "bell",
+      "Zili çıkardığımda dar bir raf göründü.|“Gece Vardiyası Devir Defteri.”|Gişedeki zil çalıyor.|Elimdeki zil cevap veriyor.",
+      "Defteri ve zili al"
+    ],
+    [
+      "Yedi memur",
+      "desk",
+      "Yedi kişinin ceketlerinden su damlıyor.|Soldan ikinci adam beni seçmeye çalışıyor.|Şimdi benden genç.|Gözlüğü burnuna yerleştiriyorum.|“Gülseren?”",
+      "Devir defterinin son sayfasını aç"
+    ],
+    [
+      "Vardiya devri",
+      "desk",
+      "Yedi ismin altında boş bir kutu.|“Vardiyayı teslim alan”|O satıra kırk yıldır kimse dokunmamış.|İmza atabilirim. Zile basana kadar vaktim var.",
+      "Gülseren Kaya olarak imzala"
+    ],
+    [
+      "Yetişiyorum artık, baba",
+      "desk",
+      "Zil bir adım ötede. Ona uzanabilmek için|parmak uçlarımda yükseldiğim günler geliyor|aklıma. Bu gece ilk kez sabahı göreceğiz.",
+      "Zile bas ve vardiyayı devral"
+    ],
+    [
+      "Limon şekeri",
+      "",
+      "“Vardiyayı devraldım.”|Yedi çift ıslak ayakkabı koridordan geçti.|En son babam çıktı. Her sabah getirdiği|limon şekerini avucuma koydu.|Gün burada ağarırken makbuzun kenarı kuruyor.",
+      "Altıncı satırı oku"
+    ],
+    [
+      "Altıncı satır",
+      "",
+      "6 • Gülseren Kaya • 1 adet gece memuru|Varış yeri • Ankara Merkez, Gişe 2|Varış zamanı • İlk vardiyasının başladığı gece|Adımın yanındaki damga yeri hâlâ boş.|Arkamdaki posta gözünden bir tık duyuluyor.",
+      "Posta gözünün içinden bak"
+    ],
+    [
+      "Teslim edildi",
+      "",
+      "Yukarıdan masamı görüyorum. İçeri ben giriyorum.|Yüzüğüm ahizeye iki kere vuruyor.|“Gece vardiyasına sen mi geldin?”|“Babam hâlâ orada mı?”|Avucumda şekerin kâğıdı hışırdıyor.|“Daha çıkmadı.”",
+      "Makbuzu al • TESLİM EDİLDİ"
+    ],
+    [
+      "Gün doğumu",
+      "",
+      "Kayıp tutanağı düzeltildi.|Vardiya teslim edildi.|Postanede kalıp albümü tamamlayabilirim.",
+      "Dosyayı kapat"
+    ]
+  ]
+}

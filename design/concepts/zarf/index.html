@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altıncı Satır · Zarf tasarımları</title>
+<style>
+:root{color-scheme:dark;--ink:#f4e9d0;--muted:#b6c3b9;--gold:#e5b56f;--line:#42544d}
+*{box-sizing:border-box}
+body{margin:0;background:#101c1b;color:var(--ink);font:16px/1.5 "Segoe UI",sans-serif}
+main{width:min(1560px,91%);margin:0 auto;padding:clamp(24px,6vh,74px) 0}
+header,.row,footer,.tools{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header,footer{border-bottom:1px solid var(--line);padding:0 0 20px}
+.kicker,.num{font:600 12px/1.5 "Segoe UI",sans-serif;letter-spacing:.17em;color:var(--gold)}
+.num{font:15px Consolas,monospace;letter-spacing:.04em}
+h1,h2,p{margin:0}h1,h2{font:normal 1em/1.15 Georgia,serif}
+h1{font-size:clamp(40px,5vw,76px);letter-spacing:-.04em}
+h2{font-size:clamp(23px,2.1vw,33px);letter-spacing:-.02em}
+.row{margin:clamp(30px,6vh,66px) 0 36px;align-items:flex-end}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,52px)}
+article{display:flex;flex-direction:column;gap:14px}
+.label{display:flex;align-items:baseline;gap:12px;margin-top:10px}
+p,footer{color:var(--muted);font-size:15px}footer{margin-top:46px;border:0;border-top:1px solid var(--line);padding-top:18px}
+button{background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
+.paper{aspect-ratio:31/18;position:relative;display:block;width:100%;isolation:isolate;box-shadow:0 10px 22px #0006;cursor:zoom-in}
+button.paper:hover{outline:1px solid var(--gold);outline-offset:5px}
+.paper img{width:100%;height:100%;display:block}
+.stamp{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(1px 2px 1px #3d170f6b)}
+.stamp i{position:absolute;display:block}
+body.bare .stamp{display:none}
+.toggle{display:flex;align-items:center;gap:13px;padding:8px 0;font-size:16px;font-weight:500}
+.toggle:after{content:"";width:40px;height:22px;border-radius:14px;background:radial-gradient(circle at 11px 11px,#ddd 0 7px,transparent 8px),#40514d}
+.toggle[aria-checked=true]:after{background:radial-gradient(circle at 29px 11px,#15201f 0 7px,transparent 8px),var(--gold)}
+.tools button:not(.toggle),a{color:var(--gold);text-underline-offset:5px}
+dialog{background:#101c1b;color:inherit;width:min(94vw,1200px);max-height:97dvh;border:1px solid var(--line);padding:clamp(16px,2vw,30px)}
+dialog::backdrop{background:#040907ec}
+dialog .paper{width:min(100%,112vh);margin:24px auto;cursor:default}
+dialog .tools{justify-content:center;gap:24px}
+dialog h2{font-size:25px}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:42px}main{width:min(92%,610px)}.row{margin:24px 0}article{gap:8px}.tools{font-size:14px}dialog .tools{gap:13px}.kicker{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+  <header><span class="kicker">POSTOFFICE &nbsp; / &nbsp; ALTINCI SATIR</span><span class="num">31 × 18 cm</span></header>
+  <div class="row"><h1>Zarf tasarımları</h1><button class="toggle" role="switch" aria-checked="true">Pulu göster</button></div>
+  <section class="grid" aria-label="Ankara çıkışlı mektuplar">
+    <article>
+      <button class="paper" aria-label="Hava postasını büyüt"><img src="01-hava-postasi.png" alt="Bergama’ya gönderilen, kırmızı ve lacivert şeritli hava postası zarfı"></button>
+      <div class="label"><span class="num">01</span><h2>Hava postası</h2></div>
+      <p>İzmir’e giden aile mektubu. Krem kâğıtta lacivert dolmakalem ve soluk bir uçak baskısı.</p>
+    </article>
+    <article>
+      <button class="paper" aria-label="Resmî yazışmayı büyüt"><img src="02-resmi-yazi.png" alt="Ankara Gar Amirliğinden Eskişehir’e giden kraft zarf"></button>
+      <div class="label"><span class="num">02</span><h2>Resmî yazışma</h2></div>
+      <p>Ankara Gar Amirliği’nden Eskişehir’e. Kraft kâğıtta daktilo harfleri ve mor taahhüt damgası.</p>
+    </article>
+    <article>
+      <button class="paper" aria-label="Su izli zarfı büyüt"><img src="03-su-izi.png" alt="Ünye’ye yazılmış, köşesi su lekeli mavi zarf"></button>
+      <div class="label"><span class="num">03</span><h2>Su izi</h2></div>
+      <p>Ünye’deki Leyla’ya. Mavi kâğıdın köşesinde kurumuş su izi, üstünde birbirine karışan iki damga.</p>
+    </article>
+  </section>
+  <footer><span>Yakından incelemek için bir zarfa tıkla. Pul üç zarfta da aynı konumda.</span><a href="uretim.md">Tasarım notları</a></footer>
+</main>
+<dialog aria-labelledby="detail">
+  <header><h2 id="detail" aria-live="polite"></h2><button id="close" autofocus>Kapat &nbsp; ×</button></header>
+  <div class="paper"><img id="large" alt=""></div>
+  <div class="tools"><button id="prev">← Önceki</button><button class="toggle" role="switch" aria-checked="true">Pulu göster</button><button id="next">Sonraki →</button></div>
+</dialog>
+<script>
+// Static placement proof. Match StampPeel.PIECES in centimetres without baking ink into the artwork.
+function stampLayer(){
+  const layer=document.createElement('span')
+  layer.className='stamp'
+  layer.setAttribute('aria-hidden','true')
+  function ink(x,y,h,w,color){
+    const strip=document.createElement('i')
+    Object.assign(strip.style,{top:(9-x-h/2)/18*100+'%',left:(15.5+y-w/2)/31*100+'%',
+      width:w/31*100+'%',height:h/18*100+'%',background:'#'+color})
+    layer.appendChild(strip)
+  }
+  for(let i=0;i<12;i++){
+    const x=6.75-.45*i
+    ink(x,10.6,.456,i%2?4.81:5.15,'FFFAE4')
+    if(!i||i===11)continue
+    ink(x,10.6,.458,4.34,'B63228')
+    if(i<=6)ink(x,10.8,.459,[.85,1.52,1.86,1.86,1.52,.85][i-1],'FBC34F')
+    if(i===8||i===9)ink(x,10.6,.452,i===8?3.12:1.8,'FFF0C9')
+  }
+  ink(6.9,10.6,.3,4.8,'FCD97B')
+  return layer
+}
+const dialog=document.querySelector('dialog'),main=document.querySelector('#large')
+const buttons=[...document.querySelectorAll('button.paper')],toggles=document.querySelectorAll('.toggle')
+let current=0
+document.querySelectorAll('.paper').forEach(el=>el.appendChild(stampLayer()))
+toggles.forEach(b=>b.onclick=()=>{
+  const visible=!document.body.classList.toggle('bare')
+  toggles.forEach(t=>t.setAttribute('aria-checked',String(visible)))
+})
+function select(i){
+  current=(i+buttons.length)%buttons.length
+  const card=buttons[current].parentElement,img=card.querySelector('img')
+  main.src=img.src
+  main.alt=img.alt
+  document.querySelector('#detail').textContent=card.querySelector('h2').textContent
+}
+buttons.forEach((b,i)=>b.onclick=()=>{select(i);dialog.showModal()})
+document.querySelector('#close').onclick=()=>dialog.close()
+document.querySelector('#prev').onclick=()=>select(current-1)
+document.querySelector('#next').onclick=()=>select(current+1)
+dialog.onkeydown=e=>{
+  if(e.key==='ArrowLeft')select(current-1)
+  if(e.key==='ArrowRight')select(current+1)
+}
+</script>
+</body>
+</html>

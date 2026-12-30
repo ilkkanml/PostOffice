@@ -1,0 +1,64 @@
+:root{color-scheme:dark;--text:#f5e7c5;--gold:#e8bb75;--soft:#b6c5c4;--rule:#b0c4ba38;--glint:43%;--angle:117deg}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--text);font:16px/1.48 "Segoe UI",sans-serif;min-height:100vh;
+ background:radial-gradient(80% 65% at 50% 38%,#1640487f,transparent),repeating-linear-gradient(120deg,#87b3ac04 0 1px,transparent 1px 4px),#08181d}
+main{width:min(1320px,90%);margin:auto;padding:24px 0}
+button,select,input{color:inherit;font:inherit;cursor:pointer;accent-color:#edc278}
+button{background:none;border:0;padding:6px 0}
+a{color:var(--gold);text-underline-offset:4px}
+button:hover{color:#fff}
+:focus-visible{outline:2px solid #ffe2a2;outline-offset:5px}
+header,nav,.heading,#province,.light-controls,.light-controls label,footer,.top,.foot{display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header,footer,.top{padding:0 0 16px;border-bottom:1px solid var(--rule)}
+.brand,.small,#count,#index{font-size:12px;letter-spacing:.155em;font-weight:600;color:var(--gold)}
+.brand span{margin:0 12px}
+nav{gap:28px}
+nav button{color:var(--soft);font-size:15px;border-bottom:2px solid transparent}
+nav button[aria-pressed=true]{color:var(--text);border-color:var(--gold)}
+.heading{padding:clamp(24px,4vh,52px) 0;align-items:flex-end}
+h1{font:400 clamp(34px,3.6vw,60px)/1.13 Georgia,serif;letter-spacing:-.035em;margin:8px 0 0}
+.light-controls,.light-controls label{font-size:14px;color:var(--soft);gap:14px}
+.switch{display:flex;gap:10px;align-items:center}
+.switch:before{content:"";width:34px;height:19px;border-radius:30px;background:radial-gradient(circle at 10px 50%,#eee 0 5.5px,transparent 6.5px),#52636a}
+.switch[aria-pressed=true]:before{background:radial-gradient(circle at 24px 50%,#0a202b 0 5.5px,transparent 6.5px),linear-gradient(110deg,#d4a6ff,#89eee8,#ffe6b5)}
+input{margin:0;width:clamp(100px,10vw,156px)}
+select{background:#142e31;border:1px solid #8e937570;padding:8px 14px;border-radius:4px}
+#province button{font-size:24px;color:var(--gold);padding:3px 8px}
+#sheet{--gap:clamp(18px,2.3vw,42px);display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);max-width:min(100%,max(950px,130vh));margin:0 auto}
+.tile{flex:0 0 calc((100% - 3 * var(--gap))/4);padding:0;cursor:zoom-in;filter:drop-shadow(2px 8px 10px #0007);position:relative}
+.tile:hover{filter:drop-shadow(0 0 14px #8ae9de45)}
+.paper{display:block;width:100%;position:relative;container-type:inline-size;user-select:none;aspect-ratio:1/1.07;
+ background:repeating-linear-gradient(66deg,#6e592007 0 1px,transparent 1px 3px),linear-gradient(120deg,#eee1c4,#fff6de 48%,#decead);
+ mask:radial-gradient(circle at center top,transparent 0 25%,black 30%) top left/5% 2.4% repeat-x,
+ radial-gradient(circle at center bottom,transparent 0 25%,black 30%) bottom left/5% 2.4% repeat-x,
+ radial-gradient(circle at left center,transparent 0 25%,black 30%) top left/2.4% 5% repeat-y,
+ radial-gradient(circle at right center,transparent 0 25%,black 30%) top right/2.4% 5% repeat-y,
+ linear-gradient(black 0 0) center/95.4% 95.4% no-repeat}
+.print{background:var(--ink);position:absolute;inset:5.5% 5.8%;display:flex;flex-direction:column;align-items:stretch;padding:0 2%;
+ box-shadow:inset 0 0 0 .55cqw var(--ink),inset 0 0 0 .8cqw #f4d9a5}
+.legend,.title{color:#f8e7c3;display:flex;align-items:center;justify-content:space-between;gap:2%;height:12%;font:600 4.35cqw Georgia,serif;letter-spacing:.12em;white-space:nowrap}
+.legend{padding:0 2%;font-size:4.2cqw}
+.legend b{font:500 4.5cqw Georgia,serif;letter-spacing:0}
+.title{justify-content:center;height:13%;letter-spacing:.035em;font-size:var(--letters);text-transform:uppercase}
+.engraving{position:relative;height:75%;overflow:hidden;isolation:isolate;background:#f6e7c6;box-shadow:0 0 0 .3cqw #dbc89f}
+.art{position:absolute;inset:-1.5% -1%;background-repeat:no-repeat;background-size:var(--size) var(--size);background-position:var(--coord)}
+.foil .engraving{touch-action:pan-y}
+.foil .engraving:before,.foil .engraving:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1}
+.foil .engraving:before{mix-blend-mode:color-dodge;background:repeating-linear-gradient(var(--angle),#8480ff70 0%,#4fe9ff80 9%,#fae58291 18%,#fb9fdb70 27%,#8084ff70 36%);background-size:280% 180%;background-position:var(--glint) 50%;opacity:.56}
+.foil .engraving:after{mix-blend-mode:screen;opacity:.74;background:
+ linear-gradient(var(--angle),transparent calc(var(--glint) - 24%),#9162ff33 calc(var(--glint) - 13%),#55eafc66 calc(var(--glint) - 6%),#ffebaa88 var(--glint),#fb76eb42 calc(var(--glint) + 7%),transparent calc(var(--glint) + 22%)),
+ repeating-linear-gradient(122deg,transparent 0 2px,#eaffff21 2px 3px)}
+.matte .foil .engraving:before,.matte .foil .engraving:after{display:none}
+footer,.foot{border:0;border-top:1px solid var(--rule);margin-top:30px;padding:16px 0 0;color:var(--soft);font-size:14px}
+p{margin:0}details{margin-top:20px;color:var(--soft);max-width:82ch;font-size:14px}summary{cursor:pointer}details p{margin:14px 0}
+dialog{background:#0b2026;color:inherit;border:1px solid #746445;padding:18px 24px;width:min(96vw,640px);max-height:98dvh}
+dialog::backdrop{background:#01090ce8}
+.top,.foot{padding:0;border:0;margin:0}
+.top button,.foot button{color:var(--gold)}
+#large{max-width:min(100%,65vh);margin:14px auto;filter:drop-shadow(1px 4px 8px #0006)}
+dialog .light-controls{justify-content:center;margin-bottom:12px}
+@media(min-width:960px){#sheet.cities{max-width:min(100%,940px)}#sheet.cities .tile{flex-basis:calc((100% - 2 * var(--gap))/3)}}
+@media(max-width:959px){main{width:92%}nav{gap:14px}.tile{flex-basis:calc((100% - 2 * var(--gap))/3)}}
+@media(max-width:640px){main{padding:16px 0}.tile{flex-basis:calc((100% - var(--gap))/2)}#sheet{--gap:13px}header,nav{justify-content:center}nav{gap:20px}nav button{font-size:14px}.heading{gap:12px;padding:22px 0}.light-controls,.light-controls label{gap:9px}dialog{padding:12px}#province{width:100%}footer{gap:6px}.brand{font-size:11px}}
+@media(max-width:370px){.light-controls,.light-controls label{gap:6px;font-size:13px}input{width:72px}nav{gap:10px}}

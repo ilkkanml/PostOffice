@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PostOffice · Eski vardiya hesabı</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1c3832;--green:#164e42;--rust:#a1391f;--paper:#faf8f0;--rule:#d6d6c6;--muted:#50645c}
+body{margin:0;background:#edece2;color:var(--ink);font:16px/1.48 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto;padding:24px}header{padding:25px 28px;background:var(--ink);color:var(--paper);border-radius:12px;position:relative}
+h1,h2,p{margin:0}h1,h2,.num{font-family:Georgia,serif;font-weight:500;letter-spacing:-.025em}
+h1{font-size:clamp(31px,4vw,48px)}h2{font-size:27px;margin-bottom:9px}p{max-width:78ch}button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}select,button.action{border:1px solid #80948a;background:var(--paper);border-radius:6px;min-height:41px;padding:6px 10px}
+button:hover{background:#e4ebdf}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c56022;outline-offset:3px}input{accent-color:var(--green);max-width:100%}
+.small,.muted{font-size:14px;color:var(--muted)}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}header .eyebrow{color:#dbce9f}
+.flex{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.badge{border:1px dashed #ded8a2;padding:8px 14px;border-radius:5px;letter-spacing:.11em;font-weight:600;transform:rotate(-3deg);font-size:13px}
+.card,.stats>div{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:21px;min-width:0}
+.controls,.stats,.work{display:grid;gap:14px;margin:14px 0}.controls,.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.work{grid-template-columns:minmax(0,1.13fr) minmax(0,1fr)}
+.controls label{font-size:14px;font-weight:600;display:flex;gap:6px;flex-direction:column;justify-content:space-between;min-width:0}.controls input{width:100%;height:25px;margin:7px 0}
+.stats>div{padding:14px 18px}.num{font-size:clamp(26px,3vw,36px);display:block;line-height:1.3}.note{border-left:3px solid #b95c39;padding-left:12px;font-size:14px;margin-top:14px}
+.chart{height:205px;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;margin:12px 0;background:repeating-linear-gradient(to top,transparent 0,transparent 49px,#e6e3d7 50px)}
+.chart button{background:none;border:0;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:12px;min-width:0}
+.chart i{display:block;width:76%;border-radius:4px 4px 0 0;background:#458073;min-height:3px}.chart button:hover i{background:#26634f}
+.chart button[aria-pressed=true]{font-weight:700;color:var(--rust)}.chart button[aria-pressed=true] i{background:var(--rust)}
+.step{padding:10px 0;border-top:1px dashed #c6c8b7}.step strong{font-size:15px}.step p{font-size:14px;margin:3px 0}.step span{font-size:13px;color:#53665f}.step b{color:var(--rust);white-space:nowrap}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap;text-align:right}
+th,td{padding:9px;border-bottom:1px solid var(--rule)}th{font-size:13px;color:var(--muted)}td:first-child,th:first-child{text-align:left}
+td button{border:1px solid #abb7a9;background:transparent;border-radius:4px;min-width:42px;padding:5px;font-weight:600}tr.chosen{background:#e1ebdc}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600}details p{margin-top:10px}
+footer{padding:20px 2px;font-size:14px;color:#51655e}a{color:var(--green)}.alert{color:var(--rust)}
+@media(max-width:900px){.controls,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.work{grid-template-columns:1fr}}
+@media(max-width:560px){body{font-size:15px}main{padding:10px}header,.card{padding:15px}.chart{gap:2px}.chart button{font-size:10px}.controls{grid-template-columns:1fr}.badge{display:none}.stats>div{padding:11px}.num{font-size:24px}.small{font-size:13px}.stats,.controls,.work{gap:8px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="flex"><div><div class="eyebrow">PostOffice &nbsp; / &nbsp; Altıncı Satır</div><h1>Eski vardiya hesabı</h1></div><div class="badge">01 — 14 &nbsp; · &nbsp; ARŞİV</div></div>
+<p><strong>Arşiv · Oda başına 10 pul.</strong> Bu hesap 81 il ve 405 pulluk güncel koleksiyon için geçerli değildir. <a style="color:inherit" href="../game-brief.md">Güncel oyun özeti</a></p>
+</header>
+<div class="card controls">
+<label>İlerleme<select id="route"><option value="all">Tam temizlik</option><option value="door">Ekipman ve anahtar</option><option value="plus">Yeni tur · tam donanım</option></select></label>
+<label>İlk 5 parayla<select id="first"><option value="check">Pul kontrol cihazı</option><option value="tray">Taşıma tepsisi</option></select></label>
+<label><span>Hat verimi &nbsp; <output id="effOut"></output></span><input id="eff" type="range" min="50" max="100" value="85" step="5"></label>
+<label><span>Oda başına keşif &nbsp; <output id="extraOut"></output></span><input id="extra" type="range" min="0" max="8" value="3"></label>
+<label>İlk üç odanın her birinde<select id="loss"><option value="0">Tüm pulları kontrol et</option><option value="1">1 koleksiyon pulunu kaçır</option><option value="5">5 koleksiyon pulunu kaçır</option><option value="10">Kontrolsüz sat</option></select></label>
+<label>Harika pullarının dağılımı<select id="mask"></select></label>
+<div class="small" style="align-self:center" id="places"></div><button id="reset" class="action">Varsayılana dön</button>
+</div>
+<section class="stats" id="stats" aria-live="polite"></section>
+<div class="work">
+<section class="card">
+<div class="eyebrow">Oda başına dakika</div>
+<h2>Turun temposu</h2>
+<p class="small">Bir sütun seçerek o odanın alışveriş sırasını incele.</p>
+<div class="chart" id="chart"></div>
+<p id="pace" class="note"></p>
+</section>
+<section class="card" id="shop" aria-live="polite"></section>
+</div>
+<section class="card">
+<div class="flex"><h2>14 odanın hesabı</h2><button class="action" id="csv">Tabloyu indir · CSV</button></div>
+<p class="small">Para birimi tek. Anahtar bedeli bir sonraki kapıya aittir. Gelir ve bakiye hesapları işlenen zarflara göre değişir.</p>
+<div class="scroll"><table><thead><tr><th>Oda</th><th>İşlenen / stok</th><th>Gelir</th><th>Makine</th><th>Anahtar</th><th>Bakiye</th><th>Albüm</th><th>Harika</th><th>Zarf/sn¹</th><th>Dakika</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="book" class="note"></p>
+<p class="small" style="margin-top:12px">¹ Odadan çıkarken ulaşılan toplam tepe hız. Odaya bu hızla girilmez. Hesap, her alımın yapılabildiği zarfı dikkate alır.</p>
+</section>
+<details class="card"><summary>Hesap yöntemini ve varsayımları göster</summary>
+<p>Her normal pul ve kontrolsüz satılan her koleksiyon pulu 1 para getirir. Korumalı pul ile albüme giren pul gelir getirmez. İlk on zarf sıradandır. Hesapta 10 koleksiyon pulu kalan işin onda birlik dilimlerinin sonunda yer alır.</p>
+<p>İlk altı Harika pulu için 02–03 ile 12–13 arasındaki altı çiftten birer oda seçilir. Sonuncusu 14’tedir. Karşılaştırmada bu yedi pul, seçilen odalardaki işin sırasıyla yaklaşık %33, %57, %87, %41, %94, %72 ve %85’inde çıkar. Bunlar deneme konumlarıdır.</p>
+<p>Listelenen sıradaki makine, güvenle ödenebildiği ilk anda alınır. Satış adedi ve cüzdan ayrı tutulur. Henüz satılmamış normal pullardan gelecek en düşük tahmini gelir, oda stokundan 11 ve o odadaki ücretli satış sayısı çıkarılarak bulunur. Sonuç eksiye düşerse sıfır kullanılır. Alışveriş sonrası para ile bu tutarın toplamı anahtara yetmelidir.</p>
+<p>Her zarfın süresi, işlem anındaki toplam tepe hız ile verim çarpımının tersidir. Keşif süresi her odaya bir kez eklenir. Hat çalışırken yapılan işler iki kez sayılmaz. Yeni tur örneği bütün yükseltmelerin kazanılmış olduğunu varsayar. Gerçekte sadece satın alınanlar taşınır.</p>
+<p>“Ekipman ve anahtar” rotası odadaki önerilen alışverişler tamamlanıp anahtar alınabildiğinde ilerler. 14. odayı bütünüyle işler. Geri dönmez. Tam temizlik ve yeni tur rotaları her zarfı işler.</p>
+</details>
+<footer><a href="makine-ekonomisi.md">Tasarım notları</a> &nbsp; · &nbsp; <a href="../game-brief.md">Oyun özeti</a> &nbsp; · &nbsp; İlk denge modeli</footer>
+</main>
+<script>
+"use strict";
+const rooms=[
+ [
+  144,
+  "İlk beş zarfı elde işle. İlk kazancı kontrol veya daha az yürüme için kullan.",
+  [
+   [
+    "Pul kontrol cihazı",
+    5,
+    0.125,
+    "Pulu elle okut. Özel pul albüme, sıradan pul satışa gider."
+   ],
+   [
+    "Taşıma tepsisi",
+    5,
+    0.22,
+    "Birer birer aldığın üç zarfı birlikte taşı."
+   ],
+   [
+    "El merdanesi",
+    15,
+    0.29,
+    "Tek çekişle bir pul sök. Boş zarfı hâlâ sen götürürsün."
+   ],
+   [
+    "Yaylı kıskaç",
+    35,
+    0.36,
+    "İstifin üstünden tepsideki boş yer kadar, en fazla üç zarf çek."
+   ]
+  ]
+ ],
+ [
+  360,
+  "Ayırıcıyı zemine kur. Hangi iki istif arasına yerleştireceğini seç.",
+  [
+   [
+    "Ayaklı pul ayırıcı",
+    60,
+    0.55,
+    "Üçlü grubu merdaneye ver. Pullar yan tepsiye, boş zarflar sepete çıkar."
+   ],
+   [
+    "Yedek besleme kaseti",
+    50,
+    0.72,
+    "Çalışan kaseti durdurmadan diğerini doldur."
+   ],
+   [
+    "Çıkarılabilir sepet",
+    65,
+    0.85,
+    "On iki boş zarfı tek seferde öğütücüye dök."
+   ]
+  ]
+ ],
+ [
+  720,
+  "Boş zarfı elle taşıma işini bitir. Yürüyüş yolunu açık bırak.",
+  [
+   [
+    "Kısa konveyör",
+    130,
+    1.1,
+    "Ayırıcıdan öğütücüye yalnızca boş zarfları taşı."
+   ],
+   [
+    "Toplu kontrol haznesi",
+    120,
+    1.32,
+    "Bir kol hareketiyle 12 pulu sırayla incele."
+   ],
+   [
+    "Geniş öğütücü ağzı",
+    110,
+    1.55,
+    "Yığılmayı azalt. Öğütücüye iki sıra kâğıt girer."
+   ]
+  ]
+ ],
+ [
+  1440,
+  "Kontrol kuyruğunu izle. Otomatik kontrolü bağlayıp albümü güvene al.",
+  [
+   [
+    "Otomatik kontrol başlığı",
+    340,
+    2.1,
+    "İlk okuyucuyu hatta bağla. Kuyruk dolarsa hat bekler."
+   ],
+   [
+    "Satış çekmecesi",
+    360,
+    2.6,
+    "Onaylanan sıradan pulları toplu sat. Özel pul satış kanalına giremez."
+   ]
+  ]
+ ],
+ [
+  2880,
+  "İstifi seç, kendi çalışan ilk hattını kur. Gişeye geri dönüp makbuzu incele.",
+  [
+   [
+    "Üstten istif besleyici",
+    700,
+    3.3,
+    "Seçilen istiften sırayla besle. İstif değişimini sen yap."
+   ],
+   [
+    "Değişken hızlı motor",
+    800,
+    4.4,
+    "Besleme, ayırma ve çıkış hızlarını birbirine uydur."
+   ]
+  ]
+ ],
+ [
+  4320,
+  "Yakın iki istifi sırala. Kol hareketi kısa olunca hat daha az bekler.",
+  [
+   [
+    "Döner besleme kolu",
+    950,
+    5,
+    "Bir istif bittiğinde yanındaki ikinci istife geç."
+   ],
+   [
+    "Uzatma rayı",
+    1300,
+    6,
+    "Uzak istife, tüm hattı sökmeden eriş."
+   ]
+  ]
+ ],
+ [
+  7200,
+  "Soyma hızını artırıp kontrol kuyruğunun neden büyüdüğünü çöz.",
+  [
+   [
+    "Çift merdane",
+    1500,
+    8,
+    "İki sırayı birlikte soy. Darboğaz okuyucuya geçer."
+   ],
+   [
+    "İkinci okuma başlığı",
+    2200,
+    10,
+    "İki pul sırasını ayrı ayrı denetle."
+   ]
+  ]
+ ],
+ [
+  10800,
+  "İki boş zarf çıkışının çakışmasını gider. Bakır telin geçtiği duvarı aç.",
+  [
+   [
+    "Geniş konveyör",
+    2400,
+    12,
+    "İki şerit hâlinde boş zarf taşı."
+   ],
+   [
+    "Çift milli öğütücü",
+    3300,
+    15,
+    "Biriken boş zarfları kesintisiz işle."
+   ]
+  ]
+ ],
+ [
+  14400,
+  "Birden fazla uzak istifi sıraya al. İkinci hat için zeminde yer aç.",
+  [
+   [
+    "Raylı toplayıcı",
+    3000,
+    18,
+    "Dört istife kadar besleme sırası tanımla."
+   ],
+   [
+    "Senkron tahrik",
+    4600,
+    20,
+    "İlk hattı 20 zarf/sn kapasiteye çıkar."
+   ]
+  ]
+ ],
+ [
+  21600,
+  "İstifleri iki hatta dağıt. Bir hat boşta kalırsa sıradaki desteyi ona bağla.",
+  [
+   [
+    "İkinci hat",
+    6500,
+    25,
+    "Kompakt bir ayırma, kontrol ve öğütme hattını devreye al."
+   ],
+   [
+    "Ayarlanabilir dağıtıcı",
+    4800,
+    30,
+    "İki hattın paylarını değiştirebilirsin."
+   ]
+  ]
+ ],
+ [
+  28800,
+  "Kısa ve uzun istifleri eşleştir. Ortak çıkıştaki beklemeyi kaldır.",
+  [
+   [
+    "Bağımsız çıkış",
+    6800,
+    35,
+    "İkinci hattın bant ve kesicisini ayır."
+   ],
+   [
+    "İkinci tam hat",
+    8300,
+    40,
+    "Besleyici ve okuyucuyu büyüt. İki hat da 20 zarf/sn işler."
+   ]
+  ]
+ ],
+ [
+  36000,
+  "Üçüncü hattı kur. Dar geçitte makineleri yeniden diz ve düzeni kaydet.",
+  [
+   [
+    "Üçüncü hat",
+    10500,
+    45,
+    "Üçüncü istifi ayrı işle."
+   ],
+   [
+    "Taşınabilir hat şasisi",
+    8500,
+    50,
+    "Bağlantıları koruyarak hattı taşı ve yerleşimi yeniden kullan."
+   ]
+  ]
+ ],
+ [
+  43200,
+  "Biriken girişleri izle. Boşalan hatların diğer istiflere yardım etmesini sağla.",
+  [
+   [
+    "Kuyruk sensörleri",
+    9900,
+    55,
+    "Girişte bekleyen desteleri ve boş kapasiteyi göster."
+   ],
+   [
+    "Otomatik dağıtıcı",
+    12800,
+    60,
+    "Yükü üç hat arasında böl. Her hat 20 zarf/sn kapasiteye ulaşır."
+   ]
+  ]
+ ],
+ [
+  57600,
+  "Peron kepenginin önündeki istifleri aç. Son kontroller ve vardiya devri için gişeye dön.",
+  [
+   [
+    "Dördüncü hat",
+    16000,
+    70,
+    "Dördüncü hatta yük aktar. Perona en yakın istife öncelik ver."
+   ],
+   [
+    "Merkezî kumanda",
+    22000,
+    80,
+    "Dört hattı birlikte yönet. Yeni turda da bu kapasiteyi kullan."
+   ]
+  ]
+ ]
+];
+const keyFor=(i,n)=>i===13?0:10*Math.round((n-11)*.04);
+const cashLimit=(wallet,n,sale,key)=>Math.max(0,Math.min(wallet,wallet+Math.max(0,n-11-sale)-key));
+function simulate({route='all',eff=85,extra=180,mask=21,loss=0,firstTray=false}={}){
+  const plus=route==='plus', bare=route==='bare',leave=route==='door'||bare;
+  let wallet=0,rate=plus?80:.125;
+  return rooms.map(([n,task,products],i)=>{
+    const wonder=+(i===13 || (i>=1 && i<=12 && ((i-1)%2===((mask>>Math.floor((i-1)/2))&1))));
+    const key=keyFor(i,n), start=wallet, order=products.slice();
+    if(!i&&firstTray)[order[0],order[1]]=[order[1],order[0]];
+    const missed=bare?10:plus||i>=3?0:loss;
+    const milestones=[],cost=plus||bare?0:products.reduce((x,p)=>x+p[1],0);
+    let sold=0, kept=0, protectedCount=0, seconds=0, done=0, spent=0;
+    const buy=()=>{
+      while(!plus&&!bare&&milestones.length<order.length){
+        const [product,fee,updated]=order[milestones.length];
+        if(cashLimit(wallet,n,sold,key)<fee) break;
+        wallet-=fee;spent+=fee;rate=Math.max(rate,updated);
+        milestones.push({product,after:done,rate,fee});
+      }
+    };
+    buy();
+    while(done<n){
+      if(leave&&i<13&&spent===cost&&wallet>=key) break;
+      seconds+=1/rate;done++;
+      if(wonder&&done===Math.floor(n*[.33,.57,.87,.41,.94,.72,.85][Math.floor((i-1)/2)])){protectedCount++;continue;}
+      const pos=done-(!i?10:0), size=n-(!i?10:0);
+      if(pos>0&&Math.floor(pos*10/size)!==Math.floor((pos-1)*10/size)&&Math.floor(pos*10/size)>missed){kept++;continue;}
+      ++wallet;++sold;
+      buy();
+    }
+    if(wallet<key||spent!==cost)throw Error('Alım sınırı '+(i+1));
+    wallet-=key;
+    return {i,n,key,start,spent,sold,kept,protectedCount,done,rate,seconds:seconds*100/eff+extra,balance:wallet,milestones,wonder};
+  });
+}
+const sum=(rows,k)=>rows.reduce((s,r)=>s+r[k],0);
+const by=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("tr-TR",{maximumFractionDigits:3});
+const idOf=i=>String(i+1).padStart(2,'0');
+const dur=s=>{const m=Math.round(s/60);return Math.floor(m/60)+' sa '+m%60+' dk'};
+const roundM=r=>Math.round(r.seconds/6)/10;
+let active=0,report=[];
+for(let n=0;n<64;n++){by("mask").add(new Option('Dağılım '+(n+1),n));}
+by("mask").value=21;
+function select(i){
+ active=i;
+ const r=report[i], [n,task,list]=rooms[i];
+ by("shop").innerHTML='<div class="eyebrow">Oda '+idOf(i)+' &nbsp; / &nbsp; '+fmt(n)+' zarf</div><h2>'+fmt(r.spent)+' para · ekipman</h2><p style="margin-bottom:14px">'+task+'</p>'+
+ list.map(([name,cost,,desc])=>{
+ const hit=r.milestones.find(m=>m.product===name);
+ return '<div class="step"><div class="flex"><strong>'+name+'</strong><b>'+(hit?fmt(cost)+' para':'Devralındı')+'</b></div><p>'+desc+'</p><span>'+(hit?(hit.after===0?'Girişte':fmt(hit.after)+'. zarftan sonra')+' · Hattın hızı '+fmt(hit.rate)+' zarf/sn':'Yeni turda tekrar ücret yok')+'</span></div>'
+ }).join('')+'<div class="small">Giriş bakiyesi '+fmt(r.start)+' &nbsp; · &nbsp; '+(r.key?'Sonraki anahtar '+fmt(r.key):'Son oda · Anahtar yok')+'</div>';
+ [...by("chart").children].forEach((el,j)=>el.setAttribute('aria-pressed',i===j?'true':'false'));
+ [...by("rows").children].forEach((el,j)=>el.classList.toggle('chosen',i===j));
+}
+function redraw(){
+ const route=by("route").value,eff=+by("eff").value,extra=+by("extra").value,plus=route==="plus";
+ by("first").disabled=by("loss").disabled=plus;
+ by("effOut").textContent='%'+eff;by("extraOut").textContent=extra+' dk';
+ const rows=simulate({route,eff,extra:extra*60,firstTray:by("first").value==="tray",mask:+by("mask").value,loss:+by("loss").value});
+ report=rows;
+ const time=sum(rows,'seconds'),left=sum(rows,'n')-sum(rows,'done'),h=sum(rows,'protectedCount'),a=sum(rows,'kept'),gap=sum(rows,'done')-sum(rows,'sold')-a-h;
+ const loose=rows.filter(r=>r.wonder).map(r=>idOf(r.i)).join(' · ');
+ by("places").textContent='Harika pulları · '+loose;
+ const target=time<10800?'3 saatin altında':time>18000?'5 saatin üzerinde':'3–5 saat aralığında';
+ by("stats").innerHTML=[['Tur süresi',dur(time),plus?'Tüm hatlar hazır':target],['İşlenen zarf',fmt(sum(rows,'done')),fmt(left)+' zarf kaldı'],['Koleksiyon',a+' / 140',h+' / 7 Harika pulu'],['Kalan para',fmt(rows[13].balance),fmt(sum(rows,'sold'))+' satış']].map(([label,val,sub])=>'<div><div class="small">'+label+'</div><strong class="num">'+val+'</strong><span class="small">'+sub+'</span></div>').join('');
+ const peak=Math.max(...rows.map(r=>r.seconds));
+ by('chart').innerHTML=rows.map(r=>'<button type="button" aria-label="Oda '+idOf(r.i)+', '+fmt(roundM(r))+' dakika" data-id="'+r.i+'"><span>'+fmt(Math.round(r.seconds/60))+'</span><i style="height:'+r.seconds/peak*72+'%"></i>'+idOf(r.i)+'</button>').join('');
+ by('pace').textContent=plus?'Bu turda aynı ekipmana tekrar para ödenmiyor. İlk destenin hikâye ipuçları gişede bekler.':'İlk beş oda '+dur(sum(rows.slice(0,5),'seconds'))+' sürüyor. Tam hat 05’te kuruluyor. En uzun oda '+idOf(rows.find(r=>r.seconds===peak).i)+' için '+fmt(Math.round(peak/60))+' dakika ayır.';
+ by("rows").innerHTML=rows.map(r=>'<tr><td><button data-id="'+r.i+'">'+idOf(r.i)+'</button></td><td>'+fmt(r.done)+' / '+fmt(r.n)+'</td><td>'+fmt(r.sold)+'</td><td>'+fmt(r.spent)+'</td><td>'+(r.key?fmt(r.key):'—')+'</td><td>'+fmt(r.balance)+'</td><td>'+r.kept+'/10</td><td>'+(r.wonder?(r.protectedCount?'Alındı':'Bekliyor'):'—')+'</td><td>'+fmt(r.rate)+'</td><td>'+fmt(roundM(r))+'</td></tr>').join('');
+ by('book').textContent=fmt(sum(rows,'sold'))+' gelir − '+fmt(sum(rows,'key'))+' anahtar − '+fmt(sum(rows,'spent'))+' ekipman = '+fmt(rows[13].balance)+' para. '+(h===7?'Final tamamlanırsa yeni tur açılır.':'Yeni tur için geri dönüp kalan Harika pullarını bulmak gerekir. Ana final açık.');
+ if(gap!==0)throw Error('Zarf sayımı');
+ select(active);
+}
+for(const id of ['eff','route','first','mask','extra','loss'])by(id).addEventListener('input',redraw);
+for(const id of ['chart','rows'])by(id).addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;select(+b.dataset.id);if(id==='rows')by('shop').scrollIntoView({block:'nearest'})});
+by('reset').onclick=()=>{for(const [id,v] of Object.entries({eff:85,extra:3,route:'all',mask:21,loss:0,first:'check'}))by(id).value=v;active=0;redraw()};
+by('csv').onclick=()=>{
+ const data=[['Oda','Stok','İşlenen','Gelir','Makine','Anahtar','Bakiye','Koleksiyon','Harika','Zarf/sn','Dakika'],...report.map(r=>[idOf(r.i),r.n,r.done,r.sold,r.spent,r.key,r.balance,r.kept,r.protectedCount,r.rate,roundM(r)])];
+ const csv=data.map(row=>row.map(v=>String(v).replace('.',',')).join(';')).join('\r\n');
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));link.download='PostOffice-14-oda.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+redraw();
+</script>
+</body>
+</html>

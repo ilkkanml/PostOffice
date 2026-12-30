@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altıncı Satır • 14 oda / PostOffice</title>
+<style>
+:root{--forest:#143537;--ochre:#995527;--muted:#4b6260;--paper:#f7f3e8;--line:#b8bcad;--ink:#172f2e;--brass:#f2ce8c}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 "Segoe UI",Arial,sans-serif;color:var(--ink);background:#e3e5da}
+main{width:min(1160px,calc(100% - 56px));margin:30px auto 46px}
+header,.bar,.row,footer,.ctrl,.key,.folio{display:flex;align-items:center;justify-content:space-between;gap:14px}
+h1,h2,h3,p,figure{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.8px;margin:7px 0 8px}
+h2{font-size:46px;letter-spacing:-1.1px}
+.cap,.id,h3,.stamp{font:700 11.5px/1.4 Consolas,monospace;letter-spacing:1.5px;text-transform:uppercase}
+.cap,h3{color:var(--ochre)}.tag{color:var(--muted);font-size:14px}
+.stamp{border:1px solid currentColor;color:var(--ochre);padding:5px 12px;display:inline-block;white-space:nowrap}
+button,nav a{border:1px solid #90a09a;padding:10px 16px;background:transparent;font:600 14px "Segoe UI",sans-serif;color:var(--forest);cursor:pointer;text-align:center;text-decoration:none}
+button:hover,nav a:hover{background:#d1dacd}button:disabled{opacity:.38;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #bb6129;outline-offset:3px}
+nav{display:grid;grid-template-columns:86px 1fr 24px;margin:23px 0 17px;align-items:stretch}
+nav .id{border:1px solid #90a09a;display:grid;place-content:center;text-align:center;line-height:1.6;color:var(--muted)}
+.map{display:grid;grid-template-columns:repeat(7,1fr);gap:10px 5px;margin:0 10px}
+nav a{font:600 15px/1.1 Consolas,monospace;padding:7px;background:#f2f0e5}
+nav a[aria-current]{color:#ffe1a4;background:var(--forest);border-color:var(--forest)}
+.turn{height:60%;align-self:center;border:1px solid #849995;border-left:0;border-radius:0 14px 14px 0}
+article{background:var(--paper);display:grid;grid-template-columns:40% 1fr;box-shadow:0 8px 28px #18333014}
+article[hidden]{display:none}
+figure{display:grid;grid-template-rows:auto 1fr auto;background:var(--forest);color:#c8dbd4;padding:23px 26px;min-width:0}
+figure .id{letter-spacing:1px;font-size:11px}figure .row{border-bottom:1px solid #567272;padding-bottom:14px}
+svg{width:100%;height:100%;min-height:360px;max-height:470px;font-family:Consolas,monospace;display:block;align-self:center}
+figcaption{border-top:1px solid #567272;padding-top:13px;font-size:13px}
+.key{justify-content:start;flex-wrap:wrap;gap:8px 17px}.key b{display:inline-grid;place-items:center;margin-right:6px;width:19px;height:19px;border-radius:50%;color:var(--forest);background:var(--brass)}
+.route{font-size:12.5px;color:#bbcbc6;margin-top:10px}.route:before{content:"";display:inline-block;width:27px;vertical-align:middle;border-top:2px dashed var(--brass);margin-right:9px}
+section{align-self:center;padding:30px 38px}
+.folio,.onlyprint{display:none}
+.bar{padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.bar .tag{text-align:right;font-size:13px}
+h3{margin:18px 0 4px}section p{font-size:16px;line-height:1.5}
+.note{padding:13px 16px;margin-top:18px;border-left:3px solid #789689;background:#e5ebdf;color:#2e524e;font-size:14px}
+.note strong{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+footer{margin:16px 0 24px}.ctrl{gap:8px}details{padding:16px 0;border-block:1px solid var(--line);font-size:14px}summary{cursor:pointer;font-weight:600}details p{max-width:92ch;margin-top:13px}
+@media screen and (max-width:890px){main{width:94%;margin-top:18px}article{grid-template-columns:42% 1fr}section,figure{padding:22px}h2{font-size:36px}section p{font-size:15px}.bar{flex-wrap:wrap}.bar .tag{text-align:left}figure .row{flex-wrap:wrap}.ctrl{flex-shrink:0}}
+@media screen and (max-width:680px){main{width:94%}header,footer{align-items:start;flex-direction:column}header button,.turn,nav .id{display:none}nav{display:block;margin-top:15px}.map{margin:0;gap:6px 3px}nav a{padding:10px 3px}article{grid-template-columns:1fr}svg{height:340px;min-height:0}figure{padding:19px}.bar{margin:0}.ctrl{width:100%;justify-content:space-between}footer .tag{display:none}}
+@page{size:A4 landscape;margin:0}
+@media print{
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body,main{margin:0;width:297mm;background:var(--paper)}
+header,footer,details,nav{display:none}
+article,article[hidden]{display:grid;box-shadow:none;grid-template-columns:39% 1fr;break-after:page;break-inside:avoid;height:210mm;padding:10mm 11mm}
+article:last-of-type{break-after:auto}
+figure{padding:6mm}svg{min-height:0;height:132mm;max-height:none}section{padding:0 0 0 10mm}
+.folio{display:flex;margin-bottom:6mm}h2{font-size:34pt}section p{font-size:11.8pt}.onlyprint{display:block;margin-top:6mm;font-size:9pt;line-height:1.45;color:var(--muted)}.note{font-size:10.3pt}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="cap">PostOffice &nbsp; / &nbsp; Altıncı Satır &nbsp; · &nbsp; Mimari taslak</div>
+<h1>Postanenin 14 odası</h1>
+<p class="tag">Ana salondan 01’e giriyoruz. 07’den sonra koridor dönüyor, 08’den 14’e kadar salona geri yaklaşıyoruz.</p></div>
+<button onclick="window.print()">14 planı yazdır</button></header>
+<nav aria-label="Koridor boyunca oda seçimi"><div class="id">Ana<br>salon</div><div class="map"></div><div class="turn"></div></nav>
+<div id="sheets"></div>
+<footer><div class="tag">Ok tuşlarıyla oda değiştir. Çizimler şematiktir. Ölçüler ve açıklıklar henüz oyunda sınanmadı.</div>
+<div class="ctrl"><button id="previous">← Önceki</button><button id="next">Sonraki →</button></div></footer>
+<details><summary>Ortak mimari ve uzman görüşleri</summary>
+<p><b>Ortak dil.</b> Ankara’daki eski merkez postanesinin kemerli salonundan iki alçak koridora geçiyoruz. Petrol yeşili alt duvar, ceviz kapı, mat pirinç ve aynı kotta kalan sel izi bütün odaları birbirine bağlıyor. Kapılarda yalnız numara var. Gişe 2 ve ilk beş zarfın hikâyesi ana salonda kalıyor.</p>
+<p><b>Bölüm tasarımcısı</b> aynı kapı akslarını koruyup içeride derinliği ve görüş açısını değiştirmeyi öneriyor. Her çizim, kapı aşağıda kalacak şekilde çevrildi. İçeride en az 1,4 m kesintisiz geçiş hedefleniyor. Eşik genişlikleri, tavanlar, dış cephe ve 14’ün peron bağlantısı ayrıca ölçülmeli.</p>
+<p><b>Sanat yönetmeni</b> 07’nin yüksek köşesinden sonra 08’in tavanını alçaltmak istiyor. <b>Anlatı yönetmeni</b> aynı yerde sessiz bir ara ve 11’de eski planı öneriyor. <b>Oyun tasarımcısı</b> istifler çekildikçe açılan görüş hatlarını ve planın 12’de ortaya çıkmasını öneriyor.</p>
+<p><b>Koordinatör önerisi.</b> 08’i basık tutup ışığı yumuşatalım. 11’de telin peşinden yürüyelim, 12’de durup planı okuyalım. İlk mekân denemesinde yalnız sabit mimari ve aydınlatma olsun. İstif, makine, ses olayı ve hikâye nesneleri sonraki aşamaya ait.</p>
+</details>
+</main>
+<script>
+const num=n=>String(n).padStart(2,"0")
+const rooms=[
+[5,3.4,"Kapıdan bakınca geniş pencereyi ve odanın dört köşesini bir bakışta görürüz. Ceviz pencere önü, koridordaki doğramayla aynı hizada devam eder.","İki sıcak aplik, yağmurla soğuyan camın karşısında yanar. Oyuncu ilk kez koridordaki floresan uğultusundan uzaklaşır.","İlk istifler pencere önünden çekildikçe zeminde mavi bir yansıma büyür. Oyuncu ilerlemesini başını kaldırmadan da görür.","Sol duvar boyunca çalışma payı bırakılır. Eşik ile pencere arasına sabit engel girmez.","Geniş pencere","Duvar apliği"],
+[6,3.6,"Karşılıklı iki duvar, tavana kadar uzanan boş ceviz posta gözleriyle kaplı. Alt sıralardaki ahşap, koridordaki sel iziyle aynı seviyede kabarmış.","Arka duvardaki yüksek pencere, tek tek gözlerin kenarlarını aydınlatır. En alttaki karanlık sıra ancak yaklaşınca seçilir.","İki yandaki istifler alçalınca oyuncu, aynı çizginin odanın iki yanında da sürdüğünü görür. Selin ölçeğine dair ilk ipucu burada gelir.","Ortayı açık tutarız. Gömme gözlerin hemen önündeki iki şerit ileride elle çalışmaya ayrılır.","Gömme posta gözleri","Şişmiş alt sıra"],
+[7,3.5,"Odanın ortasında bel hizasına kadar ahşap, üstü telli cam bir bölme var. Sağ uçtan dolaşınca ikinci bir açıklık sandığımız şeyin camdaki yansıma olduğu anlaşılır.","Öndeki aplik cama vurur. Arkadan gelen yağmur sesi, bölmenin yanından geçerken bir anda netleşir.","İstifler alçaldıkça arka taraf önce camın içinde, sonra doğrudan görünür. Camda arkada kalmış gibi görünen ışık, oyuncuyu dönüp bakmaya çağırır.","Sağdaki geçit açık kalır. İleride kurulan hat, bölmenin ön yüzünde sonlanabilir.","Telli cam bölme","Sağ geçit"],
+[8,3.7,"Eşikten iki adım sonra iki kalın beton ayak görüşü daraltır. Aralarından geçince tek parça, geniş bir arka alan açılır.","Ayakların üstünden geçen borular önde gölge yapar. Arkada tek bir uzun floresan sabit yanar. Ortam sesleri olağandır.","İlk istifler temizlenince arka alanın ne kadar derin olduğu anlaşılır. 03’teki belirsizlik yerini rahatça çalışılacak bir boşluğa bırakır.","Arka bölüm kesintisiz bir hat kurulabilecek kadar düz tutulur. Dönüş ve besleme payı, makine ölçüleriyle sınanır.","Beton ayaklar","Açık arka bölüm"],
+[6,3.3,"Taş zemin hafifçe eski bir gidere doğru eğilir. Dökülmüş sıvanın altında koyu bir sel çizgisi, köşeyi dönerek 06 ile ortak duvarda devam eder.","Taşın yalnızca derzleri ıslak gibi parlar. Su sesi kesildiğinde duvarın arkasındaki boşluk daha belirgin duyulur.","İleride son zarf öğütülüp oda sustuğunda, hâlâ kilitli olan 06’dan bir vuruş gecikmeyle tek bir öğütme sesi gelir. Elle çalışırken de aynı an yaşanır.","Ortak duvarın önünü açık bırakırız. Sesin yönü eşikten ve çalışma alanından ayrı ayrı dinlenir.","Eski yer süzgeci","06 ile ortak duvar"],
+[9,3.3,"Kare bir taşıyıcı sütun, odayı iki yürüyüş yoluna böler. Açıkta kalan boruların altındaki ince toz, kapıdan gelen ışıkta belirir.","Bir armatür eşiği, diğeri sütunun arkasını aydınlatır. İki ışık arasında kalan boşlukta ayak sesimiz tek başına duyulur.","Ertesi gece istiflerin arasında ıslak ayak izleri görünür. Sol topuğun eksik köşesi Gülseren’in ayakkabısıyla aynıdır. Sonraki istifin altından bakır tel çıkar.","Her iki yol da yaya geçişine açık kalır. Robotlar ileride sütunun çevresini kullanabilir. İzlerin bulunduğu şerit boş bırakılır.","Taşıyıcı sütun","Tozlu eşik"],
+[10,5.2,"Koridorun dönüşünde tavan birden yükselir. Dış köşede birleşen iki yüksek pencerenin altında duvar boyunca kesintisiz bir süpürgelik uzanır.","Ay ışığı iki yönden girer. Yağmur bir pencerede daha güçlü duyulur. Oyuncunun bakışı kendiliğinden tavandan zemine iner.","İstifler alçaldıkça iki ışık lekesi zeminde birleşir. Oyuncu ışığın ucunda bakır telin duvara girdiği deliği fark eder.","İleride çalışma alanı ön yarıda kalır. Arka köşeyi ve ışığın düştüğü zemini boş tutarız.","Köşe pencereleri","Süpürgelik dönüşü"],
+[5,2.65,"Koridorun öbür kolundaki ilk oda kısa ve basık. Dışarıya açılan pencere yok. Arka duvarın üstünde eski bir ışıklığa bakan geniş, buzlu cam var.","Camdan yayılan süt beyazı ışık sert gölge bırakmaz. 07’deki yağmur burada ancak belli belirsiz duyulur.","Yığınlar çekildikçe oda sadeleşir. Yeni bir olay yaşanmaz. Oyuncuya az önce gördüğü ayak izini ve teli düşünecek zaman kalır.","Kısa kenarların girişe yakın kısımları boş kalır. Alçak tavanın altına daha sonra yüksek donanım gelmemeli.","Buzlu iç cam","Daralan giriş"],
+[8,3.45,"Koyu ceviz bir bölme L biçiminde dönerek arka köşeyi kapatır. Kapıdan yalnızca dolapların boş ön yüzleri görünür. Bölmenin solundan geçince küçük bir çalışma alanı açılır.","Öndeki aplik sabit kalır. Bölmenin arkasında, açık bir tesisat oluğunu aydınlatan soğuk bir ışık vardır.","Bir süre gözden kaybolan bakır tel açık kanalda tekrar belirir. Aynı teli görmek, iki koridorun duvarların arkasından bağlandığını düşündürür.","İki alan da elle erişilebilir kalır. Bölmenin arkasındaki olukla oyuncu arasına ileride makine yerleştirilmez.","Ceviz bölme","Açık tesisat kanalı"],
+[9,4.3,"Kalın taş kemer odayı ikiye böler. Arka duvardaki kapatılmış posta ağzının pirinç pervazı, ana salondaki gişe açıklıklarını hatırlatır.","Ön tarafta sarı ışık, kemerin ardında soğuk taş yansımaları var. Eşiği geçerken yankı kısalır.","Bakır telin üzerinden geçtiği pirinç kılavuz, Gişe 2’nin zilindekine benzer. Oyuncu hattın bir ucunu tahmin edebilir. Öteki ucun neye gittiği hâlâ belirsizdir.","Ön bölüm elle çalışmaya, arka bölüm gelecekteki hatta ayrılabilir. Kemerin altı ve servis ağzının önü açık kalır.","Taş kemer","Kapalı posta ağzı"],
+[7,4.1,"Arka duvardaki üç dar üst pencere, taş zemine birbirine paralel şeritler düşürür. Sağdaki sıvanın altından eski bir süpürgelik parçası çıkar.","Odadaki en aydınlık yer göz hizasının altıdır. Işık çizgileri duvarda kesilir ve bakışı zemine toplar.","İstifler eksildikçe süpürgelikteki küçük bakır çiviler sırayla belirir. Tel son çividen sonra 12 tarafına döner.","Sağ kenardaki iz yürüyerek baştan sona takip edilebilir kalır. Hattı sol duvara alırız.","Dar üst pencereler","Eski süpürgelik"],
+[10,4.2,"Karşılıklı iki kısa duvar çıkıntısı yolu hafifçe kırar. Dökülen sıvanın altındaki tuğla örgü ve tavandaki çelik takviyeler eski bir onarımı gösterir.","Arka duvar geniş ve eşit aydınlanır. Oyuncu durduğunda yalnızca uzaktaki binanın uğultusunu duyar.","Son sıralar azaldığında eski bina planı okunur. Kırmızı kalemle üstü çizilmiş bölüm, telin gittiği yerle çakışır. Burada başka bir korku olayı yoktur.","Planın önünde birkaç adımlık okuma mesafesi bırakılır. İlk boş gezintide duvar çıplak kalır.","Tuğla çıkıntılar","Plan için boş duvar"],
+[11,4.7,"Kemerli pencere boşlukları sonradan tuğlayla örülmüş. Taş zemindeki iki paralel yük arabası izi arka duvara yaklaşırken 14 yönüne kıvrılır.","Tek sarı aplik örme tuğlaların farklı yaşlarını belli eder. Demir dirseklerin gölgeleri, kapatılmış açıklıkları çerçeveler.","İstifler çekilince eski yük izleri ve tel aynı duvarın dibinde buluşur. Oyuncu, bir sonraki odanın eskiden neye hizmet ettiğini sezer.","Zemindeki izler taşla hemzemin kalır. Yürüyüşü veya ilerideki tekerlekli robotları engellemez.","Örülü pencere","Yük arabası izleri"],
+[12,5.4,"Koyu tuğla duvarlar, yüksek çelik makaslar ve iri taş döşemeler görülür. En gerideki ahşap kepengin önünde geniş bir manevra alanı vardır.","Yukarıdan düşen ışık kepengin alt kenarında biter. İkinci zil ve Gişe 2’nin yeşil ışığı, sürgü açılana kadar görünmez.","İstifler alçalınca paslı levha, sürgü ve kepengin altından geçen tel belirir. Oyuncu perona kendi eliyle geçer. Kepengi açmak finali başlatmaz.","Peron Gişe 2’nin arkasına bağlanmalı. Bir alt servis geçidi olası çözüm. Mevcut yapıda bu bağlantı henüz kesitte doğrulanmadı.","Yüksek taşıyıcılar","Ahşap kepenk"]
+]
+function plan(n){
+ const d=rooms[n-1][0], ink="#d5e5da", cool="#89cccd", gold="#f5c472", br="#c39164", brick="#b68473", deep="#112d31", id="s"+n
+ let f="",a="",walk="M2.2 "+(d+.42)+" V1",other="",pins
+ const box=(x,y,w,h,k=ink,fill=deep,s=.035)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" stroke="${k}" fill="${fill}" stroke-width="${s}"/>`
+ const line=(p,k=ink,w=.04,attrs="")=>`<path d="${p}" stroke="${k}" stroke-width="${w}" fill="none" ${attrs}/>`
+ const repeat=(k,fn)=>Array.from({length:k},(_,i)=>fn(i)).join("")
+ const glow=(x,y,r)=>{f+=`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id}warm)"/>`;a+=`<circle cx="${x}" cy="${y}" r=".09" fill="${gold}"/>`}
+ const win=(x,w,l=3,skew=.45)=>{a+=box(x,-.09,w,.18,cool,deep,.05)+line(`M${x} 0h${w}`,cool)
+ f+=`<path d="M${x} 0h${w}l${skew} ${l}h-${w}Z" fill="url(#${id}ray)"/>`}
+ const pier=(x,y,w,h)=>box(x,y,w,h,ink,`url(#${id}stone)`)+line(`M${x} ${y}l${w} ${h}m-${w} 0l${w} -${h}`,ink,.018)
+ const slots=(x,y,w,h,q)=>box(x,y,w,h,br,deep,.055)+repeat(q-1,i=>line(`M${x} ${y+(i+1)*h/q}h${w}`,br,.027))
+ const bulb=(x,y,w)=>{f+=`<ellipse cx="${x+w/2}" cy="${y}" rx="${w+.9}" ry="2.15" fill="url(#${id}milk)"/>`;a+=box(x,y,w,.06,cool,cool)}
+ const guide='stroke-dasharray=".10 .09" stroke-linecap="round" stroke-linejoin="round"'
+ const arch=(y,gap=.95)=>{a+=pier(0,y,2.2-gap,.52)+pier(2.2+gap,y,2.2-gap,.52)+line(`M${2.2-gap} ${y+.26}h${2*gap}`,ink,.05,guide)}
+ const pipe=(p)=>line(p,"#a8bab8",.075)+line(p,deep,.027)
+ const leftColumn=(j)=>pier(.02,j,.34,.53)+pier(4.04,j,.34,.53)
+ switch(n){
+ case 1:win(.78,2.84,3.75);glow(.22,3,1.5);glow(4.18,3,1.5);pins=[[1.1,.43],[3.75,3]];break
+ case 2:win(1.48,1.44,4.4,-.45);a+=slots(.04,.4,.56,4.85,15)+slots(3.8,.4,.56,4.85,15)
+ pins=[[.99,1.17],[3.42,4.35]];break
+ case 3:win(.5,1.72,3.25);glow(.25,5.3,2.85);a+=box(0,3.36,2.68,.14,cool)+repeat(4,i=>line(`M${.65*i} 3.34v.18`,cool,.055))
+ walk="M2.2 7.42V5.8L3.54 4.6V2.45L2.2 1.2";pins=[[.85,3],[3.98,3.45]];break
+ case 4:arch(5.8);a+=pipe("M.45 8V5.1H3.95V8");bulb(1.42,2.7,1.56);pins=[[.78,6.72],[3.23,1.75]];break
+ case 5:glow(3.9,1.4,3.3);a+=box(3,3.58,.48,.48,ink)+repeat(4,i=>line(`M3.06 ${3.66+i*.1}h.35`,ink,.03))+line("M.13 5.6V.15H4.25V5.6",cool,.06,guide)
+ pins=[[3.25,3.1],[.54,2.02]];break
+ case 6:a+=pier(1.86,4,.68,.76)+pipe("M.23 9V.3H4.15V9");glow(2.2,7.8,1.4);glow(2.2,1.2,2.9)
+ walk="M2.2 9.42V7.2L1.04 5.85V2.8L2.2 1.3";other="M2.2 7.2L3.36 5.85V2.8L2.2 1.3";pins=[[2.2,3.46],[1.33,7.91]];break
+ case 7:win(.35,1.45,6,1.55);win(2.05,1.65,6,1.55);a+=box(4.31,.41,.18,3.22,cool)+line("M4.4 .41V3.63",cool)+line("M.18 .2V9.7",br,.06)
+ f+=`<path d="M4.4 .4V3.6L0 6V2.8Z" fill="${cool}" opacity=".13"/>`
+ walk="M2.2 10.42V4.5L.98 2";pins=[[3.73,1.09],[.65,.65]];break
+ case 8:win(.45,3.5,4.6,0);a+=pier(0,4.35,1.28,.61)+pier(3.12,4.35,1.28,.61);pins=[[1.16,.42],[3.47,3.92]];break
+ case 9:glow(3.88,6.61,2.45);bulb(2.36,.71,1.36);a+=slots(4,.3,.35,2.9,4)+slots(4,5.4,.35,2.1,4)+box(1.84,4.42,2.56,.18,br,br)+box(1.84,3.12,.18,1.31,br,br)+pipe("M.5 .25H3.8")
+ walk="M2.2 8.42V6.62L.91 5.2V2.64L2.45 1.75";pins=[[2.75,4.98],[.88,.71]];break
+ case 10:arch(4.27,1.1);glow(.35,6.64,3.58);bulb(.62,1.98,1.25);a+=box(1.42,0,1.56,.18,br)+line("M1.47 .08h1.46",br)
+ pins=[[.65,5.05],[3.41,.66]];break
+ case 11:for(let i=0;i<3;i++)win(.48+i*1.23,.4,5.65,.79)
+ a+=line("M4.21 6.78V.16H.25",br,.06);walk="M2.2 7.42V5.55L3.38 4.65V1.2L1.5 .91";pins=[[.71,.66],[3.75,3.43]];break
+ case 12:a+=pier(0,4.1,1.48,.54)+pier(2.92,6.29,1.48,.54)+line("M.63 .14H3.77",brick,.12)
+ bulb(1.22,.71,1.96);walk="M2.2 10.42V8.35L1.39 7.21V6.05L3.01 4.94V3.41L2.2 2.25V1.45";pins=[[.82,5.14],[3.69,.72]];break
+ case 13:glow(4.06,4.45,4);for(let i=0;i<3;i++)a+=box(.33+1.32*i,-.1,1.06,.26,brick,`url(#${id}stone)`)
+ a+=repeat(2,i=>line(`M${1.64+1.12*i} 10.2V4.2q0 -${1.2+1.12*i} -${1.2+1.12*i} -${1.2+1.12*i}H.06`,ink,.056))+leftColumn(6.5)+leftColumn(8.8)
+ walk="M2.2 11.42V4.2Q2.2 2.44 .47 2.44";pins=[[.86,.86],[3.29,5.09]];break
+ case 14:a+=repeat(3,i=>leftColumn(2.75+3.3*i)+line(`M.36 ${3.01+i*3.3}H4.04`,ink,.025,guide))+box(.54,-.05,3.32,.31,br)+repeat(22,i=>line(`M${.61+i*.15} -.04v.29`,br,.035))
+ bulb(1.32,2,1.76);glow(.31,7.85,3.05);pins=[[.88,6.32],[3.49,.95]];break
+ }
+ const scale=Math.max(1,d/7.4),y0=-.61*scale,H=d+1.93*scale,W=Math.max(6.5,H*.79)
+ const pin=(pt,i)=>`<g transform="translate(${pt}) scale(${scale})"><circle r=".259" fill="#f5d596" stroke="${deep}" stroke-width=".032"/><text fill="${deep}" font-size=".31" y=".104" text-anchor="middle" font-weight="700">${i+1}</text></g>`
+ return `<svg viewBox="${2.2-W/2} ${y0} ${W} ${H}" role="img" aria-label="${num(n)} numaralı oda, şematik üst görünüş" xmlns="http://www.w3.org/2000/svg"><defs>
+ <pattern id="${id}tile" width=".55" height=".55" patternUnits="userSpaceOnUse"><path d="M0 .55V0H.55" stroke="#a7c4bd" opacity=".24" stroke-width=".025" fill="none"/></pattern>
+ <pattern id="${id}stone" width=".16" height=".16" patternUnits="userSpaceOnUse"><rect width=".16" height=".16" fill="#355158"/><path d="M0 .16L.16 0" stroke="#88a4a5" stroke-width=".018"/></pattern>
+ <radialGradient id="${id}warm"><stop stop-color="#ffbc64" stop-opacity=".44"/><stop offset="1" stop-color="#ffd878" stop-opacity="0"/></radialGradient>
+ <radialGradient id="${id}milk"><stop stop-color="#abdfd3" stop-opacity=".3"/><stop offset="1" stop-color="#cdfff0" stop-opacity="0"/></radialGradient>
+ <linearGradient id="${id}ray" x2="0" y2="1"><stop stop-color="#a2f1fb" stop-opacity=".5"/><stop offset="1" stop-color="#90ccce" stop-opacity="0"/></linearGradient>
+ <clipPath id="${id}clip"><rect width="4.4" height="${d}"/></clipPath></defs>
+ ${box(0,0,4.4,d,"none","#214145")}${box(0,0,4.4,d,"none",`url(#${id}tile)`)}<g clip-path="url(#${id}clip)">${f}</g>
+ ${line(`M1.58 ${d}H0V0H4.4V${d}H2.82`,ink,.138)}${line(`M1.58 ${d}v-1.24A1.24 1.24 0 0 1 2.82 ${d}`,ink,.022)}
+ ${a}${line(walk,gold,.049*scale,guide)}${line(other,gold,.049*scale,guide)}${pins.map(pin).join("")}
+ <path d="M2.2 ${d+.08}l-.16 .27h.32Z" fill="${gold}"/>
+ <text x="2.2" y="${d+.94*scale}" text-anchor="middle" font-size="${.208*scale}" letter-spacing=".073" fill="${ink}">KORİDOR</text>
+ </svg>`
+}
+function init(){
+ const map=document.querySelector(".map"), sheets=document.querySelector("#sheets")
+ const tr=x=>String(x).replace(".",",")
+ map.innerHTML=[14,13,12,11,10,9,8,1,2,3,4,5,6,7].map(n=>`<a href="#${num(n)}" aria-label="Oda ${num(n)}">${num(n)}</a>`).join("")
+ sheets.innerHTML=rooms.map(([d,h,start,light,later,space,one,two],i)=>`
+ <article aria-labelledby="title${i}" hidden>
+ <figure><div class="row id"><span>Üst görünüş &nbsp; / &nbsp; ${num(i+1)}</span><span>${i<7?"Gidiş":"Dönüş"} kolu</span></div>
+ ${plan(i+1)}
+ <figcaption><div class="key"><span><b>1</b>${one}</span><span><b>2</b>${two}</span></div>
+ <div class="route">Önerilen yürüyüş yolu</div></figcaption></figure>
+ <section>
+ <div class="folio"><span class="cap">PostOffice &nbsp; / &nbsp; Altıncı Satır</span><span class="stamp">Taslak &nbsp; ${num(i+1)} / 14</span></div>
+ <div class="bar"><h2 id="title${i}">Oda ${num(i+1)}</h2><div class="tag"><b>4,4 × ${d} m</b> &nbsp; · &nbsp; ${tr(Math.round(44*d)/10)} m²<br>Tavan ${tr(h)} m</div></div>
+ <h3>Kapıdan ilk bakış</h3><p>${start}</p>
+ <h3>Işık ve ses</h3><p>${light}</p>
+ <h3>İstifler azalınca</h3><p>${later}</p>
+ <aside class="note"><strong>Yerleşim notu</strong>${space}</aside>
+ <p class="onlyprint">İlk gezintide yalnız sabit mimari ve ışık var. Olaylar ve ekipman sonraki aşama için öneridir. Ölçüler deneme amaçlıdır. İçeride 1,4 m açık geçiş hedeflenir.</p>
+ </section>
+ </article>`).join("")
+ const prev=document.querySelector("#previous"),next=document.querySelector("#next")
+ const now=()=>{let n=Number(location.hash.slice(1));return Number.isInteger(n)&&n>=1&&n<=14?n:1}
+ function show(){
+  const n=now()
+  for(const el of map.children){
+   if(el.hash==="#"+num(n))el.setAttribute("aria-current","page")
+   else el.removeAttribute("aria-current")
+  }
+  Array.from(sheets.children).forEach((el,i)=>{el.hidden=i+1!==n})
+  prev.disabled=n===1;next.disabled=n===14
+  document.title="PostOffice • Oda "+num(n)+" / 14"
+ }
+ function change(delta){
+  const n=now()+delta
+  if(n>=1&&n<=14)location.hash=num(n)
+ }
+ prev.onclick=()=>change(-1);next.onclick=()=>change(1)
+ window.addEventListener("hashchange",show)
+ window.addEventListener("keydown",e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return
+  if(e.key==="ArrowRight")change(1)
+  if(e.key==="ArrowLeft")change(-1)
+ })
+ show()
+}
+init()
+</script>
+</body>
+</html>

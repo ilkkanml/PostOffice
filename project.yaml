@@ -7,6 +7,34 @@ framework:
   version: 1.2.0
   last_upgraded: 2026-10-19
 
+engine:
+  name: "Unreal"
+  version: "5.8.4"
+  path: "C:/Program Files/Epic Games/UE_5.8"
+  language: "Blueprint"
+  rendering: "Lumen + Nanite (deferred)"
+  physics: "Chaos"
+
+specialists:
+  code: "unreal-specialist"
+  shader: "unreal-specialist"
+  ui: "ue-umg-specialist"
+  additional: ["ue-gas-specialist", "ue-blueprint-specialist", "ue-replication-specialist"]
+
+naming:
+  classes: PascalCase
+  variables: PascalCase
+  constants: SCREAMING_SNAKE
+  signals: PascalCase
+  files: PascalCase
+  scenes: PascalCase
+
+# Windows / Git Bash. Use the editor for this uncooked prototype.
+commands:
+  run: '"C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor.exe" "$(pwd -W)/prototypes/postoffice-concept/PostOffice/PostOffice.uproject" -game -windowed -ResX=1280 -ResY=720 -NoP4'
+  test: '"C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" -B prototypes/postoffice-concept/PostOffice/Content/Python/PostalCheck.py'
+  smoke: '"C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor.exe" "$(pwd -W)/prototypes/postoffice-concept/PostOffice/PostOffice.uproject" -game -windowed -ResX=1280 -ResY=720 -PostalTest -NoP4'
+
 # NOTE: this template ships with no `modes:` block, and the six knobs below must
 # never be added to one.
 #

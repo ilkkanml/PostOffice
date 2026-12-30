@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Altıncı Satır · Pul albümü</title>
+<link rel="stylesheet" href="pul.css">
+<script defer src="katalog.js"></script>
+<script defer src="pul.js"></script>
+</head>
+<body>
+<main>
+  <header><div class="brand">POSTOFFICE <span>✦</span> ALTINCI SATIR</div>
+    <nav aria-label="Pul serisi">
+      <button data-set="antik" aria-pressed="true">Yedi Harika</button>
+      <button data-set="iller" aria-pressed="false">İl albümü</button>
+      <button data-set="posta" aria-pressed="false">Günlük posta</button>
+    </nav>
+  </header>
+  <div class="heading">
+    <div><div id="edition" class="small"></div><h1 id="series"></h1></div>
+    <div id="switches" class="light-controls">
+      <button class="switch" aria-pressed="true">Hologram</button>
+      <label>Işık açısı <input aria-label="Işık açısı" type="range" min="-100" max="100" value="-12"></label>
+    </div>
+    <div id="province" hidden>
+      <button id="prev" aria-label="Önceki il">←</button>
+      <select id="city" aria-label="İl sayfası"></select>
+      <button id="next" aria-label="Sonraki il">→</button>
+    </div>
+  </div>
+  <section id="sheet" aria-labelledby="series"></section>
+  <footer><p id="hint"></p><span id="count"></span></footer>
+  <details><summary>Baskı hakkında</summary>
+    <p>Bu tasarım önizlemesi oyun ilerlemesini etkilemez. Her ilin beş pulluk bir sayfası var. 405 baskıda toplam 85 gravür kullanıldı. Bazı motifler birden fazla ilde yer alır.</p>
+    <p>Yedi Harika ayrı bir seridir. Yalnız bu yedi baskıda açıya göre renk değiştiren folyo vardır. Işık açısını imleçle, parmağınla veya kaydırıcının üzerindeyken ok tuşlarıyla değiştirebilirsin.</p>
+    <a href="baski.md">Kaynak görseller ve üretim notları</a>
+  </details>
+</main>
+<dialog id="viewer" aria-labelledby="caption">
+  <div class="top"><span id="caption" aria-live="polite"></span><button id="close" autofocus>Kapat &nbsp; ×</button></div>
+  <div id="large"></div>
+  <div class="light-controls">
+    <button class="switch" aria-pressed="true">Hologram</button>
+    <label>Işık açısı <input aria-label="Yakın görünümde ışık açısı" type="range" min="-100" max="100" value="-12"></label>
+  </div>
+  <div class="foot"><button id="back">← Önceki</button><span id="index"></span><button id="forward">Sonraki →</button></div>
+</dialog>
+</body>
+</html>

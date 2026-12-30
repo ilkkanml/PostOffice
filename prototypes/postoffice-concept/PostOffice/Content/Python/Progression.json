@@ -1,0 +1,57 @@
+{
+  "percent": [1, 1, 1, 3, 3, 3, 3, 5, 5, 5, 5, 10, 10],
+  "labels": {
+    "recommended": "Önerilen",
+    "room": "Oda {room:02d}",
+    "key": "Tab  ·  Oda {room:02d} anahtarı"
+  },
+  "highlights": [
+    "Elle çalışma ve pul kontrolü",
+    "Isıtıcı, ayırıcı, konveyör ve ilk üretim hattı",
+    "Satış robotuyla Gişe 1'e teslimat",
+    "Pul tasnifi, teleks ve siparişler",
+    "Gelişmiş konveyörler",
+    "Orta sütunun yanında bir iz var.",
+    "İki üretim hattına yer var.",
+    "Gelişmiş robotlar ve şarj istasyonu",
+    "Yüksek kapasiteli makineler",
+    "Siparişlere göre otomatik tasnif",
+    "Sağ duvardaki bakır teli takip et.",
+    "İki hat ve büyük ölçekli otomasyon",
+    "Son makine kademeleri",
+    "Ahşap kepengin ardındaki sırrı araştır."
+  ],
+  "notes": {
+    "bag": "Çantama bir cep daha diktim. Her pulda gişeye dönmüyorum.",
+    "hand": "Zarfları çapraz tutunca ikisini aynı elde taşıyabildim.",
+    "grab": "Üst köşeye bastırınca iki zarfı birden çekebildim.",
+    "peel": "Köşeyi hafifçe kıvırdım. Pul daha kısa bir hareketle çıktı.",
+    "reach": "Destenin kenarına uzanınca her seferinde yaklaşmam gerekmedi.",
+    "walk": "Koridoru daha hızlı geçince gişeye gidip gelmek kolaylaştı.",
+    "mastery": "Her satıştan biraz daha kazandım. Sipariş bedeli sabit kaldı.",
+    "checker": "Damgayı satıştan önce inceledim. İl pulunu albüme ayırdım.",
+    "tray": "Desteyi tepsiye bıraktım. Sıradaki zarfları birlikte taşıdım.",
+    "torch": "Merceği açınca karanlıkta daha geniş bir alanı gördüm.",
+    "lens": "Büyüteçle bakınca albümdeki ince çizgiler ortaya çıktı.",
+    "press": "Zarf tepsiye, sonra elim kola. Isınınca kol kendi kalkıyor.",
+    "deskMill": "Pulu söktüm. Boş zarf kendiliğinden öğütücüye gitti.",
+    "till": "Teklifi gördükten sonra E ile onayladım. Sağ tıkla vazgeçebilirim.",
+    "heater": "Artık presin başında beklemiyorum. Sıcak zarfları çıkıştan aldım.",
+    "separator": "Sıcak zarfı verdim. Makine pulu benim yerime söktü.",
+    "mill": "Boş zarfları buna verdim. Pulların yolunu ayrı tuttum.",
+    "belt": "Isıtıcıyı ayırıcıya bağladım. Sıcak zarfı artık taşımıyorum.",
+    "robot": "En yakın istiften aldı, zarfları ısıtıcıya kadar getirdi.",
+    "dock": "Şarj yerine giden yolu boş bıraktım. Robot kendi döndü.",
+    "case": "Pullar kasette birikiyor. İlk dolu kaseti gişeye ben götürdüm.",
+    "seller": "Kaseti artık robot taşıyor. Para, Gişe 1'e vardığında geliyor.",
+    "panel": "Yalnız bu odanın gücünü artırdım. Artık hatlar birlikte çalışıyor.",
+    "sorter": "İlk motifi elle ayırınca teleks çaldı. Siparişleri takip ettim.",
+    "basket": "Çıkışa sepet koydum. Dolunca boşaltmayı unutmamalıyım."
+  },
+  "later": {
+    "bag": "Çantam genişledikçe gişeye daha az gittim.",
+    "hand": "Desteyi yelpaze gibi tuttum. Bir seferde daha çok zarf taşıdım.",
+    "grab": "Tek çekişte daha çok zarf aldım. Elimde yer olmalı.",
+    "sorter": "Motifleri ayrı gözlerde tuttum. Siparişleri hazırlamak kolaylaştı."
+  }
+}

@@ -886,6 +886,14 @@ agents:
     last_category_result: ""
     category: lead
 
+  - name: blender-lead
+    spec: studio-tests/agents/leads/blender-lead.md
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    category: lead
+
   - name: game-designer
     spec: studio-tests/agents/leads/game-designer.md
     last_spec: ""
@@ -929,6 +937,46 @@ agents:
 
   - name: technical-artist
     spec: studio-tests/agents/specialists/technical-artist.md
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    category: specialist
+
+  - name: blender-modeler
+    spec: studio-tests/agents/specialists/blender-modeler.md
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    category: specialist
+
+  - name: blender-material-artist
+    spec: studio-tests/agents/specialists/blender-material-artist.md
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    category: specialist
+
+  - name: blender-animator
+    spec: studio-tests/agents/specialists/blender-animator.md
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    category: specialist
+
+  - name: blender-procedural-artist
+    spec: studio-tests/agents/specialists/blender-procedural-artist.md
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    category: specialist
+
+  - name: blender-pipeline-engineer
+    spec: studio-tests/agents/specialists/blender-pipeline-engineer.md
     last_spec: ""
     last_spec_result: ""
     last_category: ""

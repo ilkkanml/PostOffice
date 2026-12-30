@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PostOffice · Arşiv odaları ve çalışma hatları</title>
+<style>
+:root{--ink:#133839;--paper:#faf6eb;--gold:#f6d295;--muted:#47615e;--edge:#b5c2b6;--accent:#995628;--dim:#e6ebdf}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.46 "Segoe UI",Arial,sans-serif;background:#e4e6de;color:var(--ink)}
+main{width:min(1240px,94vw);margin:23px auto}
+h1,h2,h3,p,figure,dl,dt,dd{margin:0}
+h1,h2,.stat,.value{font:400 38px/1.09 Georgia,serif;letter-spacing:-1px}
+h1{margin:6px 0}h2{font-size:36px}
+header,.row,footer,.tools,.selector,.config,.number,.key{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.meta,h3{font:700 12px/1.45 Consolas,monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent)}
+h3{margin:14px 0 5px}
+.tag,.small,small{font-size:14px;color:var(--muted)}
+button,nav a{cursor:pointer;border:1px solid #9bb1a7;text-align:center;display:inline-block;background:var(--paper);color:var(--ink);font:600 14px/1.25 "Segoe UI",Arial,sans-serif;padding:10px 14px;text-decoration:none}
+button:hover,nav a:hover,tbody tr:hover{background:#d6e6d7}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #df9250;outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+header .tag{max-width:80ch}
+nav{display:grid;grid-template-columns:1.4fr repeat(15,1fr) 1.4fr;gap:5px;margin:18px 0 9px}
+nav a{padding:10px 3px}
+nav a[aria-current],button[aria-pressed=true]{background:var(--ink);color:var(--gold);border-color:var(--ink)}
+.config{margin:12px 0;font-size:14px;flex-wrap:wrap}
+.tools button{padding:6px 13px}.tools{gap:6px;flex-wrap:wrap}
+article{background:var(--paper);box-shadow:0 5px 20px #1736300d}
+article[hidden]{display:none}
+.over{display:grid;grid-template-columns:40% 1fr}
+.dark,figure{background:#133336;color:#e2ecdf;padding:26px}
+.dark .meta,figure .meta{color:var(--gold)}
+.dark .tag,figure .tag{color:#bbd0ca}
+.stats{display:grid;grid-template-columns:1fr 1fr;text-align:left;gap:16px 8px;padding:17px 0;margin:14px 0;border-block:1px solid #537374}
+.stat{font-size:29px;color:#fff0ce}.stats small{display:block;margin-top:5px;color:#bcd1c9}
+.dark p{font-size:15px;line-height:1.52;margin-top:10px}
+.dark strong{color:#ffdfa7}
+.map{width:100%;display:block;margin:18px 0 8px}
+svg{font-family:"Segoe UI",sans-serif;display:block}
+.overinfo{padding:24px 27px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;font-size:14.5px}
+th,td{padding:5.6px 7px;border-bottom:1px solid #c5cdc0}
+th{font:600 12px/1.45 "Segoe UI",Arial,sans-serif;color:var(--muted)}
+th:first-child,td:first-child{text-align:left}
+td a{color:var(--ink);text-decoration-color:#a78158;text-underline-offset:3px;font-weight:bold}
+tbody tr{cursor:pointer}
+tfoot td{font-weight:700;border:0}
+.status{color:#206454;font-weight:650}
+.warn{color:#a0421e}
+.status:before{content:"✓ ";font-size:.85em}.status.warn:before{content:"▲ "}
+.tablewrap{overflow:auto}
+.overinfo .small{margin-top:11px}
+.sheet{display:grid;grid-template-columns:48% 1fr}
+figure{display:grid;grid-template-rows:auto 1fr auto;min-width:0;padding:22px 25px}
+.plan{width:100%;height:490px;align-self:center;margin:4px auto}
+.trip{color:#7bcfb0}.trip.far{color:#ff6c50}
+.key{justify-content:flex-start;flex-wrap:wrap;gap:5px 17px;color:#dce9e1;font-size:13px;border-top:1px solid #537374;padding-top:12px}
+.key i{display:inline-block;width:13px;height:9px;margin-right:6px}.key .track{height:0;border-top:2px dashed #bae5f7}
+.info{padding:26px 32px;align-self:center}
+.info .row{padding-bottom:11px;border-bottom:1px solid var(--edge)}
+.info .row .tag{text-align:right}
+.info p{font-size:15px;line-height:1.46}
+.nums{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:10px;margin:16px 0}
+.value{font-size:26px;letter-spacing:-.7px;display:block}
+.note{padding:12px 15px;border-left:3px solid #738e81;background:var(--dim);font-size:14px;margin-top:15px}
+.note b{display:block;margin-bottom:3px}
+.codes{font-size:13px;color:var(--muted);margin-top:14px;line-height:1.62}
+.master{padding:28px 34px}
+.method{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.method p{font-size:15px}
+.method li{margin:8px 0}
+.print{display:none}
+footer{margin-top:14px}
+footer button{min-width:95px}
+@media screen and (max-width:1050px){
+.over{display:block}.stats{grid-template-columns:repeat(4,1fr)}.map{max-width:510px;margin:10px auto}.sheet{grid-template-columns:46% 1fr}
+.info{padding:20px}.nums{gap:3px}.value{font-size:22px}.plan{height:460px}
+}
+@media screen and (max-width:760px){
+main{width:95%}nav{grid-template-columns:repeat(8,1fr);gap:4px}nav a{font-size:13px}
+header button,footer .tag{display:none}h1{font-size:30px}.stats{grid-template-columns:1fr 1fr}
+.sheet,.method{display:block}.dark,.info,.master,.overinfo,figure{padding:17px}
+.plan{height:410px}.config{font-size:13px}.stat{font-size:26px}
+th,td{font-size:12px;padding:6px 4px}.value{font-size:23px}
+}
+@page{size:A4 landscape;margin:0}
+@media print{
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body,main{width:297mm;margin:0;background:var(--paper)}
+header,nav,.config,footer,.noPrint{display:none}
+article,article[hidden]{display:grid;break-inside:avoid;break-after:page;height:210mm;box-shadow:none;padding:9mm}
+article:last-of-type{break-after:auto}
+.print{display:flex;justify-content:space-between;margin-bottom:4mm}
+.over{grid-template-columns:39% 1fr}.overinfo{padding:4mm 0 0 6mm}
+.dark,figure{padding:6mm}.map{margin:4mm 0 1mm}.dark p{font-size:10.6pt}
+.sheet{grid-template-columns:45% 1fr}.info{padding:0 0 0 8mm}.info p,.method p{font-size:11pt}
+.plan{height:144mm}.stats{margin:3mm 0;padding:4mm 0}.stat{font-size:20pt}
+th,td{font-size:10.2pt;padding:1.3mm 1.8mm}th{font-size:9.4pt}
+.master{display:block!important;padding:13mm}.master h2{font-size:24pt}
+.method{gap:10mm}.method h3{margin-top:6mm}
+.key{font-size:9.3pt}.note{font-size:10.3pt}
+}
+.stages{display:grid;grid-template-columns:1fr 1fr 1.23fr;gap:16px;align-items:center}
+.step{background:var(--ink);padding:16px}.step .meta{text-align:center;color:var(--gold);letter-spacing:.55px}
+.staging p{font-size:15px}.staging .plan{height:450px}.staging .note{font-size:13px}
+@media screen and (max-width:860px){.stages{grid-template-columns:1fr}.staging .plan{height:380px}}
+@media print{.staging .plan{height:133mm}.staging p{font-size:10.4pt}.staging h3{margin-top:2.5mm}.step{padding:3mm}.step .meta{font-size:8pt}.staging .note{font-size:9.5pt}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="meta">PostOffice &nbsp; / &nbsp; Altıncı Satır &nbsp; · &nbsp; Yerleşim önerisi</div>
+<h1>Bir milyon zarf için 14 oda</h1>
+<p class="tag">Zarf sayıları onaylandı. Ölçüler ve ekipman yerleri, odalar tamamen doluyken yapılacak deneme için öneridir.</p></div>
+<button id="print">Tüm planları yazdır</button></header>
+<nav aria-label="Plan seç"></nav>
+<div class="config"><div class="tools"><b>Robot menzili &nbsp;</b><button data-m="12" aria-pressed="true">12 m · Prototip</button><button data-m="18" aria-pressed="false">18 m · Deneme</button></div>
+<span id="result" aria-live="polite"></span></div>
+<div id="sheets"></div>
+<footer><button id="prev">← Önceki</button><span class="tag">Odaları incelemek için bir satır seç veya yön tuşlarını kullan. Hesap yöntemi son sayfada.</span><button id="next">Sonraki →</button></footer>
+</main>
+<script>
+const rows=[
+[10,6.76,9,2,-1,"Geniş pencerenin önünde iki metre açık zemin bırakıyoruz. İlk beş zarf ve masaüstü öğütücü ana salondaki Gişe 2’de kalıyor.","İlk hattı sol tarafta deneyelim. Hattın tamamını ilk günden kurmak gerekmiyor. Sağda tek sıra istif olduğundan her desteye doğrudan yaklaşılabilir."],
+[15,6.76,9.5,2,1,"İki duvardaki gömme posta gözleri duvar düzleminde kalıyor. Sol sıradaki zarflar azaldıkça ahşaptaki sel izi görünüyor.","Şarj ve teslim ceplerini karşı duvara taşımayalım. Böylece robot, istiften dönerken oyuncunun geçidini kesmez."],
+[25,6.76,11,3,1,"Telli cam bölme arka duvarın önünde sağdan geçiş bırakıyor. Hat, bölmenin giriş tarafında bitiyor. Camın arkasında istif yok.","Camın ucunda oyuncu ve robotun birbirini görmeden karşılaşabileceği dönüşü ayrıca deneyelim."],
+[35,9.12,10.5,2,1,"Eşiğin iki yanında kalın beton ayaklar var. Girişin ortası açık. İstifler solda, geniş çalışma alanı sağda kalıyor.","Çift sıra başlıyor. Öndeki istif bitince robotun aynı noktadan arkadaki en üst zarfa uzanabildiğini sınayalım."],
+[45,6.76,10,2,-1,"İstifleri sağ tarafa aldık. 06 ile ortak sol duvar ve arka gider açık kalıyor. Zemindeki su izi kesintisiz okunuyor.","Öğütücünün durduğu anda 06’dan gelen sesi hem ayırıcının önünde hem eşikte dinleyelim."],
+[55,9.12,11,2,1,"Hattı sütunun solunda topladık. Sütunun iki yanından yürünebiliyor. Islak topuk izlerinin görüleceği eşikte park alanı yok.","Sağdaki dolaşım alanını ikinci bir hatla doldurmayalım. Sütunun iki yanında yaklaşık 1,74 m açıklık var."],
+[80,11.48,12,2,2,"Köşe pencerelerinin önünde açık zemin, ortada iki hattın arasından geçen düz bir yol var. İlk çift hat denemesi burada.","İki tarafta da teslim ve şarj cepleri var. İki istif sırasının arasında kalan tek bir ortak şarj kuyruğu oluşmuyor."],
+[40,6.76,9,2,1,"07’den sonra tavan alçalıyor. Buzlu camın altındaki iki metrelik boşluk korunuyor. Yalnızca bir hat için yer ayrılıyor.","Kısa odada iki yana istif koymak yerine sol kenarı kullanıyoruz. Yumuşak ışık sağdaki açık zemine düşüyor."],
+[65,9.12,11.5,2,1,"Ceviz L bölmenin arkasına bir çalışma köşesi sığıyor. Robotlar kör köşeye girmeden ana istif sırasını alabiliyor.","Bölmenin gerisinde açıkta kalan tesisat kanalına oyuncu yürüyerek yaklaşabiliyor. Bu köşeye şarj kuyruğu taşmamalı."],
+[85,9.12,13.5,2.5,1,"Taş kemerin ardındaki eski posta ağzı için 2,5 m pay var. Bant kemeri kesmiyor. Sol tarafta uzun bir istif sırası uzanıyor.","İlk denemede uzun sıranın uçlarına bakıyoruz. Kemerin altına ikinci bir bant döşemeden önce robotun gidiş dönüşünü ölçelim."],
+[95,9.12,14,2,1,"İstifler ve hat sol tarafa toplanıyor. Dar üst pencerelerin ışığı, sağ duvardaki bakır telin izine düşüyor.","En uzun tek hatlı oda. Uçtaki istifler bitene kadar robotun her iki yönde de şarja ulaşabildiğini kontrol edelim."],
+[120,11.48,13,3,2,"Eski planın önüne üç metrelik okuma alanı ayırdık. Tuğla çıkıntılar köşelerde kalıyor. İki hat planın görüşünü kapatmıyor.","Oyuncu ortadaki yoldan geldiğinde iki hattın da şarj kuyruğuna girmeden planın karşısında durabilmeli."],
+[145,11.48,14,2.5,2,"Eski yük arabalarının taşla aynı hizadaki iki izi, makinelerin arasından arka duvara uzanıyor. Duvar önünde 2,5 m boşluk var.","İstifleri iki tarafa dengeli dağıtıyoruz. İki robot aynı istifi seçerse sıranın yaya yoluna uzayıp uzamadığını sınayalım."],
+[185,11.48,15,2.5,2,"Her duvar boyunca 69 çift istif yeri var. Ortadaki koridor doğrudan kepenge bakıyor. Önündeki 2,5 m levhayı okumak ve sürgüyü çekmek için boş.","Kapıyı 13’ten sonraki salon eşiğine taşıma önerisi var. Kepengin arkasındaki peronun Gişe 2 ile hizası, yapı kesitinde doğrulanmalı."]
+]
+const fmt=(x,k=2)=>Number(x.toFixed(k)).toLocaleString('tr-TR',{maximumFractionDigits:k}),num=n=>String(n).padStart(2,'0')
+const rooms=rows.map(([k,w,d,back,mode,intro,why],idx)=>{
+ const n=idx+1,count=k*1000,t=mode===2?2:1,banks=n<4?1:2
+ const cols=Math.ceil(count/(675*banks*t)),slots=cols*banks*t,len=cols*.14
+ const start=back+(d-back-2-len)/2,base=Math.min(d-7,Math.max(back,start+len/2-2.1))
+ const drop=base+1.5,dock=base+2.7
+ const trips=Array.from({length:cols},(_,j)=>{
+  const y=start+.07+.14*j
+  const range=5.6+Math.hypot(1.05,y-dock)+Math.hypot(1.05,y-drop)+.2
+  return {y,range}
+ })
+ const peak=trips.reduce((a,b)=>a.range>b.range?a:b)
+ const bad=trips.filter(r=>r.range>12).length
+ const area=w*d
+ return {n,count,w,d,back,mode,intro,why,t,banks,cols,slots,len,start,base,drop,dock,area,peak,bad,trips}
+})
+const sum=(fn,l=1,h=14)=>rooms.slice(l-1,h).reduce((v,r)=>v+fn(r),0)
+function floor(r,phase=0){
+ const {n,w,d,t,mode,slots,cols,banks,len,start,base,back,peak,drop,dock,trips}=r
+ const ink="#cbdcd4",steel="#86b2b6",gold="#ffd48d",wood="#bf8650",green="#85d2b7",night="#122f32",tile="#204347",copper="#fb996e"
+ const rect=(x,y,a,b,fill,stroke="none",width=.025)=>`<rect x="${x}" y="${y}" width="${a}" height="${b}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"/>`
+ const path=(p,k=ink,z=.035,attr="")=>`<path d="${p}" stroke="${k}" stroke-width="${z}" fill="none" ${attr}/>`
+ const seg=(x,y,X,Y,k=ink,s=.035,attr="")=>path(`M${x},${y}L${X},${Y}`,k,s,attr)
+ const label=(x,y,t,k=ink,z=.28,rot=0)=>`<text x="${x}" y="${y}" fill="${k}" text-anchor="middle" transform="rotate(${rot} ${x} ${y})" font-weight="600" font-size="${z}">${t}</text>`
+ const dot=(x,y,z,k)=>`<circle cx="${x}" cy="${y}" r="${z}" fill="${k}"/>`
+ const dash='stroke-dasharray=".13 .11"'
+ const block=(x,y,a,b)=>rect(x,y,a,b,"#537075",ink,.045)+seg(x,y,x+a,y+b,ink,.02)+seg(x+a,y,x,y+b,ink,.02)
+ const glass=(x,a)=>rect(x,-.071,a,.142,"#89d0da",night,.032)
+ let s="",machines="",route="",def="",walls=""
+ const pier=(y)=>block(.03,y,.76,.37)+block(w-.79,y,.76,.37)
+ const gutter=(x,y,a,b)=>rect(x,y,a,b,wood,ink,.027)
+ const id="grid"+n+"p"+phase
+ def=`<defs><pattern id="${id}" width=".5" height=".5" patternUnits="userSpaceOnUse"><path d="M0 .5V0H.5" fill="none" stroke="${ink}" stroke-opacity=".19" stroke-width=".022"/></pattern></defs>`
+ s+=rect(0,0,w,d,tile)+rect(0,0,w,d,`url(#${id})`)+rect(0,0,w,back,"#afd5bc15")+rect(0,d-2,w,2,"#afd5bc15")
+ s+=seg(0,back,w,back,steel,.022,dash)+seg(0,d-2,w,d-2,steel,.022,dash)
+ const axis=t===2?w/2:mode===-1?.905:5.855
+ const p=phase===1?"M5.74 15.07V12.2H1.77V8.5H5.74V1.2":`M${w/2} ${d+.07}V${d-1}H${axis}V${Math.min(back/2,1.2)}H${w/2}`
+ s+=path(p,"#91d6b121",1.4,'stroke-linejoin="round"')+path(p,green,.044,dash)
+ if(t===2&&!phase)s+=label(w/2+.37,d/2,"1,58 m",green,.245,-90)
+ if(n===6)s+=path(`M${axis} 7.42H8.24V3.55H${axis}`,green,.04,dash)
+ if(n===9)s+=path(`M5.855 3.3H8.37`,green,.04,dash)
+ for(let i=0;i<t;i++){
+  const rev=mode===-1||i>0,xx=x=>rev?w-x:x
+  const b=(x,y,a,h,fill,k=ink,z=.023)=>rect(xx(x+(rev?a:0)),y,a,h,fill,k,z)
+  const lab=(x,y,t,k=night,z=.28)=>label(xx(x),y,t,k,z)
+  const unit=(x,y,a,h,code,c,fg=night)=>b(x,base+y,a,h,c,night,.04)+lab(x+a/2,base+y+h/2+.102,code,fg,.3)
+  s+=b(.55,back,2,d-2-back,"#84c6df1a",steel,.022)
+  s+=b(2.55,base,2.4,5,phase===1&&!i?"none":"#15373a",steel,.036)
+  if(phase===1&&!i){
+   for(let j=0;j<24;j++)for(let k=0;k<2;k++)machines+=rect(2.8+.14*j,10+.25*k,.136,.245,"#ffc98b",night,.012)
+  }else{
+  machines+=unit(3.85,.1,.8,.8,"K","#a7cfe1")+unit(3.75,.9,1.2,1.2,"A","#8ec6ca")
+  machines+=unit(4.05,2.1,.6,1.8,"↓","#dcc49d")+unit(3.85,3.9,1,1,"Ö","#e8a371")
+  machines+=unit(2.55,1,1.2,1,"T","#b2d3c8")+unit(2.55,2.2,1.2,1,"Ş","#b2d3c8")+unit(2.65,3.55,1,.9,"B","#648d8e","#fff")
+  machines+=seg(xx(3.15),base+1.85,xx(3.15),base+1.95,night,.15)
+  }
+  for(let j=0;j<cols-(phase&&!i?24:0);j++){
+   const y=start+.14*j
+   for(let k=0;k<banks;k++)machines+=b(.30-.25*k,y,.247,.135,gold,night,.01)
+   if(!phase)machines+=`<g class="trip" data-range="${trips[j].range}">${b(.56,y,.094,.14,"currentColor","none")}</g>`
+  }
+  if(phase)continue
+  const pathPoints=[[3.15,dock],[2.05,dock],[1,peak.y],[2.05,drop],[3.15,drop],[2.05,drop],[2.05,dock],[3.15,dock]]
+  route+=path("M"+pathPoints.map(([x,y])=>xx(x)+","+y).join("L"),"#bae5f7",.048,'stroke-linejoin="round" stroke-dasharray=".10 .07"')
+  route+=dot(xx(1),peak.y,.13,night)+dot(xx(1),peak.y,.084,"#e0f1ff")
+ }
+ walls=path(`M${w/2-.8} ${d}H0V0H${w}V${d}H${w/2+.8}`,ink,.106)
+ walls+=seg(w/2-.78,d-.05,w/2+.78,d-.05,green,.045)
+ const X=w/2
+ switch(n){
+ case 1:walls+=glass(X-1.8,3.6);break
+ case 2:walls+=glass(X-.96,1.92);for(let i=0;i<15;i++)walls+=rect(w-.05,1+i*.5,.09,.45,wood)+rect(-.04,1+i*.5,.09,.45,wood);break
+ case 3:walls+=rect(0,2.36,3.9,.12,"#90d7df",ink);for(let i=1;i<=4;i++)walls+=seg(i*.94,2.28,i*.94,2.6);break
+ case 4:walls+=pier(d-1.61);break
+ case 5:walls+=seg(.08,.32,.08,d-.5,"#a5d1d4",.07,dash)+block(.42,.49,.42,.42);break
+ case 6:walls+=block(6.7,5.14,.68,.72);break
+ case 7:walls+=glass(w-3.8,3.43)+rect(w-.068,.34,.14,2.54,"#89d0da");break
+ case 8:walls+=glass(X-2.42,4.84);break
+ case 9:walls+=gutter(7,4.45,2.12,.18)+gutter(7,4.45,.18,1.56);break
+ case 10:walls+=pier(1.86)+seg(.79,2.04,w-.79,2.04,ink,.05,dash)+gutter(X-.67,0,1.34,.14);break
+ case 11:for(let i=0;i<3;i++)walls+=glass(4.75+i*1.4,.49);walls+=seg(w-.12,.1,w-.12,d-1.25,copper,.064);break
+ case 12:walls+=block(0,.66,1.44,.54)+block(w-1.53,d-1.54,1.53,.51)+gutter(X-1.32,0,2.64,.11);break
+ case 13:for(let i of [-1,1])walls+=seg(X+i*.6,1.89,X+i*.6,d-.7,"#cab28b",.045);for(let i=0;i<3;i++)walls+=rect(1.38+i*3.15,-.08,2.25,.21,"#b97d66");break
+ case 14:walls+=gutter(X-2.05,-.08,4.1,.25);for(let i=0;i<26;i++)walls+=seg(X-1.95+.155*i,-.07,X-1.95+.155*i,.16,night,.022);walls+=pier(1.36);break
+ }
+ walls+=label(X,.62,`${fmt(back)} m açık`,ink,.26)+label(X,d+.62,"GİRİŞ",green,.29)
+ walls+=seg(0,-.44,w,-.44,steel,.023)+seg(-.45,0,-.45,d,steel,.023)+label(X,-.63,fmt(w)+" m",ink,.34)+label(-.67,d/2,fmt(d)+" m",ink,.34,-90)
+ for(let i of [0,w])walls+=seg(i,-.57,i,-.3,steel)
+ for(let i of [0,d])walls+=seg(-.6,i,-.31,i,steel)
+ return `<svg class="plan" viewBox="-1.23 -1.24 ${w+2.03} ${d+2.26}" role="img" aria-label="Oda ${num(n)}. ${phase===1?1:t} hat ve ${phase===2?slots-48:slots} istif. Kapı altta.">${def}${s}${machines}<g class="tour">${route}</g>${walls}</svg>`
+}
+function overview(){
+ const total=sum(r=>r.count)
+ const col=(rs,y)=>{
+  let cursor=26
+  return rs.map(r=>{
+   let x=cursor,width=(r.w+.32)*5
+   cursor+=width
+   return `<a href="#${num(r.n)}"><rect x="${x+.8}" y="${y}" width="${width-1.6}" height="37" fill="${r.t===1?"#376166":"#c29963"}"/><text x="${x+width/2}" y="${y+23}" text-anchor="middle" font-weight="700" font-size="13" fill="${r.t===1?"#f6f2df":"#0e2c31"}">${num(r.n)}</text></a>`
+  }).join("")
+ }
+ const map=`<svg class="map" viewBox="0 0 351 158" role="img" aria-label="01 ile 07 gidiş, 08 ile 13 dönüş, salon eşiğinde 14">
+ ${col(rooms.slice(7,13).reverse(),4)+col(rooms.slice(0,7),117)}
+ <path d="M16 100H334V58H16" stroke="#98c2be" stroke-width="1.5" fill="none"/>
+ <path d="M322 100l-9 -5v10Z M16 58l9 -5v10Z" fill="#f2d099"/>
+ <a href="#14"><rect x="1" y="66" width="35" height="26" fill="#c29963"/><text x="18.5" y="84" text-anchor="middle" font-weight="700" font-size="13" fill="#0e2c31">14</text></a>
+ <text x="45" y="84" font-weight="600" font-size="11" fill="#fae6c9">SALON EŞİĞİ</text>
+ <text x="317" y="84" text-anchor="end" font-size="12" fill="#daebe3">59 m + 59 m</text></svg>`
+ return `<article class="over">
+ <div class="dark">
+ <div class="meta">PostOffice &nbsp; / &nbsp; Mimari taslak</div>
+ <h2 style="margin-top:9px">14 oda, tek arşiv</h2>
+ <div class="stats">
+ <div><div class="stat">${fmt(total)}</div><small>onaylanan zarf</small></div>
+ <div><div class="stat">${fmt(sum(r=>r.area))}</div><small>m² oda tabanı</small></div>
+ <div><div class="stat">${sum(r=>r.t)} hat</div><small>ayrılan azami yer</small></div>
+ <div><div class="stat">${fmt(sum(r=>r.slots))}</div><small>istif yeri</small></div>
+ </div>
+ <div class="meta">U koridor &nbsp; / &nbsp; Kapı sırası</div>${map}
+ <div class="key"><span><i style="background:#46757a"></i>Tek hat</span><span><i style="background:#c29963"></i>Çift hat</span></div>
+ <p>01–07 gidiş, 08–13 dönüş kolunda. <strong>14’ün kapısı</strong> için 13’ten sonraki salon eşiğini öneriyoruz. Şema kapı sırasını gösterir. Salonla peron bağlantısı henüz ölçülmedi.</p>
+ <p>Toplam alan koridorları, ana salonu ve gizli peronu dışarıda bırakır. Hatlar sonradan kurulabilir. Zarf dağılımı sabittir.</p>
+ </div>
+ <div class="overinfo">
+ <div class="row"><div class="meta">Net iç ölçüler</div><span class="tag">Menzil <b class="capval">12</b> m</span></div>
+ <div class="tablewrap"><table>
+ <thead><tr><th>Oda</th><th>Zarf</th><th>En × boy (m)</th><th>m²</th><th>Hat</th><th>İstif yeri</th><th>Tur (m)</th></tr></thead>
+ <tbody>${rooms.map(r=>`<tr data-go="${num(r.n)}">
+ <td><a href="#${num(r.n)}">${num(r.n)}</a></td><td>${fmt(r.count)}</td><td>${fmt(r.w)} × ${fmt(r.d)}</td>
+ <td>${fmt(r.area)}</td><td>${r.t}</td><td>${r.slots}</td><td><span class="status" data-peak="${r.peak.range}">${fmt(r.peak.range)}</span></td></tr>`).join("")}</tbody>
+ <tfoot><tr><td>Σ</td><td>${fmt(total)}</td><td></td><td>${fmt(sum(r=>r.area))}</td><td>${sum(r=>r.t)}</td><td>${fmt(sum(r=>r.slots))}</td><td></td></tr></tfoot>
+ </table></div>
+ <p class="small"><b>Tur</b> sütunu, kendi hattının en uzak istifine gidip ayırıcıya teslim eden ve şarja dönen robotun örnek yolunu gösterir. 20 cm emniyet payı dahildir. Üçgen, seçilen menzilin aşıldığını gösterir.</p>
+ <p class="small">Önceki taslakta odaların toplamı 497,2 m² idi. Yeni öneri yaklaşık üç kat alan kullanır. En büyük farkı iki sıra üretim hattı, ayrı kuyruk cepleri ve açık yaya yolu yaratıyor.</p>
+ </div></article>`
+}
+function page(r){
+ const {n,count,w,d,t,banks,slots,cols,area,intro,why,peak,len}=r
+ return `<article class="sheet">
+ <figure>
+ <div class="row"><span class="meta">Oda ${num(n)} &nbsp; / &nbsp; Üstten görünüş</span><span class="tag">0,5 m kareler</span></div>
+ ${floor(r)}
+ <figcaption class="key"><span><i style="background:#ffd48d"></i>İstif</span><span><i style="background:#85d2b7"></i>Yaya yolu</span><span><i class="track"></i>Örnek robot turu</span><span><i style="background:#ff6c50"></i>Seçili menzili aşan istif yüzü</span></figcaption>
+ </figure>
+ <section class="info">
+ <div class="print meta">PostOffice &nbsp; / &nbsp; Çalışma hatları <span>Taslak &nbsp; ${num(n)} / 14</span></div>
+ <div class="row"><h2>Oda ${num(n)}</h2><div class="tag"><b>${fmt(w)} × ${fmt(d)} m</b><br>${fmt(area)} m² net taban</div></div>
+ <div class="nums">
+ <div><b class="value">${fmt(count)}</b><small>zarf</small></div>
+ <div><b class="value">${slots}</b><small>istif yeri</small></div>
+ <div><b class="value">${t} hat</b><small>${t*2} robotluk deneme</small></div>
+ </div>
+ <p>${intro}</p>
+ <h3>İstif düzeni</h3>
+ <p>${t===2?"Her iki duvarda":"Tek duvarda"} ${fmt(len)} m boyunca ${cols} ${banks===1?"tekli":"çiftli"} istif yeri. Her istifte ortalama ${fmt(Math.round(count/slots))} zarf var.${banks===2?" Ön sıra boşalınca arkadaki istif erişime açılır.":""}</p>
+ <h3>Çalışma alanı</h3><p>${why}</p>
+ <aside class="note">
+ <b><span class="status" data-peak="${peak.range}">${fmt(peak.range)} m</span> &nbsp;·&nbsp; En uzun örnek tur &nbsp; / &nbsp; <span class="capval">12</span> m menzil</b>
+ <span data-trip="${n}"></span> Bu hesap tek istifte dolan ve kendi hattına dönen robot içindir.</aside>
+ <div class="codes"><b>K</b> Pul kontrolü &nbsp; <b>A</b> Ayırıcı &nbsp; <b>↓</b> Boş zarf bandı &nbsp; <b>Ö</b> Ayaklı öğütücü<br><b>T</b> Teslim &nbsp; <b>Ş</b> Zemin tipi şarj &nbsp; <b>B</b> Sıra &nbsp; · &nbsp; Hat başına 5 × 2,4 m</div>
+ </section>
+ </article>`
+}
+function stage(){
+ const r=rooms[13]
+ return `<article class="master staging">
+ <div class="meta">Oda 14 &nbsp; / &nbsp; İstifleri açarak yer kazanma</div>
+ <h2 style="margin:6px 0 15px">Kepenge giden yol</h2>
+ <div class="stages">
+ <div class="step"><div class="meta">İlk giriş &nbsp; · &nbsp; 185.000</div>${floor(r,1)}</div>
+ <div class="step"><div class="meta">Ön sıra bitince &nbsp; · &nbsp; 152.840</div>${floor(r,2)}</div>
+ <div>
+ <h3>Kapıdan bakınca</h3><p>Odalardaki 1.496 istifin tabanı toplam 52,36 m² tutuyor. Bu, oda alanının yalnızca %3,5’i. 14’te bir kısmını girişten görünen boşluğa taşırsak kepengin altındaki tel ve sürgü daha geç fark edilir.</p>
+ <h3>Önce sağ hat</h3><p>Soldaki 138 istifin 48’ini iki sıra hâlinde enine çeviriyoruz. Sağ hat için yer açık. İlk işlem için soldaki hatta ihtiyaç yok. Yaya yolu soldan dolanır.</p>
+ <h3>Sonra sol hat</h3><p>48 istifin her birinde 670 zarf varsayarsak 32.160 zarf işlendiğinde ikinci hatta yer açılır. Örnekte bu sırada başka istif işlenmedi.</p>
+ <div class="note">Bu sayfa olası bir giriş düzenidir. 14’ün kapasite çiziminde iki hattı tam yük altında kontrol etmek için 185.000 zarfı duvar boyunca gösterdik. Görüşü ve ilk yaklaşma yolunu oyuncu kamerasından sınamak gerekiyor.</div>
+ </div></div></article>`
+}
+function run(){
+ const method=`<article class="master">
+ <div class="meta">PostOffice &nbsp; / &nbsp; Hesap ve sınırlar</div>
+ <h2 style="margin:7px 0 12px">Ölçüleri nasıl seçtik?</h2>
+ <p>Yalnızca oda başına zarf sayıları kesinleşti. Çizimler tam dolu odada gelecekteki donanımın yerini sınar. İlk mimari gezintide zarflar ve makineler gösterilmeyecek.</p>
+ <div class="method">
+ <section><h3>İstiflerin sığması</h3>
+ <p>Örnek zarf 22 × 11 cm ve 2 mm kalınlıkta. Hafif dağınık bir istife 25 × 14 cm taban, ortalama 1,35 m yükseklik ve 675 zarf ayırdık. Her odada sayıyı eşit yaydık. Küsuratlar komşu istiflere birer zarf olarak dağıtılır.</p>
+ <h3>Bir hattın yerleşimi</h3>
+ <p>5 × 2,4 m alanın yarısı ekipmana, diğer yarısı yanaşmaya ayrılır. 0,8 × 0,7 m kontrol makinesi ayırıcının pul çıkışındadır. 1,2 × 1,1 m ayırıcıdan çıkan boş zarflar, 1,8 × 0,6 m bantla 1 × 1 m ayaklı öğütücüye gider. Bunlar yer paylarıdır. Eski mekanik denemede bant 1,10 m idi.</p>
+ <h3>Yürüyüş ve şarj</h3>
+ <p>Robot için 60 cm çap varsaydık. Teslim ve zemine gömülü şarj için ayrı ayrı 1,2 × 1 m, sıra için 1 × 0,9 m yer var. İki robotlu denemede biri şarj olurken diğeri cepte bekleyebilir. 2 m robot yoluna ek olarak en az 1,4 m yaya yolu ve girişte 2 × 2 m dönüş alanı hedefliyoruz.</p>
+ <h3>Koridor</h3>
+ <p>Duvar payı 32 cm. Oda cepheleri eski 4,72 m aralığın 1,5 / 2 / 2,5 katı. 59 m her koldaki cephelerin toplamıdır. Dönüş sahanlığı, salon eşiği ve peron bağlantısı ayrıca ölçülmeli.</p>
+ </section>
+ <section>
+ <h3>Robotun turu</h3>
+ <p>Robot kendi tarafındaki şarj cebinden çıkıp en uzaktaki istif yüzüne yaklaşır. Ayırıcıya teslim eder ve şarja döner. İki ceple ortak yol arasındaki dört geçiş 1,10’ar metre, cepler arası yol 1,20 m. İstife giden iki çapraz geçişte yatay fark 1,05 m. Düşey fark her istif sırası için yeniden hesaplandı. Tura 20 cm emniyet payı eklendi.</p>
+ <h3>Sonuçların okunması</h3>
+ <p>12 m menzil mevcut küçük mekanik denemenin değeridir. 09–14’te en az bir örnek rota bu sınırı aşıyor. En uzun tur 11’de ${fmt(Math.max(...rooms.map(r=>r.peak.range)))} m. 18 m, yeni odalarda karşılaştırmak için seçilen deneme değeridir. Gerçek batarya ve şarj süresi değişmedi.</p>
+ <h3>Oyunda sınanacaklar</h3>
+ <p>Oyuncu robotlara bölge atamaz. Hesap aynı taraftaki turları örnekler. Gerçekte en yakın erişilebilir istif karşı tarafta kalabilir. Birden çok istifte dolma, arkadaki zarfa uzanma, kuyruk ve engelden kaçınma mesafeyi değiştirebilir. Tam şarjla ulaşılamayan iş, tekrar tekrar şarja yönlendirmemeli.</p>
+ <div class="note"><b>Önce 03, 06, 09, 11 ve 14</b>Cam geçidi, sütun çevresi, kör köşe, en uzak istif ve iki dolu hattı sırayla sınayalım. Bir hattın işlem hızı ve 3–5 saatlik oyun süresi bu çizimlerle doğrulanamaz.</div>
+ </section></div></article>`
+ const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
+ const names=["Özet",...rooms.map(r=>num(r.n)),"Giriş","Hesap"],hashes=["ozet",...names.slice(1,15),"giris","hesap"]
+ q("nav").innerHTML=names.map((x,i)=>`<a href="#${hashes[i]}" aria-label="${i>0&&i<15?"Oda ":""}${x}">${x}</a>`).join("")
+ q("#sheets").innerHTML=overview()+rooms.map(page).join("")+stage()+method
+ const idx=()=>Math.max(0,hashes.indexOf(location.hash.substring(1)))
+ function show(){
+  const i=idx()
+  all("article").forEach((a,j)=>a.hidden=i!==j)
+  all("nav a").forEach((a,j)=>{if(i===j)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})
+  q("#prev").disabled=!i;q("#next").disabled=i===16
+  document.title="PostOffice · Arşiv odaları / "+(i>0&&i<15?"Oda ":"")+names[i]
+ }
+ function setRange(m){
+  all("[data-m]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.m)===m)))
+  all(".capval").forEach(b=>b.textContent=m)
+  all(".trip").forEach(b=>b.classList.toggle("far",Number(b.dataset.range)>m))
+  all(".status").forEach(b=>b.classList.toggle("warn",Number(b.dataset.peak)>m))
+  all("[data-trip]").forEach(el=>{
+   const r=rooms[Number(el.dataset.trip)-1],k=r.trips.filter(v=>v.range>m).length*r.t
+   el.textContent=k?`${r.cols*r.t} yaklaşma noktasının ${k} tanesinde örnek tur menzili aşıyor.`:"Tüm örnek turlar seçili menzile sığıyor."
+  })
+  const hit=rooms.filter(r=>r.peak.range>m).length
+  q("#result").textContent=hit?`${hit} odada örnek tur menzili aşıyor.`:"14 odadaki örnek turlar menzile sığıyor."
+ }
+ const move=d=>{const i=idx()+d;if(i>=0&&i<17)location.hash=hashes[i]}
+ q("#prev").onclick=()=>move(-1);q("#next").onclick=()=>move(1);q("#print").onclick=()=>window.print()
+ all("[data-m]").forEach(b=>b.onclick=()=>setRange(Number(b.dataset.m)))
+ all("[data-go]").forEach(el=>el.onclick=()=>{location.hash=el.dataset.go})
+ window.addEventListener("hashchange",show)
+ window.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.altKey||e.shiftKey||e.metaKey)return
+  if(e.key==="ArrowRight")move(1)
+  if(e.key==="ArrowLeft")move(-1)
+ })
+ show();setRange(12)
+}
+run()
+</script>
+</body>
+</html>

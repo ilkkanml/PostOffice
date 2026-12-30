@@ -1,0 +1,239 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostOffice · İl tabloları</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1718;color:#f2e9d7;font:16px/1.4 'Segoe UI',sans-serif}
+body:before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 36% 7%,#243e3c,transparent 72%),linear-gradient(110deg,#122121,#0c1718 87%)}
+main{max-width:1190px;margin:auto;padding:22px 36px 32px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 43px/1.12 Georgia,serif}h2{font-size:28px}h3{font-size:23px}
+header,.bar,footer,.head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding-bottom:13px;border-bottom:1px solid #ffffff38}
+.small,header,footer{font:600 13px/1.5 Consolas,monospace;letter-spacing:.11em;color:#e2bf86}
+.head{padding:17px 0 21px}.head p{color:#cfd7cd;font-size:15px;margin-top:6px}
+button,select{cursor:pointer;background:#1a2b2b;border:1px solid #58635b;color:#fff1d8;font:inherit;padding:9px 12px;border-radius:3px}
+button:hover,select:hover{border-color:#ecc478}button:focus-visible,select:focus-visible{outline:3px solid #fcd282;outline-offset:3px}
+.showcase{display:grid;grid-template-columns:1.56fr 1fr;gap:32px;align-items:center}
+.frame{box-shadow:0 10px 24px #0009,0 0 0 1px #986543,inset 0 0 0 3px #32180d,inset 0 0 0 5px #825336,inset 0 0 2px 9px #3b2012,inset 0 0 0 13px #754226;
+background:repeating-linear-gradient(2deg,#0003 0 2px,transparent 2px 6px),linear-gradient(120deg,#4d2914,#af7546,#402014 78%,#8f532e);padding:22px;position:relative}
+.mat{background:radial-gradient(ellipse at 50% 0,#2e4740,#12231f 74%);border:4px ridge #c59b58;box-shadow:0 0 12px #130701,inset 0 0 22px #000b;padding:16px}
+.mount{border:1px solid #bc995b99;padding:12px 4% 16px;position:relative}
+.plate{width:80%;margin:0 auto 13px;text-align:center;padding:5px 10px;border:3px double #654226;color:#2d2014;background:linear-gradient(105deg,#b48e51,#f1d393,#b98e50);box-shadow:0 3px 6px #0009;font: bold clamp(18px,2.2vw,29px) Georgia;letter-spacing:.04em;position:relative}
+.plate:after,.plate:before{content:'▪';position:absolute;top:50%;transform:translateY(-50%);font:16px Georgia;color:#5b3817}.plate:before{left:6px}.plate:after{right:6px}
+.holes{display:flex;justify-content:center;gap:14px 5%;flex-wrap:wrap}
+.slot{width:26%;aspect-ratio:1;box-shadow:inset 0 3px 12px #0009,0 1px 0 #d9bc784d;outline:1px solid #ab996955;outline-offset:3px;background:#0c171533;display:grid;place-items:center;color:#b39962;font:19px Georgia}
+.slot.active{cursor:pointer;outline:2px solid #ffcf72;box-shadow:0 0 25px #f1c37770,inset 0 0 15px #986530}
+.stamp{display:block;width:100%;aspect-ratio:1;background-size:800% 800%;box-shadow:1px 2px 6px #000a;mask:radial-gradient(circle at 0 0,transparent 1.8px,#000 2px) 0 0/8px 8px,radial-gradient(circle at 100% 100%,transparent 1.8px,#000 2px) 0 0/8px 8px;mask-composite:add}
+.location{text-align:center;font-size:14px;color:#d6c9ab;margin-top:13px}
+aside{padding:0 5px}#light{display:inline-block;width:11px;height:11px;border:1px solid #f6d7ab90;background:#92c3a5;box-shadow:0 0 15px #acf3b5;border-radius:50%;margin-right:8px}
+#light.alert{background:#ffc360;box-shadow:0 0 12px #ffad00}
+aside h2{margin:9px 0 16px}#info{min-height:3.1em;font-size:16px;color:#cbd0c6}
+.ticket{display:flex;align-items:center;gap:20px;background:linear-gradient(120deg,#ddc8a0,#f1e6cd);color:#2e251c;padding:15px 19px;box-shadow:0 6px 16px #0005;border-top:1px solid #ebc27d;margin-bottom:14px}
+#sample{width:92px;flex-shrink:0;transform:rotate(-4deg)}.ticket .small{color:#725031;letter-spacing:.07em;font-size:12px}
+#name{margin:4px 0 5px}.ticket p{font:15px Georgia}.go{background:#e4bf82;color:#241b0e;border:1px solid #efcd99;font-weight:650;width:100%;margin:12px 0 10px;padding:12px}.go:hover{background:#f6d59d}
+kbd{font:14px Consolas;border:1px solid #654c2a;border-radius:3px;padding:1px 6px;margin-right:10px}
+#route{color:#d4c6ad;font-size:14px;min-height:24px}.separator{padding:16px 0 12px;border-top:1px solid #ffffff45;margin-top:22px}
+.bar p{color:#c3d1c9;font-size:14px}
+nav{display:grid;grid-template-columns:112px 1fr;gap:11px;align-items:stretch}
+#entry{height:100%;width:100%;font-size:16px}
+.numbers{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
+.num{padding:0;font:14px/2.3 Consolas;background:#142321;color:#ebdbc2;border:1px solid #a5906744;border-radius:2px}
+.num.done{color:#92deb4;border-color:#79c59a;box-shadow:inset 0 -3px #79c59a}
+.num.chosen{background:#e6c080;color:#2e2113;border-color:#ffe3a4}
+.legend{display:flex;justify-content:space-between;margin-bottom:2px;letter-spacing:.04em;font-size:12px}
+.lane+.lane{margin-top:8px}footer{font-size:11px;color:#afc1b8;padding-top:16px;letter-spacing:.05em}
+#reset{border:none;background:none;padding:5px 0;text-decoration:underline;color:#d9c69d;font:14px 'Segoe UI'}
+@media(max-width:970px){.numbers{grid-template-columns:repeat(20,1fr)}.showcase{gap:20px;grid-template-columns:1.2fr 1fr}.plate{width:95%}main{padding:18px}.ticket{padding:12px}#sample{width:74px}#info{font-size:15px}nav{grid-template-columns:96px 1fr}.mat{padding:10px}}
+@media(max-width:750px){.showcase{grid-template-columns:1fr}.head,.separator{flex-wrap:wrap;gap:9px}h1{font-size:32px}header,.small{font-size:11px}select{width:100%}aside{padding:0}.numbers{grid-template-columns:repeat(10,1fr)}nav{grid-template-columns:1fr}#entry{padding:4px}.plate{font-size:clamp(14px,4vw,21px)}.frame{padding:17px}.mat{padding:5px}.mount{padding:10px}#info{min-height:auto}.slot{font-size:14px}.ticket h3{font-size:19px}footer{flex-wrap:wrap}}
+</style>
+<main>
+<header><span>POSTOFFICE &nbsp; / &nbsp; MÜZE ARŞİVİ</span><span>ETKİLEŞİMLİ TASLAK</span></header>
+<div class="head"><div><h1>İl tabloları</h1><p>Bir il seç. Baskıyı duvara yerleştir, asıl pulun satış yolunu izle.</p></div><select id="picker" aria-label="İl seç"></select></div>
+<div class="showcase">
+<div><div class="frame"><div class="mat"><div class="mount"><div class="plate" id="plate"></div><div class="holes" id="slots"></div></div></div></div><div id="location" class="location"></div></div>
+<aside><div aria-live="polite"><div class="small"><i id="light"></i><span id="alarm"></span></div><h2 id="title"></h2>
+<div class="ticket"><div id="sample"></div><div><div id="room" class="small"></div><h3 id="name"></h3><p id="serial"></p></div></div>
+<p id="info"></p></div><button class="go" id="take"></button><div id="route"></div></aside></div>
+<div class="bar separator"><h3>Giriş ve iki koridor</h3><p id="total"></p></div>
+<nav aria-label="İl plakalarına göre tablo seçimi"><button class="num" data-n="6" id="entry">Giriş<br>06 Ankara</button><div id="lanes"></div></nav>
+<footer><span>81 TABLO &nbsp; · &nbsp; 405 PUL &nbsp; / &nbsp; BU ÖNİZLEME OYUN KAYDINI ETKİLEMEZ</span><button id="reset">Taslağı sıfırla</button></footer>
+</main><script>
+// Plaka sırasıyla il adı ve beş baskı dizini (mimari, coğrafya, bitki, zanaat, hayvan).
+// İstanbul'un beş motifi ayrı İstanbul levhasından alınır.
+window.iller = [
+  ["Adana", 0, 15, 0, 6, 3],
+  ["Adıyaman", 0, 11, 3, 0, 1],
+  ["Afyonkarahisar", 1, 14, 15, 0, 8],
+  ["Ağrı", 4, 0, 2, 0, 9],
+  ["Amasya", 14, 13, 8, 1, 2],
+  ["Ankara", 1, 1, 2, 6, 6],
+  ["Antalya", 6, 5, 7, 11, 4],
+  ["Artvin", 0, 7, 5, 12, 14],
+  ["Aydın", 6, 13, 1, 4, 0],
+  ["Balıkesir", 15, 12, 1, 9, 3],
+  ["Bilecik", 2, 10, 10, 7, 5],
+  ["Bingöl", 0, 3, 8, 0, 14],
+  ["Bitlis", 11, 9, 8, 6, 15],
+  ["Bolu", 9, 9, 8, 3, 12],
+  ["Burdur", 6, 9, 13, 0, 3],
+  ["Bursa", 7, 0, 1, 15, 0],
+  ["Çanakkale", 15, 8, 3, 7, 4],
+  ["Çankırı", 2, 11, 2, 4, 6],
+  ["Çorum", 2, 7, 2, 1, 10],
+  ["Denizli", 6, 4, 3, 6, 0],
+  ["Diyarbakır", 1, 15, 0, 1, 8],
+  ["Edirne", 7, 15, 12, 6, 0],
+  ["Elazığ", 1, 9, 3, 1, 15],
+  ["Erzincan", 0, 7, 3, 1, 11],
+  ["Erzurum", 11, 0, 2, 5, 9],
+  ["Eskişehir", 13, 1, 2, 7, 13],
+  ["Gaziantep", 1, 11, 14, 1, 5],
+  ["Giresun", 1, 12, 4, 12, 4],
+  ["Gümüşhane", 12, 0, 8, 5, 11],
+  ["Hakkâri", 4, 0, 15, 0, 11],
+  ["Hatay", 4, 13, 7, 15, 0],
+  ["Isparta", 5, 9, 6, 0, 13],
+  ["Mersin", 1, 2, 7, 12, 4],
+  ["İstanbul", 4, 5, 6, 7, 8],
+  ["İzmir", 2, 2, 1, 10, 3],
+  ["Kars", 1, 0, 2, 0, 9],
+  ["Kastamonu", 9, 7, 8, 3, 12],
+  ["Kayseri", 11, 0, 11, 0, 9],
+  ["Kırklareli", 3, 10, 12, 12, 12],
+  ["Kırşehir", 5, 1, 3, 8, 3],
+  ["Kocaeli", 2, 8, 4, 9, 4],
+  ["Konya", 5, 1, 2, 6, 3],
+  ["Kütahya", 6, 10, 10, 2, 12],
+  ["Malatya", 5, 13, 11, 1, 14],
+  ["Manisa", 7, 13, 3, 6, 9],
+  ["Kahramanmaraş", 1, 3, 1, 1, 13],
+  ["Mardin", 4, 11, 3, 5, 2],
+  ["Muğla", 14, 2, 1, 11, 14],
+  ["Muş", 0, 1, 15, 6, 8],
+  ["Nevşehir", 14, 6, 3, 7, 9],
+  ["Niğde", 11, 0, 8, 0, 11],
+  ["Ordu", 9, 3, 4, 12, 14],
+  ["Rize", 0, 3, 5, 12, 14],
+  ["Sakarya", 0, 9, 4, 12, 8],
+  ["Samsun", 8, 15, 4, 11, 8],
+  ["Siirt", 1, 7, 14, 6, 11],
+  ["Sinop", 8, 2, 4, 11, 4],
+  ["Sivas", 5, 1, 2, 8, 9],
+  ["Tekirdağ", 9, 8, 12, 4, 4],
+  ["Tokat", 2, 13, 3, 1, 8],
+  ["Trabzon", 12, 3, 4, 5, 15],
+  ["Tunceli", 0, 7, 15, 8, 11],
+  ["Şanlıurfa", 1, 11, 0, 1, 2],
+  ["Uşak", 0, 7, 2, 0, 10],
+  ["Van", 1, 9, 8, 0, 7],
+  ["Yozgat", 2, 10, 2, 0, 12],
+  ["Zonguldak", 8, 8, 4, 11, 4],
+  ["Aksaray", 5, 7, 2, 0, 3],
+  ["Bayburt", 1, 3, 2, 6, 14],
+  ["Karaman", 1, 1, 8, 6, 10],
+  ["Kırıkkale", 10, 1, 2, 14, 10],
+  ["Batman", 0, 7, 14, 6, 2],
+  ["Şırnak", 0, 0, 9, 0, 11],
+  ["Bartın", 9, 2, 4, 11, 4],
+  ["Ardahan", 1, 9, 2, 6, 14],
+  ["Iğdır", 5, 0, 11, 0, 0],
+  ["Yalova", 9, 5, 8, 4, 5],
+  ["Karabük", 3, 10, 6, 13, 12],
+  ["Kilis", 4, 13, 1, 1, 2],
+  ["Osmaniye", 1, 3, 1, 12, 14],
+  ["Düzce", 6, 5, 4, 12, 2]
+];
+
+const motifs=[
+ 'Taş köprü|Kale|Saat kulesi|Cumbalı sokak|Taş konaklar|Taç kapı|Antik sütunlar|Kubbe|Kıyı feneri|Ahşap konak|Viyadük|Kümbet|Dağ manastırı|Tren garı|Kaya mezarları|Yel değirmeni',
+ 'Karlı dağ|Bozkır|Koy|Yayla|Traverten|Şelale|Peri bacaları|Kanyon|Yelken|Göl|Orman|Kızıl tepeler|Adacık|Meyve bahçesi|Kayalık|Sazlık',
+ 'Pamuk|Zeytin|Buğday|Üzüm|Fındık|Çay çiçeği|Gül|Portakal|Elma|Nar|Kiraz|Kayısı|Ayçiçeği|Lavanta|Fıstık|Gelincik',
+ 'Kilim|Bakır ibrik|Çini|Ahşap kaşık|Oya|Telkâri|Dokuma tezgâhı|Çömlek|Bağlama|Pirinç fener|Nazar boncuğu|Ahşap tekne|Sepet|Cezve|Eyer|İpek',
+ 'Leylek|Kartal|Kırlangıç|Flamingo|Martı|Saka|Tiftik keçisi|Beyaz kedi|Manda|At|Tilki|Dağ keçisi|Geyik|Kelebek|Arı|Alabalık'
+].map(row=>row.split('|'))
+const wonders=['Keops Piramidi','Babil’in Asma Bahçeleri','Zeus Heykeli','Artemis Tapınağı',
+               'Halikarnas Mozolesi','Rodos Heykeli','İskenderiye Feneri']
+const post=['Posta treni','Posta borusu','Hava postası','Postacı çantası',
+            'Kız Kulesi','Galata Kulesi','Boğaz vapuru','Haydarpaşa Garı','Erguvan']
+const source='../../.codex/worktrees/peel/prototypes/postoffice-concept/PostOffice/SourceArt/Stamps/Page';
+const node=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const city=n=>iller[n-1][0];
+let selected=6;
+const pages=Array.from({length:82},()=>({filled:0,hand:false,placed:false,sent:0,paid:0,trip:''}));
+for(let p=1;p<=81;p++)node('picker').add(new Option(pad(p)+'  ·  '+city(p),String(p)));
+for(const side of [1,2]){
+ const group=document.createElement('div');group.className='lane';
+ group.innerHTML='<div class="small legend"><span>'+side+'. KORİDOR</span><span>40 TABLO</span></div><div class="numbers"></div>';
+ for(let i=side===1?1:42;i<=(side===1?41:81);i++)if(i!==6){
+   const b=document.createElement('button');
+   b.className='num';b.dataset.n=i;b.textContent=pad(i);
+   b.title=pad(i)+' '+city(i);b.setAttribute('aria-label',b.title);group.lastChild.append(b);
+ }
+ node('lanes').append(group);
+}
+function image(n,id){
+ const index=4+(n-1)*5+id;
+ const img=document.createElement('span');
+ img.className='stamp';
+ img.style.backgroundImage='url("'+source+Math.floor(index/64)+'.png")';
+ img.style.backgroundPosition=(100*(index%8)/7)+'% '+(100*(Math.floor(index/8)%8)/7)+'%';
+ img.role='img';img.setAttribute('aria-label',caption(n,id));return img;
+}
+function caption(n,id){
+ const item=iller[n-1][id+1];
+ return n===34?post[item]:motifs[id][item];
+}
+function display(){
+ const n=selected,p=pages[n],m=p.filled,full=m===5,j=p.placed?m-1:m,first=m===0&&!p.hand;
+ const district=n===6?'Giriş salonu':n<42?'1. koridor':'2. koridor';
+ const room=n<=15?Math.ceil(n/5):3+Math.ceil((n-15)/6);
+ node('picker').value=String(n);
+ node('plate').textContent=pad(n)+'  ·  '+city(n).toLocaleUpperCase('tr-TR');
+ node('slots').replaceChildren();
+ for(let i=0;i<5;i++){
+  const holder=document.createElement('div');
+  holder.className='slot'+(p.hand&&i===m?' active':'');
+  holder.title=caption(n,i);
+  holder.append(i<m?image(n,i):['I','II','III','IV','V'][i]);
+  node('slots').append(holder);
+ }
+ node('location').textContent=district+'   /   '+m+' / 5 pul yerleştirildi';
+ node('light').className=first?'alert':'';
+ node('alarm').textContent=first?'KONTROL MAKİNESİ DURDU':'HAT ÇALIŞIYOR';
+ node('title').textContent=full?'İl tablosu tamamlandı':p.placed?'Baskı yerini aldı':p.hand?'Baskı elinde':first?'İlk keşif alarmı':'Yeni baskı çekmecede';
+ node('sample').replaceChildren(image(n,j));
+ node('room').textContent='ODA '+pad(room)+'    /    '+pad(n)+' '+city(n).toLocaleUpperCase('tr-TR');
+ node('name').textContent=caption(n,j);
+ node('serial').textContent='Oda damgası kaydedildi';
+ node('info').textContent=full?'Beş baskı da yerinde. Başka bir il seçerek o ilin ilk keşfini deneyebilirsin.':p.placed?'Bu ilde sonraki keşifler makineyi durdurmayacak. Yeni bir pulu deneyebilir veya başka bir il seçebilirsin.':p.hand?'Baskıyı '+city(n)+' tablosunun ışıklı yuvasına yerleştir. Asıl pulun satışı ayrı ilerliyor.':first?'Bu ilin ilk pulu bulundu. Baskıyı alınca makine yeniden çalışacak ve asıl pul satış kasetine geçecek.':'Bu ilin sonraki pullarında alarm çalmıyor. Baskıyı istediğin zaman alabilirsin. Asıl pul kasete gidiyor.';
+ node('take').innerHTML='<kbd>E</kbd>'+(full?'Sonraki ile geç':p.placed?'Sonraki keşfi dene':p.hand?'Tabloya yerleştir':first?'Baskıyı al ve hattı başlat':'Baskıyı çekmeceden al');
+ node('route').textContent=(p.trip|| (p.paid?'Gişe 1’e teslim edildi':'Asıl pul makinede bekliyor'))+'  ·  '+p.paid+' pul satıldı';
+ node('total').textContent=pages.filter(q=>q.filled).length+' ilde sergi başladı   ·   '+pages.reduce((a,q)=>a+q.filled,0)+' / 405 pul';
+ for(const b of document.querySelectorAll('.num')){
+   const i=Number(b.dataset.n);b.classList.toggle('chosen',i===n);b.classList.toggle('done',pages[i].filled>0);
+   b.setAttribute('aria-pressed',i===n?'true':'false');
+ }
+}
+function select(n){selected=n;display()}
+function send(p){
+ const trip=++p.sent;
+ p.trip='Asıl pul kasette';
+ setTimeout(()=>{if(trip===p.sent)p.trip='Kaset Gişe 1 yolunda';if(p===pages[selected])display()},900);
+ setTimeout(()=>{p.paid++;if(trip===p.sent)p.trip='';if(p===pages[selected])display()},2500);
+}
+function action(){
+ const p=pages[selected];
+ if(p.filled===5){select(selected%81+1);return}
+ if(p.placed){p.placed=false;send(p)}else if(p.hand){
+  p.filled++;p.hand=false;p.placed=true;
+ }else{
+  p.hand=true;
+  if(!p.filled)send(p);
+ }
+ display();
+}
+node('take').onclick=action;
+node('picker').onchange=e=>{select(Number(e.target.value));node("take").focus({preventScroll:true})};
+node('slots').onclick=e=>{if(e.target.closest('.active'))action()};node('reset').onclick=()=>location.reload();
+document.querySelectorAll('.num').forEach(b=>b.onclick=()=>select(Number(b.dataset.n)));
+document.addEventListener('keydown',e=>{if(!e.repeat&&e.target.tagName!=='SELECT'&&e.key.toLowerCase()==='e')action()});
+display();
+</script></html>

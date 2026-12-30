@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostOffice · Arayüz denemeleri</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131815;color:#f3ead8;font:15px "Segoe UI",sans-serif;--gold:#edc486;--line:#43493e}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:1px solid transparent;border-radius:5px;padding:9px 14px;white-space:nowrap}
+button:hover{background:#2c342f}button:focus-visible{outline:2px solid #ffcf89;outline-offset:2px}
+button[aria-pressed=true]{background:#edd3a4;color:#191e1b;font-weight:600}button b{font:14px Georgia;margin-right:10px;opacity:.8}
+main{margin:auto;width:min(95vw,1540px,calc((100vh - 174px)*16/9));min-width:min(95vw,900px);padding:16px 0 20px}
+header,nav,footer,.brand,.tools{display:flex;align-items:center;gap:8px}
+header,footer{justify-content:space-between;flex-wrap:wrap}
+header{margin-bottom:14px}.brand{font:22px Georgia;letter-spacing:.3px}.brand svg{width:30px;color:var(--gold)}
+.tools button{border:1px solid var(--line)}.tools svg{width:18px;vertical-align:middle}
+footer{margin-top:12px}footer nav{flex-wrap:wrap;gap:3px}footer button{padding:7px 12px;font-size:14px}
+.comment{margin:7px 0 0;color:#bfc2b5;font-size:14px}#step{font:14px Georgia;color:var(--gold);margin-left:8px}
+.frame{position:relative;overflow:hidden;aspect-ratio:16/9;width:100%;background:black;isolation:isolate}
+.frame>img,.frame>svg{width:100%;height:100%;position:absolute;inset:0;display:block}
+#wall{display:grid;gap:16px}#wall.many{grid-template-columns:repeat(3,1fr)}
+body:has(.many) main{width:96vw;max-width:2400px}
+figure{margin:0}figcaption{margin-bottom:9px;font:20px Georgia;color:var(--gold)}
+:fullscreen{background:#000;display:grid;place-items:center;width:100vw;height:100vh}
+:fullscreen #wall{width:min(100vw,177.7778vh)}:fullscreen #wall.many{width:98vw}:fullscreen{overflow-y:auto}
+@media(max-width:1150px){#wall.many{grid-template-columns:1fr}header{gap:13px}button{font-size:14px;padding:8px}.brand{font-size:18px}main{width:96vw;min-width:0}}
+@media(max-width:600px){header nav{order:3}nav{flex-wrap:wrap;gap:2px}button b{margin-right:4px}footer button{padding:6px}footer{gap:4px}}
+body.raw{background:black}body.raw main,body.raw #wall,body.raw .frame{margin:0;padding:0;min-width:0;width:100%;max-width:none;gap:0}
+body.raw header,body.raw footer,body.raw .comment{display:none}
+body.raw figcaption{color:#edd3a4;margin:0;line-height:60px;font-size:24px;padding-left:33px;background:#17211f}
+body.raw #wall.many{grid-template-columns:1fr}
+</style>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8H33V28H3Z M3 8L18 21L33 8 M3 28L14 18 M33 28L22 18"/></svg>PostOffice</div>
+<nav id="versions" aria-label="Arayüz seçenekleri"></nav>
+<div class="tools"><button id="all">Üçünü karşılaştır</button><button id="full" title="Tam ekran (F)" aria-label="Tam ekran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg></button></div>
+</header>
+<div id="screen"><div id="wall"></div></div>
+<footer><nav id="places" aria-label="Sahne seç"></nav><div id="step"></div></footer>
+<p class="comment" id="notes"></p>
+</main>
+<script>
+const qs=s=>document.querySelector(s), q=new URLSearchParams(location.search)
+const variants=['Posta damgası','Memur defteri','Sessiz vardiya']
+const notes=['Pul damgası ve para karşılıklı köşelerde. Eylem ekranın alt ortasında.','Bulunduğun yer, pul çantası ve para sabit. Eylem ve miktar sol altta.','Yalnızca pul kapasitesi sürekli görünür. Eylem nişangâhın altında, para satış sırasında görünür.']
+const scenes=[
+ ['İstif','hybrid/HybridLetters','Ana salon','Zarfı al','1.000.000 zarf'],
+ ['Salon','workshop/WorkshopHall','Ana salon','',''],
+ ['Oda 14','workshop/WorkshopRoom14','Oda 14','','185.000 zarf'],
+ ['Koridor','workshop/WorkshopCorridor','Arşiv koridoru','',''],
+ ['Pres','workshop/WorkshopDesk','Gişe 2','Presi kullan','Tepside 1 zarf'],
+ ['Satış','workshop/WorkshopTill','Gişe 1','Sat','']
+]
+const files=scenes.map(s=>'../../qa/evidence/'+s[1]+'.png')
+let v=Math.max(0,Math.min(2,Number(q.get('v'))||0)),sc=Math.max(0,Math.min(5,Number(q.get('s'))||0)),many=q.has('all')
+if(q.has('raw'))document.body.classList.add('raw')
+const gold='#f4cf8b',ivory='#fff4db',muted='#efdebc',ink='#130f0c'
+const txt=(x,y,value,size=25,anchor='middle',tone=ivory,font='Segoe UI',weight=600,space=0)=>'<text x="'+x+'" y="'+y+'" fill="'+tone+'" text-anchor="'+anchor+'" font-family="'+font+',sans-serif" font-size="'+size+'" font-weight="'+weight+'" letter-spacing="'+space+'" paint-order="stroke" stroke="'+ink+'" stroke-width="'+(size>24?4:3.3)+'" stroke-opacity=".98" stroke-linejoin="round">'+value+'</text>'
+const line=(d,color=gold,w=1.9)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>'
+const group=(x,y,inside,scale=1)=>'<g transform="translate('+x+' '+y+') scale('+scale+')">'+inside+'</g>'
+const circle=(r,c=gold,w=2)=>'<circle r="'+r+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>'
+const star='M0 -7Q1 -1 6 0Q1 1 0 7Q-1 1 -6 0Q-1 -1 0 -7Z'
+const spark=(x,y,k)=>group(x,y,'<path d="'+star+'" fill="'+gold+'"/>',k)
+function stamp(x,y,k=1){
+ let d='M-16 -19'
+ for(const [a,b] of [[1,0],[0,1],[-1,0],[0,-1]]){
+  let n=a?5:6,len=(a?32:38)/n
+  for(let i=0;i<n;i++)d+=' l'+(a*1.25)+' '+(b*1.25)+' q'+(a*(len-2.5)/2-b*3.1)+' '+(b*(len-2.5)/2+a*3.1)+' '+(a*(len-2.5))+' '+(b*(len-2.5))+' l'+(a*1.25)+' '+(b*1.25)
+ }
+ return group(x,y,line(d+'Z',gold,2.1)+line('M-10 -12H10V12H-10Z M-9 7L-3 -1L1 4L5 0L10 6',gold,1.6)+group(4,-6,circle(1.9,gold,1.4)),k)
+}
+function coin(x,y,k=1){return group(x,y,circle(14)+circle(10.8,gold,1)+line('M-3 6V-6H1C8 -6 8 2 1 2H-3',gold,2),k)}
+function seal(n){
+ let marks=''
+ for(let i=0;i<40;i++)marks+='<path transform="rotate('+9*i+')" d="M0 -40v'+(i%5===0?4:2)+'" stroke="'+gold+'" stroke-width="1.35"/>'
+ let waves=''
+ for(let j=0;j<3;j++)waves+=group(-48,(j-1)*7,line('M-51 0 C-33 -10 -21 9 0 0',gold,1.6))
+ return group(1342,85,waves+circle(44,gold,2.3)+circle(34,gold,1.2)+marks+spark(-25,0,.52)+spark(25,0,.52)+txt(1,-8,'PUL',13,'middle',gold,'Georgia',700,2.4)+line('M-15 -2H15',gold,1.2)+txt(0,21,n+' / 1',22,'middle',ivory,'Georgia',700))
+}
+function key(x,y,label,k=1){
+ let wide=label==='E'?36:106
+ return group(x,y,'<rect x="0" y="-17" width="'+wide+'" height="34" rx="5" fill="none" stroke="'+ivory+'" stroke-width="2"/>'+txt(wide/2,7,label,20,'middle',ivory,'Segoe UI',700),k)
+}
+const office=group(0,0,line('M-20 -6L0 -18L20 -6Z M-18 -2H18 M-19 15H19 M-22 19H22 M-15 1V11 M-5 1V11 M5 1V11 M15 1V11',gold,2)+group(0,-10,circle(2,gold,1.4)))
+function hud(mode,scene){
+ const [,,where,action,amount]=scenes[scene],sale=scene===5,n=sale?1:0
+ let b=''
+ if(mode===0){
+   b+=seal(n)+coin(67,82,1.13)+txt(96,91,'5',30,'start',ivory,'Georgia',700)+txt(123,90,'PARA',17,'start',gold,'Georgia',700,2.6)
+ }else if(mode===1){
+   b+=group(66,82,office,.9)+line('M101 62V102',gold,1.2)+txt(119,91,where,28,'start',ivory,'Georgia',400)
+   b+=stamp(1242,82,.84)+txt(1270,91,n+' / 1',25,'start',ivory,'Segoe UI',600,.6)+line('M1338 68V96',muted,1.3)+coin(1368,82,.9)+txt(1403,91,'5',25,'end')
+   if(scene===2)b+=txt(119,121,amount,19,'start',muted,'Segoe UI',500,.3)
+ }else{
+   b+=stamp(1307,62,.88)+txt(1345,71,n,28)+txt(1366,70,'/',21,'middle',gold,'Segoe UI',400)+txt(1387,71,'1',25,'middle',muted)
+   if(sale)b+=coin(1345,106,.8)+txt(1394,115,'5',24,'end')
+ }
+ if(!sale&&scene!==4){
+   b+='<circle cx="720" cy="405" r="3.8" fill="'+ivory+'" stroke="#140f0a" stroke-width="1.8"/>'
+ }
+ if(action&&!sale){
+  const w=scene===0?144:212
+  if(mode===0){
+   b+=group(720,729,key(-w/2,0,'E')+txt(-w/2+53,9,action,26,'start',ivory,'Georgia',400)+line('M-'+(w/2+67)+' 0h37M'+(w/2+30)+' 0h37',gold,1.4)+spark(-w/2-21,0,.7)+spark(w/2+21,0,.7))
+  }else if(mode===1){
+   b+=key(49,730,'E',1.16)+txt(110,728,action,29,'start',ivory,'Georgia',400)+txt(111,757,amount,20,'start',gold,'Segoe UI',600,.3)
+  }else{
+   b+=group(720,470,key(-w/2+1,0,'E',.95)+txt(-w/2+51,9,action,25,'start',ivory,'Segoe UI',600))
+  }
+ }
+ if(sale){
+   let left=mode===1, x=left?50:720, a=left?'start':'middle', f=mode===0?'Georgia':'Segoe UI'
+   b+=txt(x,623,'1 pul  ·  1 para',30,a,ivory,f,600)
+   b+=txt(x,664,'Kontrolsüz satışta özel pulu bu tur kaybedebilirsin.',22,a,gold,'Segoe UI',600)
+   b+=group(left?50:552,726,key(0,0,'E')+txt(51,8,'Sat',23,'start')+key(119,0,'Sağ tık')+txt(240,8,'Vazgeç',23,'start'))
+ }
+ return '<svg viewBox="0 0 1440 810" aria-hidden="true"><defs><filter id="sh'+mode+'" x="-15%" y="-20%" width="130%" height="140%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#080604" flood-opacity="1"/><feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#090806" flood-opacity=".85"/></filter></defs><g filter="url(#sh'+mode+')">'+b+'</g></svg>'
+}
+const letter=i=>'ABC'[i]
+function render(){
+ qs('#wall').className=many?'many':''
+ qs('#wall').innerHTML=(many?[0,1,2]:[v]).map(i=>'<figure>'+(many?'<figcaption>'+letter(i)+'　'+variants[i]+'</figcaption>':'')+'<div class="frame"><img alt="'+scenes[sc][0]+' · '+variants[i]+'" src="'+files[sc]+'">'+hud(i,sc)+'</div></figure>').join('')
+ document.querySelectorAll('#versions button').forEach((el,i)=>el.setAttribute('aria-pressed',!many&&i===v))
+ document.querySelectorAll('#places button').forEach((el,i)=>el.setAttribute('aria-pressed',i===sc))
+ qs('#all').setAttribute('aria-pressed',many)
+ qs('#notes').textContent=many?'Aynı sahnede üç seçenek. Tek tasarıma dönmek için A, B veya C’ye bas.':notes[v]
+ qs('#step').textContent='←  '+(sc+1)+' / '+scenes.length+'  →'
+}
+function addButton(to,html,fn){let b=document.createElement('button');b.innerHTML=html;b.onclick=fn;qs(to).appendChild(b)}
+function choose(i){v=i;many=false;render()}
+function scene(i){sc=(i+scenes.length)%scenes.length;render()}
+variants.forEach((name,i)=>addButton('#versions','<b>'+letter(i)+'</b>'+name,()=>choose(i)))
+scenes.forEach((s,i)=>addButton('#places',s[0],()=>scene(i)))
+qs('#all').onclick=()=>{many=!many;render()}
+qs('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():qs('#screen').requestFullscreen()
+window.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return
+ const i=['KeyA','KeyB','KeyC'].indexOf(e.code)
+ if(i>=0)choose(i)
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();scene(sc+(e.key==='ArrowRight'?1:-1))}
+ if(e.code==='KeyF')qs('#full').click()
+ if(e.code==='KeyD')qs('#all').click()
+})
+render()
+</script>
+</html>

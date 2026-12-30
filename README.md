@@ -5,13 +5,13 @@
 </h1>
 
 A game development toolkit for OpenAI Codex.<br>
-74 Skills · 49 specialist roles · Godot, Unity & Unreal Engine
+74 Skills · 55 specialist roles · Godot, Unity & Unreal Engine
 
 [![CI](https://github.com/ScrabyQ/Codex-Game-Studios/actions/workflows/codex-ci.yml/badge.svg?branch=main)](https://github.com/ScrabyQ/Codex-Game-Studios/actions/workflows/codex-ci.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-2563eb)](LICENSE)
 [![Built for Codex](.github/badges/codex.svg)](https://learn.chatgpt.com/docs/build-skills)
 [![74 Skills](.github/badges/skills.svg)](.agents/skills)
-[![49 roles](.github/badges/roles.svg)](.codex/agents)
+[![55 roles](.github/badges/roles.svg)](.codex/agents)
 [![3 engines](https://img.shields.io/badge/engines-Godot_%7C_Unity_%7C_Unreal-0e7490)](#engine-support)
 
 **[Get started](#quick-start) · [Explore the workflow](docs/WORKFLOW-GUIDE.md) · [Contribute](CONTRIBUTING.md)**
@@ -36,7 +36,7 @@ The goal is a game you can actually open and inspect. A passing parser or a fold
 | Component | What it gives you |
 | --- | --- |
 | **[74 Skills](.agents/skills)** | Onboarding, concepts, prototypes, design, architecture, stories, implementation, QA and release preparation |
-| **[49 specialist roles](.codex/agents)** | Creative and technical direction, department leads, programmers, artists, audio, narrative, production and QA |
+| **[55 specialist roles](.codex/agents)** | Creative and technical direction, department leads, programmers, artists, [Blender team](.agents/docs/agent-roster.md#blender-team), audio, narrative, production and QA |
 | **[14 path policies](.agents/rules)** | Relevant coding, scene, data and authoring rules selected explicitly for the files being changed |
 | **[73 template and guidance files](.agents/docs/templates)** | Starting points for briefs, GDDs, ADRs, stories, UX, test plans and other project documents |
 | **[Shared configuration](project.yaml)** | Project settings, allowed local overrides, process depth and engine routing |
@@ -154,7 +154,7 @@ No. The maintained product uses native Codex Skills and roles. Original-source i
 </details>
 
 <details>
-<summary><strong>Will all 49 roles launch automatically?</strong></summary>
+<summary><strong>Will all 55 roles launch automatically?</strong></summary>
 
 No. Use only the roles relevant to the task. Delegation and model overrides require actual host support and existing authorization.
 </details>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostOffice · Blender görev panosu</title>
+<style>
+:root{--ink:#153f3e;--green:#105b50;--soft:#e1efe9;--gold:#e5c98d;--paper:#f6f4ec;--line:#d7ddd5;--muted:#50645e;--rust:#994b2d;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.48 "Segoe UI",Arial,sans-serif}
+header{background:#123b3b;color:#fffdf4;border-top:5px solid #c89e59}
+.wrap{width:min(1360px,95%);margin:auto}
+.banner{padding:23px 0 25px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.kicker,.tag,h3,.badge{font:700 11px/1.5 "Segoe UI",Arial,sans-serif;letter-spacing:1.45px;text-transform:uppercase}
+.kicker{color:var(--gold);display:flex;align-items:center;gap:11px}
+h1,h2{font:normal 35px/1.12 Georgia,serif;margin:7px 0}
+h1{font-size:clamp(30px,3vw,43px)}
+h2{font-size:26px}
+header p{margin:6px 0 0;color:#d6e5db}
+.counts{display:flex;gap:28px;margin-right:14px;color:#e3ece4}
+.counts div{text-align:center;min-width:70px}
+.counts b{display:block;font:34px Georgia,serif;color:var(--gold)}
+button,input,select{font:inherit;border:1px solid #b8c6ba;border-radius:7px;background:white;color:var(--ink);padding:10px 12px;min-width:0}
+button,select,summary{cursor:pointer}
+button:hover,.row:hover{background:#e6f0eb}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ca8141;outline-offset:1px}
+.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr auto auto;gap:10px;padding:20px 0 14px}
+.primary{background:var(--green);border-color:var(--green);color:#fff}
+.primary:hover{background:#164b46}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:start}
+.box,details{background:#fffefa;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.head,.row{display:grid;grid-template-columns:54px 1fr 138px;gap:8px;align-items:center}
+.head{padding:14px 18px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}
+#results{max-height:clamp(430px,calc(100vh - 330px),780px);overflow:auto;scrollbar-color:#96aaa3 #eeeee9}
+.section{padding:9px 18px;background:#ecefe7;color:#354f47;position:sticky;top:0;font-size:13px;font-weight:650;border-bottom:1px solid var(--line)}
+.row{width:100%;border:0;border-bottom:1px solid #ebeee8;border-radius:0;text-align:left;padding:13px 18px;background:transparent}
+.row[aria-pressed=true]{background:var(--soft);box-shadow:inset 4px 0 var(--green)}
+.row:focus-visible{outline-offset:-4px}
+.row strong{font-weight:600}
+.code,code{font:600 12px Consolas,monospace}
+.code{letter-spacing:.7px;color:var(--rust)}
+.owner{font-size:13px;color:#41645a}
+.tag{color:var(--rust);letter-spacing:1px}
+.card{padding:19px 21px}
+p{margin:5px 0 10px}
+h3{margin:16px 0 4px;color:var(--muted);letter-spacing:1.1px}
+.photo{display:block;position:relative;background:#153f3e;color:white}
+.photo img{display:block;width:100%;height:clamp(150px,19vh,225px);object-fit:cover}
+.photo span{position:absolute;bottom:9px;left:13px;font-size:11px;color:white;background:#0a2929e6;padding:4px 9px;border-radius:4px}
+.accept{border-left:3px solid #be954f;padding:1px 10px;background:#f8f4e9;margin-top:14px}
+.accept h3{margin:8px 0 5px}
+.chip{display:inline-block;padding:3px 9px;border-radius:5px;margin:3px 5px 1px 0;font-size:13px;background:#f5f7f2;color:var(--green);border:1px solid var(--line);text-decoration:none}
+a{color:var(--green);text-underline-offset:3px}
+.chip:hover{border-color:var(--green)}
+small{color:var(--muted)}
+details{margin:16px 0}
+summary{padding:14px 18px;font-weight:600}
+details div{padding:0 22px 12px;max-width:1020px}
+footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin:16px 0 32px;font-size:13px}
+.empty{padding:22px}
+@media(max-width:940px){.grid{grid-template-columns:1.15fr 1fr}.counts{gap:8px}.head,.row{grid-template-columns:40px 1fr}.head span:last-child{display:none}.owner{grid-column:2}.filters{grid-template-columns:repeat(4,1fr)}.filters input{grid-column:1/-1}.row{gap:3px 9px;padding:11px 14px}}
+@media(max-width:730px){.grid{grid-template-columns:1fr}.counts{display:none}.filters{grid-template-columns:1fr 1fr}.banner{padding:16px 0}.wrap{width:93%}#results{max-height:37vh}body{font-size:14px}.card{padding:15px}.photo img{height:155px}.filters>*{padding:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap banner">
+<div><div class="kicker"><svg width="27" height="18" viewBox="0 0 27 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="25" height="16" rx="2"/><path d="M1 2l12.5 9L26 2M2 16l8-7m15 7-8-7"/></svg> PostOffice &nbsp; / &nbsp; Sanat ekibi</div>
+<h1>Blender görev panosu</h1>
+<p><a style="color:inherit;text-decoration:underline" href="./blender/workshop.html">Studio · 103 oyun görüntüsü ↗</a>  <a style="color:inherit;text-decoration:underline" href="./blender/press.html">Gişe 2’deki presi incele ↗</a> <a style="color:inherit;text-decoration:underline" href="./blender/index.html">Blender modellerine git ↗</a></p></div>
+<div class="counts"><div><b>57</b>görev</div><div><b>6</b>rol</div><div><b>14</b>oda</div></div>
+</div></header>
+<main class="wrap">
+<div class="filters" role="search">
+<input type="search" aria-label="Görevlerde ara" placeholder="Kod, oda veya konu ara" id="q">
+<select id="role" aria-label="Sorumlu"><option value="">Tüm sorumlular</option></select>
+<select id="phase" aria-label="İş grubu"><option value="">Tüm iş grupları</option></select>
+<button id="reset">Temizle</button><button id="csv" class="primary">CSV indir</button>
+</div>
+<div class="grid">
+<section class="box" aria-label="Görevler">
+<div class="head"><span>Kod</span><strong id="count" aria-live="polite"></strong><span>Sorumlu</span></div>
+<div id="results"></div>
+</section>
+<article class="box" id="detail" aria-label="Seçili görev" aria-live="polite"></article>
+</div>
+<details><summary>Kapsam ve tasarım kararları</summary><div id="scope"></div></details>
+<details><summary>Teslim kontrolleri ve karar yetkisi</summary><div id="checks"></div></details>
+<footer><a href="./blender-gorevleri.md">Ana görev listesi</a><a href="../.agents/docs/agent-roster.md#blender-team">Ekip yapısı</a><a href="../.codex/worktrees/peel/prototypes/postoffice-concept/README.md">Oynanış notları</a><span>Görev dağılımı · 29 Aralık 2026 · Z01–Z08 · Birleşik istif</span></footer>
+</main>
+<script>
+'use strict';
+const owners=[["blender-lead","Ekip lideri","Kapsam, ortak referanslar ve teslim incelemesi"],["blender-modeler","Modelleme","Gövde, ölçüler, topoloji ve hareket açıklıkları"],["blender-material-artist","Malzeme","UV, yüzeyler, baskı sadakati ve ışık altında görünüm"],["blender-animator","Animasyon","Mevcut hareketlerle uyum, eksen ve temas kontrolleri"],["blender-procedural-artist","Prosedürel üretim","Tekrarlanan parçalar ve parametrik yerleşim"],["blender-pipeline-engineer","Teknik aktarım","Ölçek, dışa aktarma, doğrulama ve motor ekibine teslim"]];
+const groups=[["T","Hazırlık","Mevcut sürümü sabitle ve üretim girdilerini hazırla. İlk üç iş paralel ilerleyebilir."],["P","Sıcak pres","Gövde Gişe 2’de. Kapak, kol, ibre ve ışık mevcut hareketlerini sürdürüyor. P05 karşılaştırması hazır."],["Z","Zarf istifleri","İstif tasarımını yeniden ele al. Dış hat, yükseklik, dağınıklık, malzeme, köşe biçimleri, hareket ve üretim yöntemi açık tasarım konularıdır. Önceki örnekleri karşılaştırma için kullan."],["G","Gişeler","Oyuncunun eline ve kameraya en yakın parçaları, pres denemesinin ardından ayrı ayrı ele al."],["H","Otomasyon hattı","Önce tek bir hat üzerinde çalış. Mevcut 18 hattı ve yerleşim farklarını tek tek denetle."],["M","Salon ve koridorlar","Ortak yapı parçalarını üret. Oda sınırları, üstü örtülü geçitler ve ışık grupları ayrı kalsın."],["O","14 oda","Her odayı eşikten ve olayın izlendiği konumdan kontrol et. Olay olmayan yerlerde ikinci açı normal kullanım konumudur."],["K","Karşılaştırma ve işlev kontrolleri","K01–K04 önceki sürümü belgeler. Bir konu yeniden açıldığında o konudaki gözlemler yeni tasarımı değerlendirmeye yardımcı olur. Kapsam dışındaki işlevleri ayrıca kontrol et."],["D","Teslim","Blender kaynaklarını ve dışa aktarılan dosyaları ayrı teslim et. Son kararı proje sahibi verir."]];
+const scope=["Gişe, otomasyon ve mimari modelleri 14 odalı Studio sürümüne aktarıldı. 27 kamera açısının eski ve yeni görüntüleri ile 49 işlem ve olay karesi hazır. 18 hat ve iki milyon zarf doğrulandı. Son görsel karar proje sahibinde. Yeni sürümün tek pencereli FPS ölçümü bekliyor.","Model kaynakları ve motor aktarımı tamamlandı. Gişeler G01–06, otomasyon H01–09, mimari M01–06 ve oda incelemeleri O01–14 kapsamındadır. D01 yeniden aktarım denetimi geçti. D02 için görüntüler ve test bulguları hazır.","Bir konuyu yeniden ele aldığımızda eski onay yalnızca karşılaştırma içindir. Gerekirse o konudaki görevleri, ölçüleri ve kabul koşullarını güncel amaca göre yeniden belirle. Yeni karar öncekini değiştirir. İlgisiz kararlar ve özellikle istenen sınırlar geçerliliğini sürdürür.","Blender’da sahne veya oda sınırlarını aşan tek bir model oluşturma. 02–12’deki uzak ve sabit parçaların kademeli görünürlüğünü koru. 01, 13, 14, koridorlar, ışıklar ve hareketli robotlar bu işlemin dışında kalır.","Serbest makine yerleşimi, satış robotu, yeni makineler, ekonomi ve oda kilitleri, oynanabilir koleksiyon albümü, ortak robot trafiği, güç kapasitesi, aşırı yük, peron ve final bu dağıtımın dışında. Kontrol ünitesinde yalnızca mevcut gövde ele alınır."];
+const review=[["Sanat yönetmeni","Aynı Unreal ışığı, kamera ve çözünürlükle eski ve aday görünümü karşılaştırır. Yakın planı ve normal kullanım mesafesini inceler. 14 odada eşik ve olay açısını ayrı kaydeder."],["Teknik sanatçı ve Unreal uzmanı","Blender kaynağını ve dışa aktarımı ayrı tutar. Ölçek, eksenler, hareketli parçalar, doku yolları ve çarpışmayı kontrol eder. Unreal uzmanı ayrı sahnede tekrar aktarır ve harita üretimini sınar. Onaylanmış sürümün üzerine yazılmaz."],["Oynanış uzmanı ve QA","Etkilenen işlemi başarı, iptal ve iade yollarında sınar. Hat ve oda teslimlerinde 14 odanın iki yönde geçişini, 14’ün iki düzenini, boş gezintiyi ve hızlı geçişi kontrol eder."],["Performans analisti","Güncel optimize sürüm A, aday B olacak şekilde tek pencerede 1440 × 810 ve aynı ayarlarla A–B–B–A ölçer. Giriş, istif yakını, 01 ve 14 ile gidiş ve dönüşü karşılaştırır. Ortalama FPS, en yavaş %1, GPU süresi, çizim çağrıları ve 33 ms üzerindeki kareleri bildirir."],["Blender lideri","Her teslimde görselleri, kaynak sürümünü, kontrolleri, açık riskleri ve denenmeyen kısımları toplar. Paylaşılan dosyayı aynı anda yalnızca bir kişi düzenler. Bir sorun varsa ilgili işin sahibine geri yollar."],["Proje sahibi","Yeniden ele alınan konuda sunulan seçenekleri değerlendirir. Güncel talimatı esas alınır. Açık kalan seçimler ve konunun dışına taşan değişiklikler kendisine sunulur."]];
+const historyText="Z08 ölçümünde giriş ortalaması önceki sürümde 71,13 FPS, birleşik C’de 71,60 FPS. En yavaş %1 ortalaması sırasıyla 55,05 ve 59,62 FPS. İki sürümde de girişte 5.047 uzak parça gizlendi. Koşu başına bir oyun penceresi kullanıldı.";
+const tasks=[
+["T01",0,"Mevcut sürüm ve görüş açıları","","Hazırlık","Çalışan sürümün parçalarını kaynak adı, konum, sorumlu ve karşılaştırma açısıyla eşleştir.","Gişe 2 çalışma açısı ile salon, koridor ve arşivdeki sekiz test açısı tanımlıdır. Eski deneme sahneleri ayrı tutulur.","ShiftBuild ShiftStackProfile","paper/PaperHall"],
+["T02",5,"Ölçü ve aktarım kuralları","","Hazırlık","Blender sürümü ve erişimini doğrula. Birim, eksen, merkez, malzeme yuvası ve dosya adı eşlemesini çıkar.","Kaynak, dışa aktarım ve motor testi ayrı tutulur. Mevcut bir ölçü iki ortamda aynı çıkar. Eksik araç veya erişim açıkça bildirilir.","NightBake ShiftPressArt"],
+["T03",4,"Ortak parça envanteri","","Hazırlık","Konveyör rulolarını, gişe parçalarını, kapı, pencere, armatür ve boruları tekrar sıklığına göre grupla.","Görünürlüğü, ışığı ya da hareketi bağımsız yönetilen parçalar ayrı işaretlenir. Envanter için sahne değişmez.","ShiftEquipment NightArcade ShiftInteriors ShiftHallLights"],
+["P01",1,"Sıcak presin sabit gövdesi","T01 T02","Model","Mevcut gövde ölçülerinde tek bir düzenlenebilir model hazırla. Hareketli kapağı, kolu, göstergeyi ve zarfı referans al.","Pres tablası aynı yükseklikte kalır. Menteşe ve zarf yoluna taşma olmaz. Sabit gövde tek başına değiştirilebilir.","ShiftPressArt","press/PressDesk"],
+["P02",2,"Presin boyası ve metal yüzeyleri","P01","Yüzey","Gövdenin UV yerleşimini ve boyalı metal, pirinç, demir yüzeylerini hazırla.","Mevcut ışıkta tutamak, besleme aralığı ve gösterge seçilir. Kapak, ibre ve çalışma ışığı bağımsız kalır.","ShiftPressArt NightMaterials","press-body/CurrentPressHeating"],
+["P03",3,"Kapak ve zarf açıklığı","P01","Uyum","Sabit gövdenin salt okunur kopyasında mevcut kapağın kapalı, ara ve 61° açık konumlarını karşılaştır.","Tepsiden geliş, 0,85 saniyelik ısıtma, geri kalkış ve yakın plana geçiş sırasında çakışma olmaz. Mevcut zamanlama korunur.","ShiftPressArt ShiftPress PressTest","press-body/CurrentPressLever"],
+["P04",5,"Oyuna aktarılan pres gövdesi","P02 P03","Aktarım","Beş sabit parçayı Blender’dan aktar. Baskı plakasındaki pul yuvasını Unreal’da doğrula. Kapak hareketini koru.","Deneme sahnesine tekrar aktarılabilir. Yüzey, yön, ölçek, etkileşim ve çarpışma denetimi kayıtlıdır.","BakePressBody PressBody PressBodyCheck"],
+["P05",0,"12 aşamalı karşılaştırma","P04 K01 K02 K03 K04","İnceleme","Mevcut ve aday presi aynı kamera ve ışıkta yan yana sun. Sanat, oynanış ve performans bulgularını ayrı yaz.","Zarfın gelişinden işlem sonuna kadar farklar izlenebilir. Sonraki görsel çalışmaların yönü için kullanıcı değerlendirmesi kayda alınır.","PressTest ShiftPlay ShiftPressCheck","press-body/CurrentPressFeed"],
+["Z01",1,"Zarf istifi · Yeni biçim seçenekleri","T02 K01","Model","Loş salonda farklı dış hat, yükseklik, demet düzeni ve dağınıklık seçenekleri tasarla. Karşılaştırma için LobbyP477’deki 750 zarflık örneği kullan.","Uzaktan zarf istifi olarak tanınır. Yakından alınabilir zarf seçilir. Her seçeneğin gerçekçilik ve kullanım açısından güçlü ve zayıf yönleri gösterilir.","PaperLayers ShiftLobbyPlan ShiftStrata","paper/PaperDetail"],
+["Z02",2,"Kâğıt dokusu ve katmanlar","Z01 K02","Yüzey","Kâğıt rengi, kenar kalınlığı, katman yoğunluğu ve ışık tepkisini farklı yüzeylerle dene. Malzeme ve doku yöntemini adayın ihtiyacına göre seç.","Eğik ışıkta kâğıt katları seçilir. Yakından ve uzaktan tekrar, parıltı ve titreşim kontrol edilir. Üst baskı ve pul okunur.","PaperWorkshop ShiftStrata EnvelopeMix StampPrint","paper/PaperLetters"],
+["Z03",5,"İstif seçeneklerinin sahne karşılaştırması","Z02","Aktarım","Unreal uzmanıyla adayları aynı ışık ve kamerada dolu, yarı dolu ve son zarflı durumda karşılaştır. Farklı ölçülerin erişim ve geçişlere etkisini raporla.","Gerçekçilik, atmosfer, okunabilirlik, üst zarfa erişim ve çizim yükü değerlendirilir. Seçilen tasarımın gerekçesi kaydedilir. Açık seçimler kullanıcıya sunulur.","PaperWorkshop ShiftPaperTest ShiftRoute","paper/PaperClose"],
+["Z04",4,"İstif çeşitleri ve yükseklik geçişleri","Z03 T03","Model","Seçilen tasarım için stokla değişen bir üretim düzeni kur. Model sayısını, yükseklik gruplarını ve uzak ayrıntı yöntemini görsel çeşitlilik ve maliyet üzerinden belirle.","Yakın istiflerde göze çarpan tekrar, açık dikiş veya ani biçim sıçraması görülmez. Aynı girdilerle sonuç yeniden üretilebilir.","PaperLayers PaperWorkshop ShiftStrata","paper/PaperArchive"],
+["Z05",1,"Üst zarf ve köşe tasarımı","Z03","Model","Köşe kıvrımını, sarkmayı ve alttan taşan zarfları yeniden tasarla. Biçim ve çeşit sayısını seçilen görsel dile göre belirle.","Üst zarfın sınırı ile pul rahatça seçilir. Kâğıt gövdeye gömülmez, pul havada kalmaz. Gölgeler loş ışıkta inandırıcıdır.","PaperLayers PaperWorkshop ShiftStrata","paper/PaperLetters"],
+["Z06",5,"Aktarım, stok ve görünürlük","Z04 Z05","Aktarım","Seçilen model ve malzemeleri kaynaklarıyla eşleştir. Yeni yükseklik geçişlerini, son zarfı, boşalmayı ve iadeyi her iki yönde sına.","Boş istifte görünür parça veya engel kalmaz. Stok tutarlıdır. Uzak oda parçaları yaklaşıldığında zamanında görünür ve geçişler açıktır.","ShiftStrata ShiftRoute ShiftLobby ShiftHallLights ShiftPaperTest","paper/PaperFourteen"],
+["Z07",3,"Zarf alındığında istifin hareketi","Z06 K03","Uyum","Elle alma, iade ve robotla boşaltma sırasında istifin nasıl alçalıp yerleşeceğini dene. Kâğıdın ağırlığını ve kayma hissini farklı hareketlerle değerlendir.","Her işlemde doğru zarf seçilir ve stok değişimi anlaşılır. Yeni üst zarf ve pul boşluk, çakışma veya titreme olmadan yerleşir.","ShiftRoute ShiftCourier ShiftLobbyTest StampPeel","paper/LobbyStacks"],
+["Z08",0,"İstiflerin görsel ve performans değerlendirmesi","Z07","İnceleme","Adayı loş ortamda gerçekçilik, üst zarfın seçilebilirliği ve hareket kalitesiyle değerlendir. QA ile stokları, performans analistiyle tek pencerede A–B–B–A ölçümünü incele.","Aynı yük altında görsel kazanımlar, ortalama FPS, en yavaş %1 ve takılmalar birlikte raporlanır. Sonuç ve açık seçimler proje sahibine sunulur.","ShiftStackProfile ShiftPaperTest ShiftHallLights","paper/PaperHall"],
+["G01",1,"Gişe 2 besleme tepsisi","P05","Model","Ahşap tepsi, pirinç ray ve çıkış yüzeyini mevcut ölçülerde modelle.","Zarf tepside ve pres tablasına geçişte gömülmez. El ve kamera açısından giriş ağzı açıktır.","ShiftPressArt ShiftPress","press/PressTray"],
+["G02",1,"Gişe 2 masaüstü öğütücü","P05","Model","Masaüstündeki gövde, üst besleme yarığı ve silindirleri mevcut sınırlarıyla hazırla.","40 × 30 × 32 cm dış ölçü ve üst giriş korunur. Boş zarfın otomatik geçişi kesilmez.","ShiftDesk ShiftPlay","press/PressShred"],
+["G03",1,"Gişe 1 mekanik pul alım kasası","P05","Model","Kasa gövdesini hazırla. Hareketli parçaları ve gösterge alanlarını mevcut parça ayrımıyla bırak.","Boş, dolu, teklif ve ödeme konumları çerçeve içinde kalır. Yazılar kapanmaz.","ShiftTillArt ShiftTill","till/TillDesk"],
+["G04",2,"Gişe ekipmanının yüzeyleri","G01 G02 G03","Yüzey","Tepsi, öğütücü ve kasa için tekrarlanabilir ahşap, metal ve kaplama yüzeyleri oluştur.","Gişe 1 ile 2 loş ışıkta ayırt edilir. Kasa tutarı ve işlem göstergeleri okunur.","NightMaterials ShiftTillArt","till/TillOffer"],
+["G05",3,"Gişelerde hareket ve temas","G01 G02 G03","Uyum","Referans kopyalarında tepsi, otomatik öğütme ve satış kasası hareketlerini karşılaştır.","Zarfı iade, işlemi iptal ve satışı tamamlama yollarında kesişme olmaz. Kapasite bir zarf ve bir pul kalır.","PressTest ShiftSaleTest ShiftLobbyTest","till/TillPaid"],
+["G06",5,"Gişe teslim paketi","G04 G05","Aktarım","Her parçayı ayrı değiştirilebilir dosya olarak teslim et. Mevcut hareketli nesne adlarıyla eşleştir.","Unreal ekibi tepsi, öğütücü ve kasayı ayrı ayrı sınayabilir ve tek başına eski hâline döndürebilir.","ShiftBuild ShiftPlay ShiftTest"],
+["H01",1,"Ayaklı pul ayırıcı","P05","Model","Var olan besleme ağzı, tepsi, ana gövde ve bant çıkışını modelle.","Robotun teslim konumu ve bant hizası korunur. 02 ve 12 eşiklerinden makinenin yönü anlaşılır.","ShiftEquipment ShiftRoute"],
+["H02",1,"Kontrol ünitesi","P05","Model","Mevcut optik okuyucu ve kontrol tablasını ayrı bir görsel parça olarak hazırla.","Okuyucu ayırıcıdan seçilir. Kontrol veya satış kuralı eklenmez.","ShiftEquipment"],
+["H03",1,"Ayaklı öğütücü","P05","Model","Hat sonundaki dik gövdeyi ve bant girişini hazırla.","Bant ile ağız birleşimi açık kalır. Masaüstü öğütücüyle karışmaz, geçiş alanına taşmaz.","ShiftEquipment ShiftRoute"],
+["H04",4,"Konveyör ve rulolar","T03 H01 H03","Model","Mevcut uzunlukta tekrarlanabilir rulo ve yan ray parçaları üret.","Ayırıcı ve öğütücü ile iki uç hizalanır. Bant üzerindeki hareketli zarf ayrı kalır.","ShiftEquipment ShiftRoute"],
+["H05",1,"Tekerlekli yardımcı robot","P05","Model","Ortak şasi, tekerlekler ve taşıma tepsisini mevcut robot ölçülerinde hazırla.","Aktif ve yedek robot aynı temel modeli kullanabilir. Yük yüzeyi zeminden 46 cm yükseklikte kalır.","ShiftEquipment ShiftBuild"],
+["H06",4,"Şarj noktası ve bekleme cebi","T03 H05","Model","Zemine gömülü şarj alanını ve yedek robotun durduğu bölümü hat yerleşimine göre ayır.","240 × 500 cm hat alanı, robot dönüş boşluğu ve iki farklı park konumu korunur.","ShiftEquipment ShiftBuild ShiftLayout"],
+["H07",2,"Hat ve robot yüzeyleri","H02 H04 H06","Yüzey","Makine gövdeleri, rulo, hazne ve şarj yüzeylerini ortak bir malzeme setinde düzenle.","Karanlıkta giriş ve çıkış yönleri okunur. Hareketli ve ışıklı parçalar malzemeye gömülmez.","ShiftEquipment NightMaterials"],
+["H08",3,"Robot ve hat hareket kontrolü","H04 H06","Uyum","Mevcut alma, taşıma, teslim, bant ve şarj konumlarında temas alanlarını karşılaştır.","Robot en yakın erişilebilir istife gider. Kesintide bant ve şarj bekler. Yedek robot çalışmaz. Yeni hareket eklenmez.","ShiftCourier ShiftRoute ShiftNightTest"],
+["H09",5,"18 hat için teknik teslim","H07 H08","Aktarım","Bir hattın ölçülerini doğrula, ardından her hattın yerleşim ve görünürlük eşlemesini kontrol et.","18 aktif ve 18 yedek konumu örtüşmez. 14’te ön 48 istif ile ikinci hattın ayrı durumları korunur.","ShiftBuild ShiftCross ShiftHallLights ShiftTest"],
+["M01",4,"Ana salonun yapı parçaları","T03 P05","Model","Mevcut sütun, kemer, pencere ve süpürgelikleri yeniden kullanılabilir birimlere ayır.","Salonun ölçüleri, gişelere görüş ve istiflerin arasındaki iki geçiş yolu korunur.","NightArcade ShiftLobbyPlan","paper/PaperHall"],
+["M02",1,"Gişelerin ahşap doğramaları","P05","Model","Ahşap bölmeler, pencere çerçeveleri ve tezgâhları mevcut gişe ölçülerine göre hazırla.","Etkileşim mesafesi, cihaz yerleri ve Gişe 1 ile 2 arasındaki görüş değişmez.","NightCounter NightArcade","lobby/LobbyCounters"],
+["M03",4,"İki koridorun ortak parçaları","T03 P05","Model","Kapı kasaları, camlar, armatürler ve boruları iki koridorda kullanılacak parçalara ayır.","01–07 ve 08–13 bağlantıları açık kalır. 14’ün salona doğrudan bağlantısı değişmez.","NightPortal ShiftBuild ShiftLayout"],
+["M04",4,"Arşiv odalarının mimari parçaları","M03","Model","14 odanın kabuk, oyuk, pencere ve taşıyıcılarını ölçü farklarıyla listele. Düzenlenebilir mimari parçaları ayrı kaynakta hazırla.","Her odanın genişliği, derinliği, tavanı ve kapı eşiği mevcut yerleşime uyar. Odalar birbirinden bağımsızdır.","ShiftLayout ShiftInteriors"],
+["M05",2,"Ortak mimari yüzeyler","M01 M02 M04","Yüzey","Ahşap, buzlu cam, taş, sıva ve metal için ortak yüzeyler hazırla.","Sıcak gişe ahşabı, soğuk pencere ışığı ve koridor derinliği mevcut ışıklarla karşılaştırılır.","NightMaterials NightArcade ShiftInteriors","lobby/LobbyArrival"],
+["M06",5,"Salon ve koridor aktarım sınırları","M05","Aktarım","Parçaları oda, görünürlük, hareket ve ışık devresi sınırlarına göre teslim et. Unreal uzmanıyla ayrı test sahnesinde aktarımı doğrula.","Oda sınırlarını aşan birleşim yoktur. 02–12’nin uzaktaki sabit parçaları geri gelir. 01, 13, 14 ve koridorlar görünür kalır.","ShiftHallLights ShiftNightLights NightBake"],
+["O01",2,"01 · Pencere ve duvar lambası","M06","Yüzey","Pencere, pirinç aplik ve ahşap yüzeyi mevcut yağmur ve lamba ışığı altında karşılaştır.","İstifin ince kenarları seçilir. Sesli olaya yeni hareket veya siluet eklenmez.","ShiftInteriors ShiftEcho","paper/PaperArchive"],
+["O02",3,"02 · Posta gözleri","M06","Uyum","Posta gözü kapağının açık ve kapalı konumlarını yeni çerçeveyle kontrol et.","Oyuncu arkasını dönüp geri baktığında açık göz görünür. Hareket duvara gömülmez.","ShiftInteriors ShiftEchoArt","echo/ArchiveCubbies"],
+["O03",1,"03 · Telli bölme ve siluet","M06","Model","Bölmenin çerçevesini ve tel aralıklarını mevcut siluetle birlikte değerlendir.","Sağ uçtan bakıldığında kesinti sırasında cam arkasındaki figür okunur. Işık grubu korunur.","ShiftInteriors ShiftHauntArt","night/NightRoom03"],
+["O04",3,"04 · Beton ayak ve memur","M06","Uyum","Koyu paltolu memurun geri çekilişini beton ayağın görünür sınırıyla karşılaştır.","Siluet doğru açıdan görülür. Mevcut hareket sonunda ayağın arkasında kalır.","ShiftInteriors ShiftEchoArt","echo/ArchiveCoat"],
+["O05",4,"05 · Sıva izi ve parçacıklar","M06","Uyum","Duvardaki sıva izini ve dökülen mevcut parçaların başlangıç konumlarını eşleştir.","İşlem ön koşulu ve kesinti sırası korunur. Parçalar başlangıçta gizlidir.","ShiftHauntArt ShiftNight","night/NightRoom05"],
+["O06",2,"06 · Islak iz ve zemin","M06","Yüzey","Mevcut ayak izini zemin ve sütun dibinde fener açık ve kapalıyken karşılaştır.","İz işaretli konumda kalır. Fener altında seçilir ve zeminle titreşmez.","ShiftInteriors ShiftEchoArt","echo/ArchiveHeel"],
+["O07",2,"07 · Buzlu cam ve yansıma","M06","Uyum","Köşe camının yüzeyini hareketli ve sabit siluetle birlikte karşılaştır.","Oyuncu uzaklaşınca yansıma yerinde kalır. Çıkıp dönünce konumu değişmez.","ShiftLookingGlass ShiftEcho","echo/EchoRemains"],
+["O08",2,"08 · Alçak tavan ve dinlenme alanı","M06","Yüzey","Mevcut alçak tavan, pencere ve duvarların görünümünü denetle.","Odanın sakin kimliği ve geçiş açıklığı korunur. Yeni korku olayı eklenmez.","ShiftInteriors ShiftEcho"],
+["O09",3,"09 · Ceviz bölme ve metal kapak","M06","Uyum","Arka kapak ve rayların hareket boşluğunu ceviz bölme sonrasındaki açıdan kontrol et.","Kapak iki konumda da görünür. Hareket sırasında geometri kesişmez.","ShiftInteriors ShiftEchoArt","echo/ArchiveConduit"],
+["O10",3,"10 · Kemer ve pirinç posta ağzı","M06","Uyum","Mevcut kanat ve menteşe hareketini kemer altından izle.","Kanat açılıp kapanırken çerçeveye takılmaz. Hareket ekseni korunur.","ShiftInteriors ShiftEchoArt","echo/ArchiveHatch"],
+["O11",4,"11 · Bakır tel ve klipsler","M06","Uyum","Süpürgelikteki klips dizilimini mevcut tel hareketine göre kontrol et.","İki uç bağlı kalır. Kesinti boyunca ilerleyen hareket görünür, oda devresi bağımsızdır.","ShiftHauntArt ShiftNightLights","night/NightRoom11"],
+["O12",2,"12 · Arşiv planı ve pano","M06","Yüzey","Planın yüzeyini ve çerçevesini eşikten ve yakın plandan incele.","Planın önü kapanmaz. Yaklaşıldığında mevcut atmosfer ve ses davranışı korunur.","ShiftInteriors ShiftEchoArt","echo/ArchivePlan"],
+["O13",4,"13 · Ray izleri ve arka duvar","M06","Model","İki ray izini mevcut zemine ve duvar bitişine göre hazırla.","İzler sesin kesildiği duvarda biter. Geçişte yeni çarpışma çıkmaz.","ShiftInteriors ShiftEchoArt","echo/ArchiveTracks"],
+["O14",3,"14 · Kepenk, sürgü ve iki yerleşim","M06 H09","Uyum","Ön istifli ve çift hatlı görünümde kapalı kepengi, sürgü hareketini ve görüşü denetle.","Ön 48 istifin 32.160 zarfı korunur. İkinci hat mevcut koşullarla gelir. Sürgü seçilir, peron açılmaz.","ShiftInteriors ShiftHauntArt ShiftCross","night/NightRoom14"],
+["K01",4,"İstifler · Mevcut durum kaydı","T01","Karşılaştırma","Bugünkü 16 gövde, dört kıvrık köşe, düz üst zarf ve yükseklik geçişlerini karşılaştırma için kaydet. Adayların biçim ve hareket farklarını ayrıca göster.","Ölçüm sahnesi salonda 1.204, odalarda 1.496 istif ve toplam iki milyon zarf içerir. Gişe 2’deki beş tanıtım zarfı ayrı sayılır.","ShiftLobbyPlan ShiftStrata ShiftPaperTest","paper/PaperDetail"],
+["K02",2,"Zarf baskıları ve pul kimliği","T01","Karşılaştırma","Üç zarf desenini, dört gündelik pulu, 405 il pulunu ve yedi korumalı gravürü kaynak listesiyle eşleştir.","İstif, el ve uçuş aynı baskıyı kullanır. Yalnızca Antik Yedi Harika hologramlıdır. Orijinal baskı dosyaları korunur.","EnvelopeMix StampPrint StampStock StampTest","stamps/06-glint"],
+["K03",3,"Bükerek sökme ve sağ üst sayaç","T01","Karşılaştırma","Mevcut kıvrılma, yarıda bırakma, yeniden tutma, iade ve uçuş anlarını karşılaştırma dizisine al.","Uçuş sağ üst sayaçta biter. Boş zarf otomatik öğütülür. Yedi Harika kendi zarflarıyla korunur.","StampPeel ShiftPlay ShiftTest","peel-counter/02-target"],
+["K04",5,"Fener ve kesinti bağlantıları","T01","Karşılaştırma","Fener, oda lambaları ve ipucu ışıklarının mevcut bağlantılarını kaydet. Aktarım öncesi ve sonrası ayrı kontrol et.","03, 05, 11 ve 14’te kesintiler sırasıyla 2 / 4,5 / 7 / 8,5 saniyedir. Erken çıkışta elektrik döner. Yakın plan sonrası fener eski durumuna döner.","ShiftNight ShiftNightLights ShiftNightTest","night/NightBeam"],
+["D01",5,"Tekrar üretilebilir teslim","Z08 G06 H09 M06 O01 O02 O03 O04 O05 O06 O07 O08 O09 O10 O11 O12 O13 O14","Aktarım","Her paketin kaynak dosyasını, dışa aktarımını, malzeme ve parça eşlemesini Unreal uzmanına ilet.","Tekrar aktarım ve haritayı yeniden üretme denemesi ayrı sahnede doğrulanır. Eksik bağımlılıklar ve denenmeyen kısımlar açıkça belirtilir.","NightBake ShiftBuild ShiftHallLights"],
+["D02",0,"Karşılaştırma ve son karar","D01 K01 K02 K03 K04","İnceleme","Karşılaştırma ve işlev kontrollerini aday sürümde tekrarlat. Paket bazında görsel, oynanış, teknik aktarım ve performans farklarını birleştir.","Her oda iki yönde geçilebilir. Sonuçlar, açık riskler ve kullanıcı kararı ayrı gösterilir. Onaylanmayan değişiklik ana oyuna alınmaz.","ShiftTest ShiftPaperTest ShiftStackProfile","paper/PaperFourteen"]
+];
+const el=id=>document.getElementById(id);
+const list=el('results'), detail=el('detail'), q=el('q'), role=el('role'), phase=el('phase');
+const data=new Map(tasks.map(t=>[t[0],t]));
+const src='../.codex/worktrees/peel/prototypes/postoffice-concept/PostOffice/Content/Python/';
+const refs='../.codex/worktrees/peel/production/qa/evidence/';
+const normalize=s=>s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+const prior=t=>t[3]?t[3].split(' '):[];
+const depLink=id=>'<button class="chip" data-jump="'+id+'" title="'+data.get(id)[2]+'">'+id+'</button>';
+let selected='P01',view=[];
+owners.forEach((o,i)=>role.add(new Option(o[1]+' ('+tasks.filter(t=>t[1]===i).length+')',i)));
+groups.forEach(g=>phase.add(new Option(g[1],g[0])));
+el('scope').innerHTML=scope.map(t=>'<p>'+t+'</p>').join('');
+el('checks').innerHTML=review.map(([o,t])=>'<p><b>'+o+'</b> — '+t+'</p>').join('')+'<p>'+historyText+'</p>';
+function show(id,scroll){
+ selected=id;
+ const t=data.get(id);
+ list.querySelectorAll('.row').forEach(r=>r.setAttribute('aria-pressed',String(r.dataset.id===id)));
+ if(!t){detail.innerHTML='<div class="empty">Eşleşme bulunamadı. Aramayı veya filtreleri temizleyin.</div>';return}
+ const [code,owner,title,pre,kind,what,check,files,pic]=t;
+ const next=tasks.filter(t=>prior(t).includes(id)).map(t=>t[0]);
+ const group=groups.find(g=>g[0]===id[0]);
+ const image=pic?'<a class="photo" target="_blank" rel="noopener" href="'+refs+pic+'.png"><img alt="Mevcut prototipten referans" src="'+refs+pic+'.png"><span>Mevcut sürüm · Görseli büyüt ↗</span></a>':'';
+ const links=('<a class="chip" href="./blender/workshop.html">Studio karşılaştırması ↗</a>')+({P04:'<a class="chip" href="./blender/PressBody.blend" download>Oyun gövdesi ↓</a>',P05:'<a class="chip" href="./blender/press.html">Önceki ve yeni pres ↗</a>',Z08:'<a class="chip" href="./blender/index.html#fps">FPS sonuçları ↗</a>',P01:'<a class="chip" href="./blender/index.html#pres">İlk model ↗</a><a class="chip" href="./blender/press.html">Oyundaki pres ↗</a>',Z01:'<a class="chip" href="./blender/index.html#birlesik">Birleşik istif ↗</a>'}[code]||'')+files.split(' ').map(s=>'<a target="_blank" rel="noopener" class="chip" href="'+src+s+'.py">'+s+'.py</a>').join('');
+ detail.innerHTML=image+'<div class="card"><span class="tag">'+code+' &nbsp; / &nbsp; '+group[1]+' &nbsp; / &nbsp; '+kind+'</span><h2>'+title+'</h2>'+
+ '<b>'+owners[owner][1]+'</b> · <code>'+owners[owner][0]+'</code>'+
+ '<h3>Teslim</h3><p>'+what+'</p><div class="accept"><h3>Kabul kontrolü</h3><p>'+check+'</p></div>'+
+ '<h3>Ön koşul</h3>'+(pre?prior(t).map(depLink).join(''):'<small>Yok · Hazırlığa açık</small>')+
+ (next.length?'<h3>Bu teslime bağlı işler</h3>'+next.map(depLink).join(''):'')+
+ '<h3>Mevcut kaynaklar</h3>'+links+'</div>';
+ const img=detail.querySelector('img');
+ if(img)img.addEventListener('error',()=>img.parentElement.hidden=true);
+ if(scroll){let row=list.querySelector('[data-id="'+id+'"]');if(row&&row.offsetTop-list.offsetTop+row.offsetHeight>list.clientHeight)list.scrollTop=row.offsetTop-list.offsetTop-45;}
+}
+function render(target){
+ const term=normalize(q.value.trim());
+ view=tasks.filter(t=>(role.value===''||t[1]===Number(role.value))&&(!phase.value||phase.value===t[0][0])&&normalize([t[0],t[2],t[4],t[5],t[6],t[7],groups.find(g=>g[0]===t[0][0])[1],...owners[t[1]]].join(' ')).includes(term));
+ el('count').textContent=view.length+' / '+tasks.length+' görev';
+ el('csv').disabled=!view.length;
+ list.innerHTML=groups.map(g=>{
+ const a=view.filter(t=>t[0][0]===g[0]);
+ return !a.length?'':'<div class="section">'+g[1]+' · '+a.length+'</div>'+a.map(t=>'<button class="row" data-id="'+t[0]+'"><span class="code">'+t[0]+'</span><strong>'+t[2]+'</strong><span class="owner">'+owners[t[1]][1]+'</span></button>').join('');
+ }).join('')||'<div class="empty">Sonuç yok</div>';
+ list.scrollTop=0;
+ show(view.some(t=>t[0]===target)?target:view[0]?.[0],Boolean(target));
+}
+function reset(to){q.value=role.value=phase.value='';render(to)}
+el('reset').onclick=()=>reset('P01');
+q.oninput=role.onchange=phase.onchange=()=>render();
+list.onclick=ev=>{const row=ev.target.closest('[data-id]');if(row)show(row.dataset.id,false)};
+detail.onclick=ev=>{const dest=ev.target.closest('[data-jump]');if(dest)reset(dest.dataset.jump)};
+el('csv').onclick=()=>{
+ const rows=[['Kod','Sorumlu','Rol','İş','Tür','Ön koşullar','Teslim','Kabul kontrolü','Kaynaklar'],...view.map(t=>[t[0],owners[t[1]][1],owners[t[1]][0],t[2],t[4],t[3],t[5],t[6],t[7].split(' ').map(v=>v+'.py').join(', ')])];
+ const csv=rows.map(row=>row.map(v=>'"'+v.replaceAll('"','""')+'"').join(';')).join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='PostOffice-Blender-'+(owners[role.value]?.[0]||'liste')+'.csv';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+const jump=location.hash.slice(1);
+if(data.has(jump)){phase.value=jump[0];selected=jump}
+render(selected);
+</script>
+</body>
+</html>

@@ -7,7 +7,7 @@
       "source": ".claude/docs/agent-roster.md",
       "source_sha256": "d1625dbd35a2d57936cc818d31989bbf6bd22398bfd8b43993181fd18cf75a2d",
       "target": ".agents/docs/agent-roster.md",
-      "target_sha256": "f9b7c2a61b703464736f135d5b18ed856b9901cd30345c84ec7237ab1ebf744d",
+      "target_sha256": "6082a877e3154f6b2bd933252088d39659d401f929036a5cd90650ae0cb6e829",
       "transform_version": 1,
       "transform_ids": [],
       "owner": "CGS-26",
@@ -5552,6 +5552,78 @@
       ],
       "owner": "CGS-07",
       "ownership": "generated"
+    },
+    {
+      "id": "native:.codex/agents/blender-animator.toml",
+      "target": ".codex/agents/blender-animator.toml",
+      "target_sha256": "d9a5de8e7848e8ebd0d011cd9d4c4be6230be483f0d822f7546c84cc1770d450",
+      "ownership": "native",
+      "transform_ids": [
+        "native-authored"
+      ],
+      "authored_provenance": {
+        "review": "Reviewed Blender coordination and specialist duties, handoffs, permissions, model inheritance and matching role specifications. No project or asset assignments."
+      }
+    },
+    {
+      "id": "native:.codex/agents/blender-lead.toml",
+      "target": ".codex/agents/blender-lead.toml",
+      "target_sha256": "ec4d2741b7ed8ceec320c4f61a6d874cb04d06fe9d08f11c861970a03565133c",
+      "ownership": "native",
+      "transform_ids": [
+        "native-authored"
+      ],
+      "authored_provenance": {
+        "review": "Reviewed Blender coordination and specialist duties, handoffs, permissions, model inheritance and matching role specifications. No project or asset assignments."
+      }
+    },
+    {
+      "id": "native:.codex/agents/blender-material-artist.toml",
+      "target": ".codex/agents/blender-material-artist.toml",
+      "target_sha256": "2f390700b4418e73f159abbad486835422df3e4afe31cc3f4216f142383c356b",
+      "ownership": "native",
+      "transform_ids": [
+        "native-authored"
+      ],
+      "authored_provenance": {
+        "review": "Reviewed Blender coordination and specialist duties, handoffs, permissions, model inheritance and matching role specifications. No project or asset assignments."
+      }
+    },
+    {
+      "id": "native:.codex/agents/blender-modeler.toml",
+      "target": ".codex/agents/blender-modeler.toml",
+      "target_sha256": "9f6187c73ad574bd2c7df5c94acf66b767a81729dbb87521b581d5ece2f502cd",
+      "ownership": "native",
+      "transform_ids": [
+        "native-authored"
+      ],
+      "authored_provenance": {
+        "review": "Reviewed Blender coordination and specialist duties, handoffs, permissions, model inheritance and matching role specifications. No project or asset assignments."
+      }
+    },
+    {
+      "id": "native:.codex/agents/blender-pipeline-engineer.toml",
+      "target": ".codex/agents/blender-pipeline-engineer.toml",
+      "target_sha256": "fcb6cc37d780798782c30e1e8d6e3fc1ba21e1fac5bab480399443439b9b95fe",
+      "ownership": "native",
+      "transform_ids": [
+        "native-authored"
+      ],
+      "authored_provenance": {
+        "review": "Reviewed Blender coordination and specialist duties, handoffs, permissions, model inheritance and matching role specifications. No project or asset assignments."
+      }
+    },
+    {
+      "id": "native:.codex/agents/blender-procedural-artist.toml",
+      "target": ".codex/agents/blender-procedural-artist.toml",
+      "target_sha256": "b203edc2606ff57c9fd5ea20215dc5847731b0d4e1d546812279c5d758e6adbb",
+      "ownership": "native",
+      "transform_ids": [
+        "native-authored"
+      ],
+      "authored_provenance": {
+        "review": "Reviewed Blender coordination and specialist duties, handoffs, permissions, model inheritance and matching role specifications. No project or asset assignments."
+      }
     },
     {
       "id": "file:.claude/agents/community-manager.md=>.codex/agents/community-manager.toml",

@@ -1,0 +1,345 @@
+<!doctype html><html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PostOffice · Kontrol ve Tasnif</title>
+<style>
+*{box-sizing:border-box}body{background:#101612;color:#f2e7d4;font:15px 'Segoe UI',Arial,sans-serif;margin:0}main{margin:0 auto;width:min(96vw,calc((100vh - 140px)*16/9),1800px);min-width:min(96vw,940px)}
+header,footer,nav,.tools,h1{display:flex;align-items:center;gap:7px}header,footer{justify-content:space-between;flex-wrap:wrap;gap:12px}header{padding:17px 0}h1{font:23px Georgia;margin:0}h1 svg{height:26px;color:#e6bd7d}
+button{font:inherit;color:inherit;background:transparent;padding:9px 14px;border:1px solid transparent;border-radius:5px;cursor:pointer}button:hover{background:#27352e}button:focus-visible{outline:solid #f5cca0 2px}button[aria-pressed=true]{color:#16201b;background:#e6cfa4;font-weight:600}button b{font:16px Georgia;margin-right:9px}.tools button,footer button{border-color:#414d43}.tools svg{vertical-align:middle;width:18px}
+footer{padding:12px 0;color:#c4c8ba;font-size:14px}footer button{color:#ead6b8;padding:6px 12px}#screen{display:grid;place-items:center}#screen:fullscreen{background:black}#screen:fullscreen #stage{width:min(100vw,177.7778vh)}#stage{width:100%;aspect-ratio:16/9;position:relative;isolation:isolate;overflow:hidden;background:#261c13}#stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}#stage:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,#18100959,#0e100f52 60%,#09090690);backdrop-filter:blur(1px);z-index:-1}
+#stage.closed:before{display:none}#art,#art>svg{width:100%;height:100%;position:absolute;inset:0}
+svg text{user-select:none}g[data-go]{cursor:pointer}g[data-go]:hover>.hover{opacity:.085}g[data-go]>.hover{opacity:0}
+body.raw main{width:100%;min-width:0;max-width:none}body.raw header,body.raw footer{display:none}body.raw{overflow:hidden}
+@media(max-width:1050px){main{min-width:0;width:96vw}header nav{order:3}header{padding:10px 0}button{font-size:13px;padding:6px 10px}nav{flex-wrap:wrap;gap:3px}}
+#stage.night:before{background:linear-gradient(90deg,#041718f7 0%,#051417ef 20%,#051217db 32%,#0513177a 43%,#080d1010 61%,#0002);backdrop-filter:none}
+g[data-go]>.hover{fill:#e5ac49}g[data-go]:hover>.hover{opacity:.16;stroke:#f2ba55;stroke-width:2}g[data-go]:focus-visible{outline:solid 2px #efb151}
+footer nav{display:flex;gap:4px}#stage.closed:before{display:none}#feedback{position:absolute;bottom:11%;left:50%;transform:translateX(-50%);font-size:clamp(14px,1.1vw,22px);background:#101915;color:#f4e6c5;padding:10px 20px;border:1px solid #d8ba81;pointer-events:none;box-shadow:0 4px 16px #0009}#feedback:empty{display:none} 
+select{background:#25352f;color:#f8e5be;padding:8px 12px;font:inherit;border:1px solid #776a4e;border-radius:5px}#feedback{bottom:2.4%}#stage:before{background:#080b0b70;backdrop-filter:blur(3px)}#stage.night:before{background:linear-gradient(90deg,#071717 0%,#091e1ef7 32%,#041313b8 56%,#150f0a57 100%)} #stage.closed:before{display:none}#art [data-go]:focus-visible .hover{opacity:.24;stroke:#f5c575;stroke-width:3}footer{gap:6px}
+</style></head><body>
+<main><header><h1><svg viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 8Q13 3 2 5V25Q13 23 18 28Q24 23 34 25V5Q23 3 18 8V28 M6 10H13 M6 14H13 M23 10H30 M23 14H30"/></svg>PostOffice</h1>
+<nav id="versions" aria-label="Tasnif tasarımı"></nav><div class="tools"><button id="cover">Menüyü kapat</button><button id="full" title="Tam ekran (F)" aria-label="Tam ekran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg></button></div></header>
+<section id="screen"><div id="stage"><img src="../../qa/evidence/workshop/WorkshopHall.png" alt=""><div id="art"></div><div id="feedback" aria-live="polite"></div></div></section>
+<footer><div>A / B / C ile geçiş yap. Motife tıklayarak adedi değiştir. Bu önizleme oyuna kaydedilmez.</div>
+<nav><select id="state" aria-label="Örnek durum"><option>Gişe 2 · Tasnif</option><option>Gişe 1 · Teklif</option><option>İstasyondan uzakta</option><option>Makine · Elektrik yok</option><option>Gişe 2 · İlk pul</option></select><button id="reset">Sıfırla</button></nav></footer></main>
+<script>
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search)
+const atlas='../../../prototypes/postoffice-concept/PostOffice/SourceArt/Stamps/Page0.png'
+const names=['Tasnif tepsisi','Tasnif cetveli','Muayene lambası']
+let v=Number(q.get('v')||0),mode=Number(q.get('mode')||0),closed=false,timer
+const motifs=['Tren','Boru','Uçak','Çanta'],need=[3,1,2,0],steps=[1,5,10,50]
+let stock,chosen,bag,step,sel,reserved
+const serif="Georgia,serif",sans="'Segoe UI',Arial,sans-serif",mono="Consolas,'Courier New',monospace",hand="'Segoe Print','Comic Sans MS',cursive"
+const ink='#33291e',rust='#943724',green='#254a40',red='#8a2a23',paper='#f0e3bd',pale='#faeed2',gold='#ebc986'
+if(q.has('raw'))document.body.classList.add('raw')
+const G=(x,y,s,k=1,rot=0,attr='')=>'<g transform="translate('+x+' '+y+') rotate('+rot+') scale('+k+')" '+attr+'>'+s+'</g>'
+const R=(x,y,w,h,c,r=0,a=1,attr='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" opacity="'+a+'" '+attr+'/>'
+const P=(d,c=ink,w=1.5,fill='none',a=1,attr='')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'" stroke-linejoin="round" stroke-linecap="round" opacity="'+a+'" '+attr+'/>'
+const L=(x,y,u,z,c=ink,w=1,a=1)=>P('M'+x+' '+y+'L'+u+' '+z,c,w,'none',a)
+const O=(x,y,r,c=ink,w=1.4,fill='none',a=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'" opacity="'+a+'"/>'
+const T=(x,y,str,size=24,c=ink,font=serif,weight=400,align='start',space=0,extra='')=>'<text x="'+x+'" y="'+y+'" font-family="'+font+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+align+'" font-weight="'+weight+'" letter-spacing="'+space+'" '+extra+'>'+str+'</text>'
+const M=(x,y,str,size,c,font,weight,space=0,extra='')=>T(x,y,str,size,c,font,weight,'middle',space,extra)
+const E=(x,y,str,size,c,font,weight,space=0)=>T(x,y,str,size,c,font,weight,'end',space)
+const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const click=(go,x,y,w,h,s)=>'<g data-go="'+go+'">'+s+'<rect class="hover" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#957237"/></g>'
+const num=n=>('0'+n).slice(-2), fmt=n=>typeof n==='number'?n.toLocaleString('tr-TR'):n
+const lg=(name,stops,vert=false)=>'<linearGradient id="'+name+'" '+(vert?'x2="0" y2="1"':'')+'>'+stops.map(([pos,c,a])=>'<stop offset="'+pos+'%" stop-color="'+c+'" stop-opacity="'+(a??1)+'"/>').join('')+'</linearGradient>'
+const fill=id=>'url(#'+id+')'
+const grain=(x,y,w,h,opacity=.24)=>R(x,y,w,h,'#ccc',0,opacity,'filter="url(#grain)" style="mix-blend-mode:multiply;pointer-events:none"')
+const rough=(s)=>'<g filter="url(#rough)">'+s+'</g>'
+const defs='<defs>'+
+lg('leather',[[0,'#161d15'],[1,'#51533b'],[3,'#363e2a'],[45,'#22291e'],[50,'#100e0b'],[55,'#2b3021'],[90,'#343724'],[99,'#575441'],[100,'#251e17']])+
+lg('sheet',[[0,'#b79b70'],[1,'#d8c7a1'],[6,'#e7d9b4'],[37,'#f3e9cd'],[48,'#decda7'],[49.9,'#918061'],[50.3,'#a4916d'],[52,'#d9c7a6'],[61,'#f4e9cd'],[90,'#ecdebd'],[99,'#ddcaa2'],[100,'#b3a07c']])+
+lg('shade',[[0,'#765420',.26],[9,'#886125',.02],[50,'#ffefc4',0],[93,'#603a1e',.05],[100,'#704c23',.25]],true)+
+lg('brass',[[0,'#442316'],[7,'#c08c45'],[15,'#fbdda3'],[24,'#a97031'],[65,'#795329'],[78,'#e4bc7a'],[89,'#fbe3ad'],[100,'#6f471c']],true)+
+lg('red',[[0,'#431a18'],[3,'#77332b'],[36,'#531f1c'],[85,'#672426'],[98,'#441715'],[100,'#251211']])+
+lg('midnight',[[0,'#0b211e'],[4,'#123834'],[33,'#23433c'],[90,'#0f312d'],[100,'#0a221f']])+
+lg('cream',[[0,'#d6c5a5'],[7,'#f0e4c7'],[53,'#f4ebd1'],[92,'#e9debe'],[100,'#c8ba99']])+
+lg('tape',[[0,'#b28f4c',.5],[38,'#f1d392',.67],[92,'#d8b26f',.47],[100,'#a5824b',.56]])+
+'<filter id="grain" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>'+
+'<filter id="rough" x="-5%" width="110%" y="-6%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".52" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.65" xChannelSelector="R" yChannelSelector="G"/></filter>'+
+'<filter id="depth" x="-25%" y="-30%" width="155%" height="175%"><feDropShadow dx="2" dy="20" stdDeviation="20" flood-opacity=".85"/><feDropShadow dx="2" dy="3" stdDeviation="5" flood-opacity=".8"/></filter>'+
+'<filter id="lift" x="-25%" y="-40%" width="155%" height="200%"><feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#150d04" flood-opacity=".62"/></filter>'+
+'<pattern id="cloth" width="4" height="4" patternUnits="userSpaceOnUse"><path stroke="#fbebbd" stroke-opacity=".09" d="M0 0H4M0 2H4 M1 0V4"/><path d="M3 0V4" stroke="#090905" stroke-opacity=".22"/></pattern>'+
+'<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><path d="M0 0V5" stroke="currentColor" stroke-opacity=".75" stroke-width="1.35"/></pattern>'+
+'<pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#8bb2a9" stroke-opacity=".23"/></pattern></defs>'
+const lift=s=>'<g filter="url(#lift)">'+s+'</g>'
+const depth=s=>'<g filter="url(#depth)">'+s+'</g>'
+function stain(x,y,k){
+ return G(x,y,O(0,0,52,'#8a5122',3,'none',.09)+P('M-50 -9A53 53 0 0 0 30 43M-18 -48A53 53 0 0 1 50 -17','#884a16',5,'none',.072)+O(-61,30,7,'none',0,'#864820',.1)+O(-68,16,2,'none',0,'#84401d',.13),k,15)
+}
+function postmark(x,y,k=1,c=red){
+ let p=O(0,0,55,c,2.7)+O(0,0,49,c,1.5)+O(0,0,32,c,1)+R(-49,-12,98,24,'none',0,1,'stroke="'+c+'" stroke-width="1.6"')+M(0,6,'GECE  /  01',15,c,mono,700)
+ p+=times(7,i=>G(0,0,M(0,-36,'POSTANE'[i],13,c,serif,700),1,(i-3)*18))+times(5,i=>G(0,0,M(0,44,'ARŞİV'[i],13,c,serif,700),1,(2-i)*18))
+ p+=times(4,i=>P('M52 '+(i*9-13)+'q20 10 40 0t40 0',c,1.8))
+ return G(x,y,rough(p),k,-14,'opacity=".58"')
+}
+function horn(x,y,k=1,c=ink){
+ return G(x,y,O(0,5,13,c,3)+O(0,5,8,c,1.6)+P('M-32 -9Q-20 -5 -14 -1L18 -1Q24 -4 32 -11L32 10Q25 4 18 4H-17L-31 -3ZM-34 -11V-2 M35 -12V11',c,2.1)+P('M-15 -8Q0 -30 15 -8 M-10 -9Q0 -19 10 -9 M-5 -14L-14 -22M5 -14L14 -22',c,1.9)+times(3,i=>L(40,-6+i*5,71-i*9,-6+i*5,c,2)+L(-40,-6+i*5,-71+i*9,-6+i*5,c,2)),k)
+}
+
+
+const ivory='#f6eace',bronze='#deba77',blue='#183c38',coal='#171c18'
+const defs2='<defs>'+
+lg('wood',[[0,'#381e12'],[10,'#693c22'],[26,'#3a1e12'],[50,'#573321'],[70,'#331c12'],[94,'#573222'],[100,'#25130c']],true)+
+lg('oak',[[0,'#1b110c'],[5,'#462517'],[48,'#5b321b'],[75,'#512a15'],[100,'#221008']])+
+lg('rim',[[0,'#432719'],[8,'#d9ae68'],[26,'#8e5c2c'],[40,'#553111'],[75,'#906436'],[97,'#e3bf7d'],[100,'#362010']])+
+lg('olive',[[0,'#131b12'],[7,'#3c4631'],[47,'#414737'],[94,'#293222'],[100,'#151b10']])+
+lg('gold',[[0,'#6e431d'],[9,'#b9904f'],[26,'#f0d49c'],[39,'#c7a465'],[76,'#9b6e37'],[92,'#d4ad69'],[100,'#71431e']])+
+lg('lit',[[0,'#ffd075',.26],[45,'#f0c573',.13],[100,'#e9b15d',0]])+
+lg('line',[[0,'#cb9d58',.8],[65,'#ddac68',.25],[100,'#bc9d6d',0]])+
+'<filter id="bloom" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="7"/></filter>'+
+'<filter id="rings" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".008 .47" numOctaves="3" seed="91"/><feColorMatrix type="saturate" values="0"/></filter></defs>'
+const shape=[
+'M-16 -15Q-12 -18 0 -13Q11 -18 16 -15V12Q8 10 0 15Q-10 10 -16 12Z M0 -13V15 M-12 -9L-5 -8 M-12 -4L-5 -3 M5 -8L12 -9 M5 -3L12 -4',
+'M6 -5A11 11 0 1 1 -16 -5A11 11 0 1 1 6 -5M3 3L15 15M-11 -5L-7 -1L0 -9',
+'M-12 -4V-16H12V-4 M-6 -11H6M-6 -7H3 M-15 -3H15L18 12H-18Z M-11 2H-9 M-5 2H-3 M1 2H3 M7 2H9 M-11 7H11',
+'M-16 -10L0 -16L16 -10V9L0 16L-16 9Z M-16 -10L0 -3L16 -10 M0 -3V16 M-9 -13L8 -6V1',
+'M4 -17L-11 3H-1L-4 17L12 -4H2Z M-8 -13Q-21 -4 -13 9M9 13Q20 5 15 -5',
+'M-13 3H13A6 6 0 0 1 13 15H-13A6 6 0 0 1 -13 3Z M-13 8V10 M0 8V10M13 8V10 M-9 -1V-15H9V-1M0 -14V-9',
+'M-17 -9V-13H-6L-2 -8H15V-4 M-17 -9V13H13L18 -4H-12L-17 13 M-6 2H8',
+'M-14 -16H14V16H-14Z M-8 -10H8V9H-8Z M-8 6L-2 0L2 4L5 1L8 5M2 -5H3',
+'M-16 6V14H16V6M0 -16V7 M-8 0L0 8L8 0',
+'M-8 -12H-3V12H-8Z M3 -12H8V12H3Z',
+'M-2 -6A8 8 0 1 1 -18 -6A8 8 0 1 1 -2 -6 M-4 0L11 15L16 10M5 9L9 5',
+'M-9 -9L9 9 M9 -9L-9 9']
+function icon(i,x,y,c,k=.76,w=2.2){
+ let p=P(shape[i],c,w)
+ if(i===7)p+=times(6,j=>L(-10+j*4,-18,-10+j*4,-16,c,1.5)+L(-10+j*4,16,-10+j*4,18,c,1.5))
+ return G(x,y,p,k)
+}
+const outline=(x,y,w,h,c,k=1,r=0)=>R(x,y,w,h,'none',r,1,'stroke="'+c+'" stroke-width="'+k+'"')
+const screw=(x,y,k=.65)=>G(x,y,O(0,0,7,'#261605',1.2,fill('brass'))+L(-4,3,4,-3,'#251506',1.8),k)
+
+const sum=a=>a.reduce((m,n)=>m+n,0)
+const amount=()=>sum(chosen)
+const till=()=>mode===1
+const locationName=()=>till()?'GİŞE 1':'GİŞE 2'
+const mainAction=()=>till()?'Satış teklifini gör':'Seçimi mühürle'
+const shipping=()=>till()?'Satış için ayrıca onay gerekir.':'Gişe 1’e fiziksel teslimat gerekir.'
+const left=()=>need.map((n,i)=>n-reserved[i])
+const order=()=>left().map((n,i)=>n?motifs[i]+' × '+n:'').filter(Boolean).join('   ·   ')||'Tüm pullar ayrıldı'
+const selected=()=>chosen.map((n,i)=>n?motifs[i]+' × '+n:'').filter(Boolean).join('   ·   ')||'Henüz pul seçilmedi'
+const bagLabel=()=>bag?'Çantayı kontrol et   ·   '+bag+' pul':'Çanta boş'
+const deco='<defs><image id="atlas" width="2048" height="2048" href="'+atlas+'"/>'+
+lg('actionGold',[[0,'#ffe1a0'],[25,'#f4d294'],[85,'#d8ae6b'],[100,'#c59956']],true)+
+lg('felt',[[0,'#102a25'],[20,'#18463b'],[70,'#123e36'],[100,'#0c2926']],true)+
+lg('teal',[[0,'#0d2829'],[65,'#133735'],[100,'#0e2525']],true)+
+lg('ivory',[[0,'#cab690'],[3,'#f4e8cd'],[98,'#ebd9b1'],[100,'#ad9469']],true)+
+'<radialGradient id="spot"><stop stop-color="#ffd793" stop-opacity=".54"/><stop offset=".55" stop-color="#e8a554" stop-opacity=".24"/><stop offset="1" stop-color="#e59239" stop-opacity="0"/></radialGradient>'+
+'<linearGradient id="glass" x2=".75" y2="1"><stop stop-color="#fffde9" stop-opacity=".58"/><stop offset=".26" stop-color="#fff2d5" stop-opacity=".09"/><stop offset=".29" stop-color="#fffaca" stop-opacity=".22"/><stop offset=".34" stop-color="#fffff9" stop-opacity=".02"/><stop offset="1" stop-color="#412604" stop-opacity=".18"/></linearGradient>'+
+'<clipPath id="lens"><circle cx="0" cy="0" r="167"/></clipPath>'+
+'<pattern id="holes" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="3.2" fill="#000"/></pattern>'+
+'<mask id="perf" maskUnits="userSpaceOnUse" x="-6" y="-6" width="276" height="276"><rect x="6" y="6" width="252" height="252" fill="white"/><rect width="264" height="264" fill="url(#holes)"/><rect x="12" y="12" width="240" height="240" fill="white"/></mask></defs>'
+function stamp(i,x,y,w,r=0){
+ let core='<g mask="url(#perf)">'+R(0,0,264,264,'#f8e8c5')+'<svg x="13" y="13" width="238" height="238" viewBox="'+(256*i)+' 0 256 256" overflow="hidden"><use href="#atlas"/></svg></g>'
+ return G(x,y,G(-132,-132,core),w/264,r)
+}
+function stack(i,x,y,w){
+ return lift(G(x,y,R(-w*.45,-w*.44,w*.91,w*.91,'#b4a582'),1,-7)+G(x,y,R(-w*.47,-w*.47,w*.94,w*.94,'#eeddb9'),1,4)+stamp(i,x,y,w,i%2?-2:2))
+}
+function btn(id,x,y,w,h,t,style='line',size=20){
+ let dark=style==='gold'||style==='paper'||style==='ink'
+ let fg=dark?style==='gold'?coal:style==='ink'?rust:blue:ivory
+ let color=({gold:fill('actionGold'),paper:'#eadcbd',red:'#83372b',ink:'none',solid:green})[style]||'#05181455'
+ let edge=style==='ink'?rust:style==='paper'||style==='solid'?green:style==='red'?'#b85a39':'#c6a36b'
+ let body=R(0,0,w,h,color,4)+outline(0,0,w,h,edge,1.4,4)+M(w/2,h/2+size*.34,t,size,fg,sans,650)
+ return G(x,y,click(id,0,0,w,h,body))
+}
+function link(id,x,y,t,c=ivory,size=20){
+ let w=t.length*size*.54
+ return click(id,x-8,y-27,w+17,37,T(x,y,t,size,c,sans,600)+L(x,y+6,x+w,y+6,c,1,.5))
+}
+function foot(y=864){
+ let p='',x=0
+ for(let [key,txt,w] of [['Sol tık','Adet artır',234],['Sağ tık','Geri',179],['N','Kapat',135]]){
+ let n=key==='N'?33:92
+ p+=outline(x,0,n,33,'#dac294',1,4)+R(x,0,n,33,'#171716',4,.8)+M(x+n/2,23,key,19,ivory,sans,650)+T(x+n+12,23,txt,19,ivory,sans,600)
+ x+=w
+ }
+ return G(529,y-17,lift(p))
+}
+function label(x,y,str,color=bronze){return T(x,y,str,17,color,mono,700,'start',2)}
+function meter(x,y,w){
+ let f=sum(stock)
+ return R(x,y,w,6,'#081815',3)+R(x,y,w*f/64,6,bronze,3)
+}
+function caption(){return 'Adım   +'+steps[step]}
+function roll(){return 'Stok sınırında bir tık daha seçimi sıfırlar.'}
+function status(){return till()?'Kontrollü stok   '+sum(stock)+' pul':'Dolap   '+sum(stock)+' / 64'}
+function aside(x,y){
+ return click('close',x-22,y-22,44,44,outline(x-19,y-19,38,38,'#cfb77f',1,3)+icon(11,x,y,ivory,.81))
+}
+
+function tray(){
+ let base=R(-21,-23,1258,781,fill('oak'),15)+outline(-18,-20,1252,775,'#a67a43',3,15)+outline(-11,-13,1238,761,'#25160d',4,7)
+ base+=R(0,0,1216,736,fill('felt'),4)+R(0,0,1216,736,fill('cloth'))+grain(0,0,1216,736,.23)+outline(4,4,1208,728,'#816c41',1)
+ for(let x of [-10,1226])for(let y of [-11,747])base+=screw(x,y,1)
+ let p=horn(89,56,.77,bronze)+label(174,43,locationName()+'    /    GECE POSTASI')+T(172,86,'Kontrol ve tasnif',39,ivory,serif,700)
+ p+=T(721,58,status(),22,ivory,sans,600)+aside(1170,54)
+ if(!till())p+=meter(722,72,143)+btn('inspect',892,31,233,53,bagLabel(),'line',18)
+ p+=L(32,112,1184,112,bronze,1,.6)
+ p+=label(42,151,'KONTROLLÜ PULLAR')+T(280,151,'Seçilen / mevcut',19,'#ddd1af',sans,500)
+ p+=btn('step',644,126,134,39,caption(),'line',18)+btn('all',796,126,166,39,'Tümünü seç','line',18)+btn('clear',980,126,192,39,'Seçimi temizle','line',18)
+ for(let i=0;i<4;i++){
+  let on=sel===i,n=chosen[i]
+  let b=R(0,0,277,295,'#061c18',9)+outline(1,1,275,293,on?'#ffdb8d':'#806641',on?3:1.3,8)
+  b+=R(9,9,259,277,on?'#244e3b':'#11372e',5)+R(9,9,259,277,fill('cloth'))+grain(10,10,257,274,.14)
+  b+=stack(i,138,100,153)
+  b+=lift(R(49,194,179,42,fill('brass'),4)+R(57,199,163,32,fill('ivory'),2)+M(139,223,motifs[i],23,ink,serif,700)+screw(66,215,.48)+screw(211,215,.48))
+  b+=E(124,271,n,28,n?'#ffdb90':ivory,sans,700)+T(135,271,'/  '+stock[i],24,ivory,sans,500)
+  if(n)b+=O(247,32,15,'#ffe2a2',1.4,'#dfbc77')+P('M240 32l5 5 10 -11',green,3)
+  p+=G(36+i*289,183,click('m'+i,0,0,277,295,b))
+ }
+ p+=T(42,514,roll(),18,'#dddbc3',sans,400)+E(1170,514,'Seçilen toplam   '+amount()+' pul',22,ivory,sans,700)
+ p+=lift(R(36,538,575,126,fill('cream'),3)+grain(36,538,575,126,.18)+L(51,549,51,650,rust,1,.6))
+ p+=label(68,567,'SİPARİŞ  #001',rust)+T(68,603,'Demiryolu Kulübü',26,ink,serif,700)+T(68,636,order(),19,green,sans,650)
+ p+=btn('order',402,574,187,53,'Siparişe ayır','solid',19)
+ p+=R(632,538,548,126,'#0b2a24',4)+outline(632,538,548,126,'#988254',1,4)
+ p+=label(656,574,till()?'SATIŞ TEKLİFİ':'GİŞE 1’E SEVK')+T(656,612,amount()+' pul',28,ivory,serif,700)+btn('send',901,563,253,54,mainAction(),'gold',21)+T(656,645,shipping(),18,'#ddd6bf',sans,500)
+ p+=link('back',46,708,'‹   Geri',bronze)+E(1171,708,'Sevkiyat ve teslimat   ›',20,ivory,sans,600)+click('depot',923,674,258,48,'')
+ return G(192,64,depth(base)+p)+foot()
+}
+function ledger(){
+ let a=R(-28,-25,1196,772,fill('red'),16)+R(-28,-25,1196,772,fill('cloth'),16)+outline(-17,-13,1174,750,'#b68859',1,8)
+ a+=G(4,6,R(0,0,1140,716,'#ac8e64'),1,.35)+G(-6,3,R(0,0,1140,716,'#ccb894'),1,-.32)
+ a+=R(0,0,1140,716,fill('cream'))+R(0,0,1140,716,fill('shade'))+grain(0,0,1140,716,.28)
+ let p=outline(14,14,1112,688,'#977841',1)+horn(92,63,.69,green)+T(170,65,'Kontrol ve tasnif',41,ink,serif,700)
+ p+=T(172,97,locationName()+'    /    TASNİF CETVELİ',17,green,mono,700,'start',2)+postmark(904,75,.88,rust)
+ p+=E(833,72,status(),23,green,mono,700)+click('close',1060,25,52,48,icon(11,1088,50,rust,.98,3))
+ p+=L(39,121,1102,121,green,2)+L(39,125,1102,125,green,1)+L(733,132,733,639,ink,1,.4)
+ p+=label(54,164,'MOTİF',green)+M(390,164,'MEVCUT',17,green,mono,700,1.6)+M(535,164,'SEÇİLEN',17,rust,mono,700,1.6)
+ p+=btn('step',596,137,116,38,caption(),'ink',18)
+ p+=L(119,180,119,541,rust,1,.5)+L(122,180,122,541,rust,1,.45)
+ for(let i=0;i<4;i++){
+  let on=i===sel,y=226+i*90
+  let r=L(40,-45,711,-45,green,1,.48)
+  if(on)r+=P('M42 -31L709 -35L701 32L46 31Z','none',0,'#b6802d',.19)+P('M43 -8L56 0L43 8',rust,3)
+  r+=lift(stamp(i,88,0,66,i%2?4:-3))+T(149,9,motifs[i],27,on?rust:ink,serif,700)
+  r+=M(390,9,stock[i],27,ink,mono,500)+M(535,9,chosen[i],27,rust,hand,700)
+  if(on)r+=rough(P('M502 -13C523 -34 568 -31 571 -4S516 30 504 15Q486 -3 515 -23',rust,2))
+  r+=M(653,8,'+ '+steps[step],21,green,mono,700)+outline(619,-20,68,40,green,1.3,3)
+  p+=G(0,y,click('m'+i,38,-44,674,88,r))
+ }
+ p+=L(40,541,711,541,green,1)+L(329,180,329,541,green,1,.41)+L(458,180,458,541,green,1,.41)+L(597,180,597,541,green,1,.41)
+ p+=btn('all',46,560,160,44,'Tümünü seç','paper',18)+btn('clear',218,560,172,44,'Seçimi temizle','paper',18)
+ p+=E(705,591,'Toplam    '+amount()+' pul',24,ink,serif,700)+T(49,634,roll(),18,ink,sans,500)
+ let ticket=R(0,0,332,255,'#f9eed1',2)+grain(0,0,332,255,.24)+stain(272,175,.8)
+ ticket+=label(21,37,'TELEKS  /  #001',rust)+L(20,53,311,53,rust,1.3)+T(20,87,'Demiryolu Kulübü',25,ink,serif,700)
+ ticket+=T(20,123,'Beklenen pullar',17,green,sans,600)+T(20,153,order(),19,ink,sans,650)
+ ticket+=btn('order',21,181,290,50,'Siparişe ayır','solid')
+ ticket+=G(113,-10,R(0,0,106,28,fill('tape'),1),1,-4)
+ p+=G(761,161,lift(ticket),1,-1)
+ p+=label(769,464,till()?'SATIŞ TEKLİFİ':'GİŞE 1’E SEVK',rust)+T(770,499,chosen.every(Boolean)?amount()+' pul seçili':selected(),19,ink,sans,600)
+ p+=btn('send',768,522,320,61,mainAction(),'red',22)+T(768,618,shipping(),18,green,sans,600)
+ p+=L(40,651,1100,651,green,1.6)+link('back',48,685,'‹   Geri',green)
+ if(!till())p+=link('inspect',376,685,bagLabel(),rust)
+ p+=link('depot',857,685,'Sevkiyat ve teslimat  ›',green)
+ return G(230,75,depth(a)+p)+foot()
+}
+
+function glass(){
+ let lens=O(0,0,188,'#1e150d',3,fill('gold'))+O(0,0,181,'#ebd297',2,fill('rim'))+O(0,0,174,'#271507',4,'#171913')
+ lens+='<g clip-path="url(#lens)">'+O(0,0,170,'none',0,'#16342b')+stamp(sel,0,0,299,-11)+O(0,0,167,'#695135',2,fill('glass'))+'</g>'
+ lens+=P('M-159 27A161 161 0 0 1 1 -161','#fffde5',3,'none',.65)+P('M95 132Q147 97 160 28','#fffbe3',2,'none',.6)
+ let stem=R(-15,164,30,94,fill('gold'),6)+R(-19,199,38,36,fill('brass'),6)+R(-22,222,44,200,fill('oak'),17)+R(-23,227,46,24,fill('brass'),4)+R(-22,393,44,22,fill('brass'),7)
+ return G(1108,286,depth(G(0,0,stem,1,-57)+lens))
+}
+function lamp(){
+ let p=L(59,58,59,827,bronze,1,.7)+L(65,58,65,827,bronze,1,.3)+horn(147,86,.65,bronze)
+ p+=label(216,91,locationName()+'   /   GECE POSTASI')+aside(662,86)
+ p+=T(99,157,'Kontrol ve tasnif',47,ivory,serif,400)+R(100,182,600,2,fill('line'))
+ p+=T(102,224,status(),22,ivory,sans,600)
+ if(!till())p+=meter(104,240,193)+btn('inspect',408,201,267,49,bagLabel(),'line',19)
+ p+=label(103,301,'MOTİF')+M(431,301,'SEÇİLEN',17,bronze,mono,700,1)+M(590,301,'MEVCUT',17,bronze,mono,700,1)
+ for(let i=0;i<4;i++){
+  let on=sel===i
+  let line=R(98,41,613,1,fill('line'),0,.55)
+  if(on)line+=R(94,-41,618,82,fill('lit'))+R(94,-41,4,82,bronze)+O(116,0,11,'none',0,'#ff9e25').replace('<circle','<circle filter="url(#bloom)"')+O(116,0,5,'#f6d492',1,'#fff9eb')+P('M658 -7l8 7 -8 7',bronze,2.5)
+  line+=lift(stamp(i,177,0,59,-3))+T(236,8,motifs[i],25,on?gold:ivory,sans,on?700:500)
+  line+=M(431,10,chosen[i],30,bronze,sans,650)+M(591,9,stock[i],25,ivory,sans,550)
+  p+=G(0,361+84*i,click('m'+i,94,-40,589,81,line))
+ }
+ p+=btn('step',101,683,135,47,caption())+btn('all',249,683,178,47,'Tümünü seç')+btn('clear',439,683,235,47,'Seçimi temizle')
+ p+=T(103,772,roll(),19,'#dbcdb3',sans,500)
+ p+=link('back',105,828,'‹   Geri',bronze)+link('depot',439,828,'Sevkiyat ve teslimat  ›',ivory)
+ let light=O(1110,285,476,'none',0,fill('spot'))+glass()
+ let panel=R(0,0,663,283,fill('teal'),8)+outline(0,0,663,283,'#977442',1.5,8)+outline(6,6,651,271,'#6d5732',1,5)
+ panel+=label(33,48,'SİPARİŞ   #001')+T(32,87,'Demiryolu Kulübü',26,ivory,serif,700)+T(33,119,order(),20,ivory,sans,500)
+ panel+=btn('order',407,48,220,57,'Siparişe ayır')+L(33,144,626,144,bronze,1,.55)
+ panel+=T(32,191,amount()+' pul seçili',25,gold,sans,650)+T(33,226,shipping(),19,ivory,sans,500)
+ panel+=btn('send',391,181,236,61,mainAction(),'gold',21)
+ return light+p+G(791,530,depth(panel))+G(856,857,foot(0).replace('529','0'),.95)
+}
+function other(){
+ let c=v===1?ink:ivory,d=v===1?rust:bronze
+ let title=['','','İstasyona yaklaş','Elektrik yok','İlk pulu elle ayır'][mode]
+ let msg=['','','Gişe 2’ye veya kontrol makinesine yaklaş.','Güç geri geldiğinde işleme devam edebilirsin.','İlk kontrollü pulu ayırınca teleks başlar.'][mode]
+ let panel=R(-12,-12,818,357,v===0?fill('wood'):v===1?fill('red'):'#081817',11)+R(0,0,794,333,fill(['felt','cream','teal'][v]),5)+outline(8,8,778,317,d,1,3)+grain(9,9,775,315,.1)
+ let a=horn(109,57,.7,d)+label(198,63,'KONTROL VE TASNİF',d)+T(54,141,title,41,c,serif,700)+T(56,191,msg,23,c,sans,500)
+ if(mode===4)a+=lift(stamp(0,677,90,104,7))+btn('first',411,239,327,54,'Elle ayır   ·   Tren',v===1?'solid':'gold')
+ a+=link('back',56,273,'‹   Geri',d)+click('close',727,23,46,45,icon(11,750,47,d,.94))
+ return G(403,278,depth(panel)+a)+foot()
+}
+
+const menu=$('#versions'),art=$('#art')
+function say(s){
+ $('#feedback').textContent=s
+ clearTimeout(timer);timer=setTimeout(()=>$('#feedback').textContent='',2400)
+}
+function paint(){
+ $('#state').value=$('#state').options[mode].value
+ $('#stage').className=closed?'closed':v===2?'night':''
+ $('#cover').textContent=closed?'Menüyü aç':'Menüyü kapat'
+ menu.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===v))
+ art.innerHTML=closed?'':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="group" aria-label="'+names[v]+'">'+defs+defs2+deco+(mode>=2?other():[tray,ledger,lamp][v]())+'</svg>'
+ art.querySelectorAll('[data-go]').forEach(el=>{let id=el.dataset.go;el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label',id==='close'?'Kapat':id==='depot'?'Sevkiyat ve teslimat':el.textContent.trim())})
+}
+function reset(){
+ stock=[12,8,9,5];chosen=[3,1,2,0];step=sel=0;reserved=[0,0,0,0];bag=4
+ closed=false;say('');paint()
+}
+function change(i){v=i;closed=false;say('');paint()}
+names.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML='<b>'+'ABC'[i]+'</b> '+s;b.onclick=()=>change(i);menu.appendChild(b)})
+function toggle(){closed=!closed;say('');paint()}
+function act(id){
+ say('')
+ if(/^m[0-3]$/.test(id)){
+  sel=Number(id[1]);chosen[sel]=chosen[sel]===stock[sel]?0:Math.min(stock[sel],chosen[sel]+steps[step])
+ }else if(id==='step')step=(step+1)%4
+ else if(id==='all')chosen=stock.slice()
+ else if(id==='clear')chosen=chosen.map(()=>0)
+ else if(id==='back'||id==='close')return toggle()
+ else if(id==='first'){mode=0;reset();say('Teleks başladı. Örnek sipariş ve dolap gösteriliyor.');return}
+ else if(id==='inspect'){
+  if(!bag)return say('Çanta boş.')
+  bag=0;stock=stock.map(n=>n+1);say('Örnek kontrol tamamlandı. Dört sıradan pul dolaba eklendi.')
+ }else if(id==='order'||id==='send'){
+  if(!amount())return say('Önce motif ve adet seç.')
+  if(id==='send'&&till())return say('Gişe 1’de '+amount()+' pul için teklif açılır. Henüz satış yapılmadı.')
+  const move=id==='order'?chosen.map((n,i)=>Math.min(n,left()[i])):chosen.slice()
+  if(!sum(move))return say(sum(left())?'Eşleşen pul seçilmedi.':'Sipariş için gereken tüm pullar ayrıldı.')
+  if(id==='order')reserved=reserved.map((n,i)=>n+move[i])
+  stock=stock.map((n,i)=>n-move[i]);chosen=chosen.map(()=>0)
+  say(sum(move)+(id==='order'?' pul siparişe ayrıldı.':' pul mühürlendi.')+(till()?'':' Sevkiyat bölümünden teslim al.'))
+ }else if(id==='depot')return say('Oyunda Sevkiyat ve teslimat ekranını açar.')
+ paint()
+}
+art.onclick=e=>{const el=e.target.closest('[data-go]');if(el)act(el.dataset.go)}
+$('#screen').oncontextmenu=e=>{e.preventDefault();if(!closed)toggle()}
+$('#state').onchange=e=>{mode=e.target.selectedIndex;e.target.blur();reset()}
+$('#reset').onclick=reset
+$('#cover').onclick=toggle
+$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#screen').requestFullscreen()
+window.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT')return
+ const key=e.key.toLowerCase()
+ if(['a','b','c'].includes(key))return change('abc'.indexOf(key))
+ if(key==='n')return toggle()
+ if(key==='f')return $('#full').click()
+ if(closed)return
+ const group=[...art.querySelectorAll('[data-go]')],j=group.indexOf(document.activeElement)
+ if(['arrowdown','arrowup'].includes(key)){e.preventDefault();group[j===-1?0:(j+(key==='arrowdown'?1:-1)+group.length)%group.length].focus()}
+ if(j!==-1&&['enter','e',' '].includes(key)){e.preventDefault();let id=group[j].dataset.go;act(id);art.querySelector('[data-go="'+id+'"]')?.focus()}
+})
+reset()
+</script></body></html>
+

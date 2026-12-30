@@ -1,0 +1,28 @@
+{
+  "desk": "Gişe 2’ye yürü",
+  "counter": "Gişe 1  ·  Pul alım",
+  "price": "{0} pul  ·  {1} para",
+  "bonus": "  ·  Bonus +{0}",
+  "carry": "  ·  Devir {0}/100",
+  "rates": "Toplu %%%d    Seri %%%d    Set %%%d",
+  "risk": "{0} kontrolsüz pul  ·  Özel pulu bu tur kaybedebilirsin.",
+  "checked": "Tümü kontrollü  ·  Siparişe ayrılan pullar hariç",
+  "sell": "Sat",
+  "cancel": "Vazgeç",
+  "release": "Tuşu bırak    ·    Sağ tık   Vazgeç",
+  "take": "Zarfı al",
+  "press": "Presi kullan",
+  "tray": "Tepsiye koy",
+  "lever": "Kolu indir",
+  "peel": "Sol tık veya E ile sürükle    ·    Sağ tık   Geri koy",
+  "offer": "Teklifi gör",
+  "room": "Oda {0:02d}   ·   {1} zarf",
+  "dark": "Akım yok    ·    F   Fener",
+  "hints": {
+    "ÇANTA DOLU    /    GISE 1    PUL ALIM": "Çanta dolu    ·    Gişe 1’e git",
+    "Gise 2   /   Zarfla masaya dön": "Gişe 2’ye dön    ·    Sağ tık   Geri koy",
+    "Gise 2   /   Prese dön": "Gişe 2’deki prese dön",
+    "GISE 1    /    Çantada pul yok": "Çantada pul yok",
+    "Zarfi tepsiye gotur   /   SAG TIK   Geri koy": "Tepsiye götür    ·    Sağ tık   Geri koy"
+  }
+}

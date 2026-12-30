@@ -64,6 +64,30 @@
       "family": "inherit",
       "source_model": "inherit"
     },
+    "blender-animator": {
+      "family": "inherit",
+      "source_model": "inherit"
+    },
+    "blender-lead": {
+      "family": "inherit",
+      "source_model": "inherit"
+    },
+    "blender-material-artist": {
+      "family": "inherit",
+      "source_model": "inherit"
+    },
+    "blender-modeler": {
+      "family": "inherit",
+      "source_model": "inherit"
+    },
+    "blender-pipeline-engineer": {
+      "family": "inherit",
+      "source_model": "inherit"
+    },
+    "blender-procedural-artist": {
+      "family": "inherit",
+      "source_model": "inherit"
+    },
     "community-manager": {
       "family": "engineering",
       "source_model": "sonnet"

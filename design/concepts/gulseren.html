@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gülseren Kaya · Altıncı Satır</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:3vw 4vw;max-width:1500px;background:#111b1e;color:#f5eddb;font:16px/1.45 'Segoe UI',sans-serif}
+header,footer{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{margin-bottom:23px}
+h1,h2,p,figure{margin:0}
+h1,h2{font:normal clamp(36px,3.5vw,58px)/1.2 Georgia,serif}
+small{color:#d6b77f;letter-spacing:.16em;font-size:12px;font-weight:600}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+button{font:inherit;font-weight:500;border:1px solid #506063;background:none;color:inherit;padding:9px 16px;cursor:pointer;border-radius:3px}
+button:hover{border-color:#e4cc9b}
+button[aria-pressed=true]{color:#151d1d;background:#e4cc9b;border-color:#e4cc9b}
+a{color:#e4cc9b;text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:3px}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5vw}
+.window{display:block;position:relative;overflow:hidden;aspect-ratio:632/1024;background:#273135;cursor:zoom-in}
+img{display:block;position:absolute;top:0;left:0;width:243.04%;height:auto}
+[data-view=boy] .window{aspect-ratio:414/1024;max-height:68vh;margin:auto}
+[data-view=boy] img{width:371.02%;left:-158.45%}
+[data-view=profil] .window{aspect-ratio:410/478}
+[data-view=el] .window{aspect-ratio:410/502}
+[data-view=el] img,[data-view=profil] img{width:374.634%;left:auto;right:0}
+[data-view=el] img{top:auto;bottom:0}
+h2{font-size:25px;margin-top:14px}
+h2 span{font:600 17px 'Segoe UI',sans-serif;color:#dfc28d;border-right:1px solid #627072;margin-right:6px;padding-right:12px}
+p,footer{color:#bdc6c3;font-size:15px;margin-top:6px}
+footer{padding-top:18px;border-top:1px solid #435254;margin-top:26px}
+@media(max-width:760px){body{padding:22px 3vw}button{font-size:14px;padding:9px 10px}h2{font:600 15px 'Segoe UI',sans-serif}h2 span{display:block;border:0}p{font-size:13px}footer{font-size:14px}small{font-size:11px}}
+</style></head>
+<body>
+<header>
+<div><small>ALTINCI SATIR &nbsp; / &nbsp; KARAKTER ETÜDÜ</small><h1>Gülseren Kaya</h1></div>
+<nav aria-label="Görünüm">
+<button data-id="yuz" aria-pressed="true">Portre</button>
+<button data-id="boy" aria-pressed="false">Tam boy</button>
+<button data-id="profil" aria-pressed="false">Profil</button>
+<button data-id="el" aria-pressed="false">El ve yüzük</button>
+</nav>
+</header>
+<main data-view="yuz">
+<figure>
+  <a class="window" href="gulseren-a.png" aria-label="A seçeneğinin tüm görünümlerini aç">
+    <img src="gulseren-a.png" alt="Gülseren A. İnce yüz hatları, sıkı topuz ve dik duruş." width="1536" height="1024">
+  </a>
+  <figcaption><h2><span>A</span> Titiz</h2><p>İnce yüz hatları, sıkı topuz ve dik duruş.</p></figcaption>
+</figure>
+<figure>
+  <a class="window" href="gulseren-b.png" aria-label="B seçeneğinin tüm görünümlerini aç">
+    <img src="gulseren-b.png" alt="Gülseren B. Sıcak bakışlar, gevşek topuz ve rahat omuzlar." width="1536" height="1024">
+  </a>
+  <figcaption><h2><span>B</span> Meraklı</h2><p>Sıcak bakışlar, gevşek topuz ve rahat omuzlar.</p></figcaption>
+</figure>
+<figure>
+  <a class="window" href="gulseren-c.png" aria-label="C seçeneğinin tüm görünümlerini aç">
+    <img src="gulseren-c.png" alt="Gülseren C. Kırlaşan saçlar, güçlü omuzlar ve yorgun gözler." width="1536" height="1024">
+  </a>
+  <figcaption><h2><span>C</span> Kararlı</h2><p>Kırlaşan saçlar, güçlü omuzlar ve yorgun gözler.</p></figcaption>
+</figure>
+</main>
+<footer>Görsele tıklayarak o seçeneğin dört görünümünü birlikte açabilirsin.<a href="../../production/blender/Gulseren/Karsilastirma.blend" download>Blender dosyası ↗</a></footer>
+<script>
+const buttons=document.querySelectorAll('button')
+for(const button of buttons) button.addEventListener('click',()=>{
+  document.querySelector('main').dataset.view=button.dataset.id
+  for(const b of buttons) b.setAttribute('aria-pressed',String(button===b))
+})
+</script>
+</body>
+</html>

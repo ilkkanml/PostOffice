@@ -1,0 +1,11 @@
+{
+  "walk": 250,
+  "fast": 450,
+  "acceleration": 1500,
+  "brake": 1100,
+  "step": 88,
+  "fastStep": 112,
+  "fadeIn": 0.095,
+  "fadeOut": 0.105,
+  "sway": [0.13, 0.32, 0.26]
+}

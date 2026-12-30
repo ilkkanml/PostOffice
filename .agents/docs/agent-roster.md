@@ -48,6 +48,21 @@ Native role definitions are `.codex/agents/*.toml`. Their `developer_instruction
 | `live-ops-designer` | Live operations | Seasons, events, battle passes, retention, live economy |
 | `community-manager` | Community | Patch notes, player feedback, crisis comms, community health |
 
+## Blender team
+
+The team works under `art-director` across engines. For a single discipline, consult the relevant specialist directly. For a request spanning disciplines, consult `blender-lead` to coordinate only the necessary contributors. Give each deliverable one owner and sequence edits to shared Blender files.
+
+| Agent | Domain | When to use |
+|-------|--------|-------------|
+| [`blender-lead`](../../.codex/agents/blender-lead.toml) | Production coordination | Cross-discipline planning, dependency order, handoffs and review |
+| [`blender-modeler`](../../.codex/agents/blender-modeler.toml) | Modeling and sculpting | Shape, topology, scale, pivots and LOD geometry |
+| [`blender-material-artist`](../../.codex/agents/blender-material-artist.toml) | Materials and look development | UVs, baking, textures, shading, lighting, cameras and presentation |
+| [`blender-animator`](../../.codex/agents/blender-animator.toml) | Rigging and animation | Skeletons, deformation, constraints, keyframes and motion |
+| [`blender-procedural-artist`](../../.codex/agents/blender-procedural-artist.toml) | Procedural art and simulation | Geometry Nodes, parameterized generation, particles, dynamics and caches |
+| [`blender-pipeline-engineer`](../../.codex/agents/blender-pipeline-engineer.toml) | Blender tools and interchange | Python automation, validation, conversion, packaging and export |
+
+The team owns Blender source work. Keep visual direction with `art-director`, runtime integration with `technical-artist` and the relevant engine specialist, and performance measurement with `performance-analyst`. Report evidence, dependencies, open decisions and any checks that could not run. Final decisions remain with the project owner.
+
 ## Engine-Specific Agents (use the set matching your engine)
 
 ### Engine Leads

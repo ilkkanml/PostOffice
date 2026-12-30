@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altıncı Satır · Pres ve istifler</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#efebdf;color:#213b37;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1340px;margin:auto;padding:25px 4vw 38px}
+nav,header,footer,.bar,.controls{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav,footer{font-size:13px;padding:12px 0;border-bottom:1px solid #a3a99a}nav b,.mark{font:700 12px/1.5 monospace;letter-spacing:.14em;text-transform:uppercase}
+.mark{color:#944524}a{color:inherit;text-underline-offset:4px}a:hover{color:#a34227}a:focus-visible,button:focus-visible{outline:3px solid #bf5d30;outline-offset:3px}
+header{margin:22px 0 26px}h1,h2{margin:0;font:normal clamp(34px,4.4vw,62px)/1.04 Georgia,serif;letter-spacing:-.045em}h2{font-size:clamp(28px,3vw,40px)}
+header p{max-width:36ch}p{margin:0;font-size:15px}
+section{min-width:0;scroll-margin-top:25px}.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:4%}
+.bar{margin:10px 0 18px}
+.controls{gap:4px;justify-content:flex-start}button{cursor:pointer;font:600 13px/1.2 system-ui;color:inherit;padding:9px 13px;border:1px solid #9caa9e;background:transparent;border-radius:3px}
+button[aria-pressed=true]{color:#fff;background:#174c42;border-color:#174c42}
+figure{margin:0}figure a{display:block;position:relative;background:#101815;cursor:zoom-in}
+img{display:block;width:100%;height:clamp(335px,35vw,500px);object-fit:contain}
+figcaption{font-size:13px;padding:10px 0;color:#445b56;min-height:46px}
+.notes{border-top:1px solid #a3a99a;margin:8px 0 24px;padding-top:14px}.notes a{display:inline-block;margin-top:12px;font-size:14px;font-weight:650}
+footer{border-top:1px solid #a3a99a;border-bottom:0}.link{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:920px){.grid{grid-template-columns:1fr;gap:24px}main{max-width:760px}img{height:auto;max-height:75vh}header p{max-width:none}.bar{margin-bottom:12px}.notes{margin-bottom:5px}footer{margin-top:28px}}
+.showcase{border-bottom:1px solid #a3a99a;padding:0 0 15px;margin:0 0 32px}.showcase .bar a{font-weight:600;font-size:14px}.compare{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(260px,1fr);gap:4%}.compare img{width:100%;height:auto;aspect-ratio:16/9;max-height:none}.compare h3{margin:0 0 10px;font:600 18px/1.3 system-ui}.compare .controls{gap:7px}.compare label{display:flex;gap:7px;align-items:center;margin:14px 0 22px;font-size:14px}.compare input{accent-color:#174c42;min-width:18px;height:18px}.compare .notes{margin-top:20px}#switch:has(:disabled){opacity:.5}
+@media(max-width:920px){.compare{display:block}.compare img{height:auto;max-height:none}.options{margin-top:2px}}
+.results{margin:0 0 28px;padding-bottom:18px;border-bottom:1px solid #a3a99a}.resultgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 5%;margin:0 0 16px}.gauge{padding:10px 0 14px;border-top:1px solid #c3c4b8}.gauge h3{font:600 16px/1.5 system-ui;margin:0 0 5px}.score{display:grid;grid-template-columns:66px minmax(0,1fr) 57px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}.score span{height:9px;background:#a35936}.score:last-child span{background:#1d675d}.score b{text-align:right}.results p{max-width:86ch;font-size:14px}.gauge[hidden]{display:none}.results>p a{white-space:nowrap}@media(max-width:780px){.resultgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<nav><b>Altıncı Satır &nbsp; / &nbsp; Sanat atölyesi</b><a href="../blender-panosu.html">Görev panosu ↗</a></nav>
+<header><h1>Gece vardiyası</h1><p><a href="workshop.html">Studio · Gişeleri, otomasyonu ve 14 odayı incele ↗</a> &nbsp; <a href="press.html">Sıcak pres ↗</a> <a href="#fps">FPS karşılaştırmasına git ↓</a></p></header>
+<div id="birlesik" class="showcase">
+<div class="mark">Z01–Z08 &nbsp; / &nbsp; Giriş salonu ve 14 oda</div>
+<div class="bar"><h2>Birleşik istif</h2><a href="Hybrid.blend" download>Blender kaynağı ↓</a></div>
+<div class="compare">
+<figure><a href="" target="_blank" rel="noopener"><img alt="" id="preview"></a><figcaption id="legend" aria-live="polite"></figcaption></figure>
+<div class="options">
+<h3>Oyunda</h3>
+<div class="controls" role="group" aria-label="Oyun içi bakış">
+<button data-place="Detail" aria-pressed="true">Katlar</button>
+<button data-place="Hall" aria-pressed="false">Salon</button>
+<button data-place="Letters" aria-pressed="false">Üst zarflar</button>
+<button data-place="Close" aria-pressed="false">Gişeler</button>
+<button data-place="Archive" aria-pressed="false">Arşiv</button>
+<button data-place="Fourteen" aria-pressed="false">14. oda</button>
+</div>
+<label id="switch"><input id="old" type="checkbox"> Aynı açıdan önceki sürümü göster</label>
+<h3>Blender’da</h3>
+<div class="controls" role="group" aria-label="Model ayrıntısı">
+<button data-place="Hybrid" aria-pressed="false">Kenar</button>
+<button data-place="HybridTop" aria-pressed="false">Kıvrım</button>
+<button data-place="HybridProgress" aria-pressed="false">750 → 375 → 1</button>
+</div>
+<div class="notes"><p>Sıkı taban, yukarı doğru açılan demetler ve kıvrık köşeler. Alınan zarfın altındaki pul görünür hâle gelir.</p></div>
+</div>
+</div>
+</div>
+<script>
+{
+ const root=document.getElementById('birlesik'), preview=document.getElementById('preview'), old=document.getElementById('old'), legend=document.getElementById('legend');
+ const buttons=root.querySelectorAll('button');
+ const saved='../../.codex/worktrees/peel/production/qa/evidence/';
+ let current=buttons[0];
+ function choose(button){
+   const key=button.dataset.place, studio=key.startsWith('Hybrid');
+   current=button;
+   for(const other of buttons)other.setAttribute('aria-pressed',String(button===other));
+   old.disabled=studio;
+   if(studio)old.checked=false;
+   const prefix=studio?'':saved+(old.checked?'paper/Paper':'hybrid/Hybrid');
+   preview.src=preview.parentElement.href=prefix+key+'.png';
+   legend.textContent=preview.alt=(studio?'Blender · C':old.checked?'Önceki sürüm · Unreal':'Birleşik istif · Unreal')+'  /  '+button.textContent;
+ }
+ for(const button of buttons)button.addEventListener('click',()=>choose(button));
+ old.addEventListener('change',()=>choose(current));
+ choose(current);
+}
+</script>
+<div class="results" id="fps">
+<div class="mark">Z08 &nbsp; / &nbsp; Tek pencere · 1440 × 810</div>
+<div class="bar"><h2>Oyun performansı</h2><div class="controls" role="group" aria-label="Performans ölçütü"><button aria-pressed="true" data-metric="fps">Ortalama FPS</button><button aria-pressed="false" data-metric="low">En yavaş %1</button><button aria-pressed="false" data-metric="GPUTime">GPU süresi</button></div></div>
+<div class="resultgrid">
+<div class="gauge" data-for="fps"><h3>Giriş</h3><div class="score">Önceki<span style="width:52.13%"></span><b>71,1</b></div><div class="score">Birleşik<span style="width:52.47%"></span><b>71,6</b></div></div>
+<div class="gauge" data-for="fps"><h3>Salon yakın plan</h3><div class="score">Önceki<span style="width:94.46%"></span><b>128,9</b></div><div class="score">Birleşik<span style="width:94.65%"></span><b>129,2</b></div></div>
+<div class="gauge" data-for="fps"><h3>01 · Arşiv</h3><div class="score">Önceki<span style="width:96.26%"></span><b>131,3</b></div><div class="score">Birleşik<span style="width:97.09%"></span><b>132,5</b></div></div>
+<div class="gauge" data-for="fps"><h3>14. oda</h3><div class="score">Önceki<span style="width:85.87%"></span><b>117,2</b></div><div class="score">Birleşik<span style="width:85.86%"></span><b>117,2</b></div></div>
+<div class="gauge" data-for="fps"><h3>Gidiş</h3><div class="score">Önceki<span style="width:58.59%"></span><b>79,9</b></div><div class="score">Birleşik<span style="width:59.00%"></span><b>80,5</b></div></div>
+<div class="gauge" data-for="fps"><h3>Dönüş</h3><div class="score">Önceki<span style="width:71.63%"></span><b>97,7</b></div><div class="score">Birleşik<span style="width:71.40%"></span><b>97,4</b></div></div>
+<div class="gauge" data-for="low" hidden><h3>Giriş</h3><div class="score">Önceki<span style="width:48.19%"></span><b>55,0</b></div><div class="score">Birleşik<span style="width:52.19%"></span><b>59,6</b></div></div>
+<div class="gauge" data-for="low" hidden><h3>Salon yakın plan</h3><div class="score">Önceki<span style="width:88.54%"></span><b>101,1</b></div><div class="score">Birleşik<span style="width:88.83%"></span><b>101,5</b></div></div>
+<div class="gauge" data-for="low" hidden><h3>01 · Arşiv</h3><div class="score">Önceki<span style="width:92.22%"></span><b>105,3</b></div><div class="score">Birleşik<span style="width:97.09%"></span><b>110,9</b></div></div>
+<div class="gauge" data-for="low" hidden><h3>14. oda</h3><div class="score">Önceki<span style="width:85.23%"></span><b>97,4</b></div><div class="score">Birleşik<span style="width:83.93%"></span><b>95,9</b></div></div>
+<div class="gauge" data-for="GPUTime" hidden><h3>Giriş</h3><div class="score">Önceki<span style="width:97.09%"></span><b>9,58</b></div><div class="score">Birleşik<span style="width:96.51%"></span><b>9,52</b></div></div>
+<div class="gauge" data-for="GPUTime" hidden><h3>Salon yakın plan</h3><div class="score">Önceki<span style="width:74.85%"></span><b>7,38</b></div><div class="score">Birleşik<span style="width:74.50%"></span><b>7,35</b></div></div>
+<div class="gauge" data-for="GPUTime" hidden><h3>01 · Arşiv</h3><div class="score">Önceki<span style="width:73.82%"></span><b>7,28</b></div><div class="score">Birleşik<span style="width:73.31%"></span><b>7,23</b></div></div>
+<div class="gauge" data-for="GPUTime" hidden><h3>14. oda</h3><div class="score">Önceki<span style="width:81.54%"></span><b>8,04</b></div><div class="score">Birleşik<span style="width:81.69%"></span><b>8,06</b></div></div>
+</div><p id="meaning" aria-live="polite">Ortalama FPS ne kadar yüksekse o kadar iyi. Dört sabit kamera ve iki yürüyüş yönü ölçüldü.</p><p>İki koşu ortalaması. Küçük farklar tekrarlar arasında değişebilir. <a href="../../.codex/worktrees/peel/prototypes/postoffice-concept/PostOffice/Saved/Profiling/StackFPS-Combined.csv" download>24 ölçümü indir ↓</a></p></div>
+<script>
+{
+ const controls=document.querySelectorAll("[data-metric]"), hint=document.getElementById("meaning");
+ const labels={fps:hint.textContent,low:"En yavaş %1 içindeki karelerin ortalama hızıdır. Yüksek değer daha iyi. Yalnızca sabit kameralarda ölçüldü.",GPUTime:"GPU’nun bir kareyi işlemesi için geçen süre, milisaniye. Düşük değer daha iyi. Yalnızca sabit kameralarda ölçüldü."};
+ for(const b of controls)b.onclick=()=>{for(const o of controls)o.setAttribute("aria-pressed",String(o===b));for(const row of document.querySelectorAll("[data-for]"))row.hidden=row.dataset.for!==b.dataset.metric;hint.textContent=labels[b.dataset.metric]};
+}
+</script>
+<div class="grid">
+<section id="pres">
+<div class="mark">P01–P05 &nbsp; / &nbsp; Gişe 2</div>
+<div class="bar"><h2>Sıcak pres</h2><div class="controls" role="group" aria-label="Kapak konumu"><button aria-pressed="true" data-pic="Press" data-label="Kapak 61° açık. Sağdaki kol kalkık, ısıtma ışığı sönük.">Açık</button><button aria-pressed="false" data-pic="Press-closed" data-label="Kapak kapalı. İbre ve ısıtma ışığı çalışma konumunda.">Kapalı</button></div></div>
+<figure><a href="Press.png" target="_blank" rel="noopener"><img src="Press.png" alt="Açık sıcak pres, petrol yeşili gövde ve pirinç çerçeve"></a><figcaption aria-live="polite">Kapak 61° açık. Sağdaki kol kalkık, ısıtma ışığı sönük.</figcaption></figure>
+<div class="notes"><p>Yukarıda ilk Blender çalışması var. Yeni gövde Gişe 2’de. <a href="press.html">Oyunda önceki ve yeni presi karşılaştır ↗</a></p><a href="Press.blend" download>İlk model ↓</a> <a href="PressBody.blend" download>Oyun gövdesi ↓</a></div>
+</section>
+<section id="istif">
+<div class="mark">Z01 &nbsp; / &nbsp; Giriş salonu</div>
+<div class="bar"><h2>Zarf istifleri</h2><div class="controls" role="group" aria-label="Bakış açısı"><button aria-pressed="true" data-pic="Stacks" data-label="Solda A, sağda B. İkisinde de 750 zarf var.">Tam boy</button><button aria-pressed="false" data-pic="Corners" data-label="İki üst zarfta aynı su izi ve gündelik pul var.">Yakın plan</button></div></div>
+<figure><a href="Stacks.png" target="_blank" rel="noopener"><img src="Stacks.png" alt="Solda sıkı A, sağda yana açılan B istifi"></a><figcaption aria-live="polite">Solda A, sağda B. İkisinde de 750 zarf var.</figcaption></figure>
+<div class="notes"><p>İlk iki tasarım. A’nın sıkı tabanı ve B’nin düzensiz demetleri yeni C tasarımında birleşti.</p><a href="Stacks.blend" download>İstif kaynakları · .blend ↓</a></div>
+</section>
+</div>
+<footer><span>Blender 4.5.18 &nbsp; · &nbsp; Cycles</span><div class="link"><a href="README.md">Ölçüler ve testler</a><a href="../blender-gorevleri.md">İş listesi</a></div></footer>
+</main>
+<script>
+for(const section of document.querySelectorAll('section')){
+ const buttons=section.querySelectorAll('button'), a=section.querySelector('figure a'), img=a.querySelector('img'), caption=section.querySelector('figcaption');
+ for(const b of buttons) b.addEventListener('click',()=>{
+  for(const option of buttons) option.setAttribute('aria-pressed',String(option===b));
+  img.src=a.href=b.dataset.pic+'.png';
+  img.alt=caption.textContent=b.dataset.label;
+ });
+}
+</script>
+</body>
+</html>

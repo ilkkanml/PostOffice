@@ -1,0 +1,30 @@
+{
+  "motifs": ["Tren", "Boru", "Uçak", "Çanta"],
+  "case": [64, 128, 256, 512, 1024],
+  "buffer": [32, 64, 128, 256, 512],
+  "speed": [1,2,4,8,16],
+  "maxBoxes": 4,
+  "bulk": [[2,5],[5,10],[10,15],[20,18],[30,20]],
+  "series": [[3,2],[5,4],[10,6],[20,8]],
+  "sets": [[1,3],[2,5],[3,8],[5,10]],
+  "normal": 3,
+  "express": 5,
+  "milestones": [10,100,1000,10000,100000,1000000],
+  "offerMinutes": [[15,20],[12,16],[10,14],[8,12],[6,10]],
+  "maxWaiting": [2,2,3,3,4],
+  "maxActive": [1,1,2,2,3],
+  "urgentMinutes": [20,30],
+  "urgentWindow": 120,
+  "urgentAfter": 2,
+  "urgentDeadline": [[30,8],[128,12],[512,15],[1024,20]],
+  "scales": [1,2,4,32,128],
+  "clients": [
+    ["Demiryolu Kulübü", [3,1,2,0]],
+    ["Havacılık Derneği", [0,0,5,0]],
+    ["Ankara Pul Müzesi", [1,1,1,1]],
+    ["Gölbaşı İlkokulu", [1,2,0,1]],
+    ["Postacılar Birliği", [0,0,0,4]],
+    ["Filateli Kulübü", [2,2,2,2]],
+    ["İzmir Müzayede Evi", [1,3,1,0]]
+  ]
+}

@@ -1,0 +1,424 @@
+{
+ "line": {
+  "heaterPower": 1,
+  "floorLimit": 12,
+  "basketLimit": 48,
+  "hopper": [128,192,256,384,512],
+  "reach": 180
+ },
+ "tiers": [
+  [
+   "hand",
+   "Yelpaze tutuşu",
+   "Eldeki zarf",
+   0,
+   [
+    1,
+    2,
+    3,
+    5,
+    8,
+    10
+   ],
+   [
+    2,
+    6,
+    18,
+    48,
+    120
+   ],
+   "Zarfları çapraz tut. Desteyi tek elde taşı."
+  ],
+  [
+   "grab",
+   "Parmak tekniği",
+   "Tek çekiş",
+   0,
+   [
+    1,
+    2,
+    3,
+    5
+   ],
+   [
+    3,
+    14,
+    45
+   ],
+   "Kenarına bastır. Elindeki boş yer kadar al."
+  ],
+  [
+   "peel",
+   "Hassas parmaklar",
+   "Hareket azalması %",
+   0,
+   [
+    0,
+    10,
+    20,
+    30
+   ],
+   [
+    3,
+    12,
+    35
+   ],
+   "Köşeyi tutup yavaşça kıvır. Aceleye gelmez."
+  ],
+  [
+   "reach",
+   "Uzanma tekniği",
+   "İstife erişim +%",
+   0,
+   [
+    0,
+    5,
+    10,
+    15
+   ],
+   [
+    3,
+    16,
+    60
+   ],
+   "Bir adım uzaktaki desteye uzan."
+  ],
+  [
+   "walk",
+   "Seri adımlar",
+   "Yürüme +%",
+   0,
+   [
+    0,
+    5,
+    10
+   ],
+   [
+    5,
+    60
+   ],
+   "Koridorda attığım adımlar gitgide hızlandı."
+  ],
+  [
+   "mastery",
+   "Satış Ustalığı",
+   "Satış primi +%",
+   0,
+   [0, 5, 10, 15],
+   [15, 360, 900],
+   "Gişe ve merkezde daha iyi fiyat aldım. Sipariş bedeli sabit kaldı."
+  ],
+  [
+   "bag",
+   "Pul çantası",
+   "Pul",
+   0,
+   [
+    1,
+    2,
+    3,
+    5,
+    10,
+    20,
+    30
+   ],
+   [
+    1,
+    3,
+    8,
+    24,
+    70,
+    180
+   ],
+   "Körüklü cepler sayesinde gişeye daha az giderim."
+  ],
+  [
+   "tray",
+   "Taşıma tepsisi",
+   "Deste",
+   -1,
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    24,
+    80
+   ],
+   "Desteyi masaya bırak, yarına kadar bekler."
+  ],
+  [
+   "torch",
+   "El feneri",
+   "Genişlik +%",
+   0,
+   [
+    0,
+    10,
+    20,
+    30
+   ],
+   [
+    5,
+    30,
+    150
+   ],
+   "Merceği değiştir. Aynı mesafede daha çok gör."
+  ],
+  [
+   "lens",
+   "Pul büyüteci",
+   "Büyütme",
+   -1,
+   [
+    1.5,
+    2
+   ],
+   [
+    8,
+    95
+   ],
+   "Albümdeki ince çizgilere bak."
+  ],
+  [
+   "press",
+   "Sıcak pres",
+   "Isınma (sn)",
+   0,
+   [
+    0.85
+   ],
+   [],
+   "Tepsi sağda. Kol kendiliğinden yukarı kalkar."
+  ],
+  [
+   "deskMill",
+   "Masaüstü öğütücü",
+   "Gövde",
+   0,
+   [
+    1
+   ],
+   [],
+   "Boş zarf kendiliğinden gider."
+  ],
+  [
+   "till",
+   "Mekanik kasa",
+   "Gişe",
+   0,
+   [
+    1
+   ],
+   [],
+   "E ile teklifi gör, tekrar E ile onayla."
+  ],
+  [
+   "separator",
+   "Ayaklı pul ayırıcı",
+   "Zarf/sn",
+   -1,
+   [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   [
+    15,
+    70,
+    280,
+    1150,
+    3600
+   ],
+   "Üstten besle. Çıkan pulları ayrı tut."
+  ],
+  [
+   "mill",
+   "Ayaklı öğütücü",
+   "Zarf/sn",
+   -1,
+   [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   [
+    7,
+    38,
+    180,
+    740,
+    2400
+   ],
+   "Yalnız boş zarflar bu ağza girmeli."
+  ],
+  [
+   "checker",
+   "Pul kontrolü",
+   "Pul/sn",
+   -1,
+   [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   [
+    5,
+    28,
+    155,
+    650,
+    2200
+   ],
+   "Tarihi kontrol et. İl pulları albüme gider."
+  ],
+  [
+   "belt",
+   "Konveyör",
+   "Parça/sn",
+   -1,
+   [
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   [
+    6,
+    35,
+    150,
+    610,
+    1800
+   ],
+   "Pul ve zarf için ayrı hat döşe."
+  ],
+  [
+   "robot",
+   "Zarf robotu",
+   "Zarf/sefer",
+   -1,
+   [
+    64,
+    96,
+    128,
+    192,
+    256
+   ],
+   [
+    13,
+    60,
+    245,
+    900,
+    2800
+   ],
+   "Yakınındaki istiften başlar, dolunca geri döner."
+  ],
+  [
+   "dock",
+   "Şarj istasyonu",
+   "Yuva",
+   -1,
+   [
+    1,
+    2,
+    4
+   ],
+   [
+    6,
+    65,
+    300
+   ],
+   "Robotların döneceği yolu açık bırak."
+  ],
+  [
+   "case",
+   "Kaset dolumu",
+   "Pul/kaset",
+   -1,
+   [
+    64,
+    128,
+    256,
+    512,
+    1024
+   ],
+   [
+    8,
+    36,
+    170,
+    580,
+    1800
+   ],
+   "Kısmi kaseti de mühürleyebilirsin."
+  ],
+  [
+   "seller",
+   "Satış robotu",
+   "Kaset/sefer",
+   -1,
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    38,
+    200,
+    750,
+    2500
+   ],
+   "Ödeme ancak kaset Gişe 1'e varınca yapılır."
+  ],
+  [
+   "panel",
+   "Oda panosu",
+   "Güç birimi",
+   0,
+   [
+    12,
+    20,
+    32,
+    64
+   ],
+   [
+    720,
+    1950,
+    4050
+   ],
+   "Pano yalnız bulunduğun odayı besler."
+  ],
+  [
+   "sorter",
+   "Pul tasnifi",
+   "Pul",
+   -1,
+   [
+    32,
+    64,
+    128,
+    256,
+    512
+   ],
+   [
+    7,
+    26,
+    135,
+    540,
+    1800
+   ],
+   "Tren, uçak, boru ve çanta için ayrı gözler."
+  ],
+  ["heater","Ayaklı ısıtıcı","Zarf/sn",-1,[1,2,4,8,16],[6,28,110,460,1450],"Robot önce buraya gelir. Sıcak zarfları ayırıcıya ver."],
+  ["basket","Çıkış sepetleri","Her sepette zarf",-1,[48],[4],"Sıcak ve boş zarflar ayrı toplanır. Dolu sepeti boşalt."],
+  ["central","Merkezi satış makinesi","Pul/sn",-1,[16,32,64,320],[30000,60000,120000,250000],"Salon hattı dahil. Odadaki vanayı bir kez aç, kaset çıkışını bağla."],
+  ["autoPrint","Otomatik baskı toplama","Otomatik çekmece",-1,[1],[540],"Hat durmaz. Baskıları kontrol makinesinin çekmecesinden al."]
+ ]
+}
