@@ -4,7 +4,7 @@ import math
 import CampaignRobots as Robots
 import MailHandling
 import RoomWork
-from CampaignStore import CONFIG
+from CampaignStore import CONFIG, letter_capacity
 from StampStock import is_wonder, ORDINARY, FIRST_WONDER
 import PrintLedger as Prints
 from PlantAccess import level, value
@@ -272,7 +272,7 @@ class Factory:
             return False
         b=self.data['lines'][k]
         hand=self.data['carry']
-        amount=min(c.value('hand')*max(1,c.value('tray')),
+        amount=min(letter_capacity(c.value('hand'),c.value('tray')),
                    len(b['warm']) if kind=='warm' else b['paper'])
         if not amount:
             return False
@@ -399,19 +399,22 @@ class Factory:
                 a.update(wait=.85,mode='idle')
             return
         if mode=='pick':
-            if not enabled:
+            bank=Robots.pickup_lane(c,k,lane,a)
+            if not enabled or bank is None:
+                a.pop('source',None)
                 a.update(mode='idle')
                 return
             i=a['index']
-            p=lane.data.piles[i]
+            p=bank.data.piles[i]
             previous=len(a['load'])
             for _ in range(min(c.value('robot')-len(a['load']),p[2])):
-                key=n,lane.side,i,p[2]
+                key=n,bank.side,i,p[2]
                 a['load'].append(c.g.stock.take(*key))
                 c.g.mix.take(*key)
                 p[2]-=1
-            lane.restock(i,True)
+            bank.restock(i,True)
             self._exchange(k,n,a,index,lane,previous)
+            a.pop('source',None)
             a.update(wait=.85,mode='idle')
             return
         low=a['power']< (1900 if not n else 1260)
@@ -494,7 +497,7 @@ class Factory:
             b['done']+=qty
             b['waste' if linked else 'paper']+=waste
             c.g.stamps=getattr(c.g,'stamps',0)+qty
-            if not b['hopper'] and not b['ready'] and (b['drain'] or not b['cart'] or not lane.remain()):
+            if not b['hopper'] and not b['ready'] and (b['drain'] or not b['cart'] or not Robots.remaining(c,k,lane)):
                 c.trade.flush(k)
 
     def _work(self,k,n,b,lane,dt):

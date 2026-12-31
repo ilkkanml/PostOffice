@@ -11,6 +11,10 @@ CATALOG=tuple(ITEMS)
 CHAPTERS=(0,CATALOG.index('bag'),CATALOG.index('press'),len(CATALOG))
 VERSION=1
 
+def letter_capacity(hand,tray):
+    """One hand before purchase. The tray rating includes that first bundle."""
+    return hand*max(1,tray)
+
 def can_afford(money,price):
     """The current notebook price is the full cost. Keys never reserve cash."""
     return 0<=price<=money
@@ -47,7 +51,7 @@ def encode(c):
     pawn=g.pawn.get_actor_location()
     return dict(version=VERSION,run=c.run,levels=c.levels,panels=c.panels,
         unlocked=c.unlocked,album=sorted(c.album),book=c.book,taught=g.guide.done,
-        pawn_xy=[pawn.x,pawn.y],
+        lesson=getattr(c,'lesson','ready'),pawn_xy=[pawn.x,pawn.y],
         coord=[*g.eye[:2],g.pitch,g.yaw],intro=g.intro,stamps=g.stamps,
         bag=dict(g.bag),money=c.money,torch=g.night.torch_on,
         stock=g.stock.seed,mix=g.mix.seed,unchecked=sorted(g.stock.unchecked),
@@ -126,6 +130,8 @@ def restore(c,state):
     c.seller.data=state['seller']
     c.factory.data=state['factory']
     c.factory.migrate()
+    import PrintLedger
+    PrintLedger.restore_losses(c)
     c.floor.data=state['layout']
     if hasattr(c,'pipes'):
         c.pipes.restore(state.get('pipes',{}))

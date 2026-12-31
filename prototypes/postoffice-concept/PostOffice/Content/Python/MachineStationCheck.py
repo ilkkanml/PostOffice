@@ -9,7 +9,7 @@ from FloorPlan import FloorPlan
 from CampaignFactory import Factory
 from CampaignStore import ITEMS
 from MachineStation import Stations,HEIGHT,DESK
-from CounterTrade import Trade
+from CounterTrade import Trade, inspection
 import PrintLedger as Prints
 
 K='0:0'
@@ -103,16 +103,23 @@ class StationsCheck(unittest.TestCase):
         self.t.tick(self,45)
         self.assertEqual(self.album,{4})
         self.assertEqual(len(self.d['waiting']),31)
+        # The desk can take one more stamp while the floor drawer waits.
+        self.t._pool('desk')[0]=31
         self.look('checker',True,offset=(25,95))
         self.act()
         self.assertFalse(self.d['queue'])
-        self.assertTrue(self.d['hand'])
+        self.assertEqual(inspection(self.d,'desk')['queue'],[2])
+        self.assertEqual(self.d['hand'][0]['n'],8)
+        self.assertEqual(len(inspection(self.d,K)['waiting']),31)
         self.look('checker')
         for _ in range(31):
             self.act()
         self.act()
-        self.assertEqual(self.d['hand'][0]['n'],8)
-        self.assertEqual(self.t._carrying()[0]['n'],8)
+        self.assertEqual(self.d['hand'][0]['n'],7)
+        self.assertEqual(self.t._carrying()[0]['n'],7)
+        self.assertEqual(inspection(self.d,K)['queue'],[2])
+        self.assertEqual(inspection(self.d,'desk')['queue'],[2])
+        self.assertEqual(self.t._pool(K)[2],31)
 
     def test_port_waits_for_previous_output_and_recovers(self):
         self.levels.update(sorter=3)

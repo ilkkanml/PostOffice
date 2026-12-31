@@ -4,7 +4,7 @@
 import math
 from pathlib import Path
 import unreal as u
-from CampaignStore import ITEMS, CHAPTERS as START
+from CampaignStore import ITEMS, CHAPTERS as START, letter_capacity
 import FollowGuide
 from Progression import LABELS, memo, suggested
 from EconomyPlan import STAGES, advice, warning
@@ -246,8 +246,7 @@ class Notebook(MenuCanvas):
         home,detail,cat,pos=layout(c)
         keys=KEYS[START[cat]:START[cat+1]]
         stage,pick=advice(c)
-        if not pick:
-            pick=suggested(c)
+        pick=FollowGuide.recommended(c) or pick or suggested(c)
         tip=FollowGuide.cue(c)
         target=tip.target if tip else None
         description='' if home else memo(c,keys[pos])
@@ -334,6 +333,8 @@ class Notebook(MenuCanvas):
             self.offer(c,keys[pos],detail,risk)
         # Gold rule follows the next existing control, never keyboard focus.
         marks={'contents':(67,314,6,44),'gear':(270,178,137,5),'bag':(67,255,6,44),
+               'skills':(67,255,6,44),'skill':(117,178,137,5),'hand':(67,255,6,44),
+               'grab':(67,314,6,44),'prev':(231,578,44,4),
                'inspect':(937,592,140,5),'buy':(711,591,200,5)}
         if target in marks:
             self.image('lesson','Paper',*marks[target],4,(.96,.45,.035,1.))
@@ -348,14 +349,22 @@ class Notebook(MenuCanvas):
         fee=number(price)+' P' if price is not None else ('Tamam' if costs else 'Sabit')
         current=str(values[lv]) if lv>=0 else 'Yok'
         progress=current+('  →  '+str(values[lv+1]) if price is not None else '')
-        self.text('benefit',unit+'     '+progress,810,471,22,GREEN,436)
+        benefit=unit+'     '+progress
+        if key=='tray':
+            hand=c.value('hand')
+            def bundle(n):
+                return f'{max(1,n)} deste ({letter_capacity(hand,n)} zarf)'
+            benefit=bundle(c.value(key))
+            if price is not None:
+                benefit+='  →  '+bundle(values[lv+1])
+        self.text('benefit',benefit,810,471,20 if key=='tray' else 22,GREEN,436)
         note='Kademeler    '+'  ›  '.join(map(str,values)) if costs else 'Sabit düzen'
         if key=='central' and price is not None:
             from Pneumatic import CONFIG
             load=c.factory.load(0,upgrade='central')
             cap=c.factory.capacity(0)
             note=f"Salon gücü   {load}/{cap}   ·   "+('Pano yetersiz!' if load>cap else 'Oda başına '+number(CONFIG['fee'])+' P')
-        if key=='grab' and c.value('hand')<values[min(len(values)-1,lv+1)]:
+        if key=='grab' and letter_capacity(c.value('hand'),c.value('tray'))<values[min(len(values)-1,lv+1)]:
             note='Boş taşıma kapasitesiyle sınırlı'
         if price is None and costs:
             note='Bütün kademeler tamam'

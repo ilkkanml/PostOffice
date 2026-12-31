@@ -6,6 +6,8 @@ import math
 from pathlib import Path
 import unreal as u
 from ShiftGuide import CARDS,TILL,marker
+import ShiftPress as P
+import ShiftLobbyPlan as Lobby
 import FollowGuide
 from ShiftRoute import show
 
@@ -172,6 +174,28 @@ class QuietHUD:
             self.text('pin',CARDS[code][3],self.w*(.5+x/42.),
                       max(145,min(self.h-145,self.h/2-y*self.w/42.)),20,GOLD)
 
+    def _lobby_pin(self,g):
+        if g.active or not g.lobby:
+            return
+        piles=g.lobby.data.piles
+        aimed=g.lobby.find(g.eye,g.look)
+        if FollowGuide.pair_available(aimed):
+            i=aimed[1]
+        else:
+            # Point at the near edge of a bank, not through it to a hidden pile.
+            x,y=g.eye[:2]
+            def distance(j):
+                a,b,_=piles[j]
+                return (a-x)**2+(b-y)**2
+            edges=(first+col*rows+(rows-1 if y>cy else 0)
+                   for _,cy,rows,first in Lobby.REGIONS for col in range(Lobby.COLS))
+            i=min((j for j in edges if piles[j][2]>=2),key=distance,default=None)
+            if i is None:
+                i=min((j for j,p in enumerate(piles) if p[2]>=2),key=distance,default=None)
+            if i is None:
+                return
+        self._pin(g,((*piles[i][:2],g.lobby.height(i)),'pinStack'))
+
     def _lesson(self,g,tip):
         title=f'{tip.step}/{FollowGuide.TOTAL}  ·  {tip.title}'
         if g.campaign.page=='home':
@@ -186,6 +210,16 @@ class QuietHUD:
             self.text('detail',tip.detail,48,91,21,GOLD,0,self.w-380)
             if tip.target=='till':
                 self._pin(g,(TILL,'pinTill'))
+            elif tip.target=='faceDrawer':
+                self._pin(g,(FollowGuide.DRAWER,'pinTill'))
+            elif tip.target=='desk':
+                self._pin(g,(P.STACK,'pinStack'))
+            elif tip.target=='lobby':
+                self._lobby_pin(g)
+            elif tip.target=='tray':
+                self._pin(g,(P.TRAY,'pinTray'))
+            elif tip.target=='press':
+                self._pin(g,(P.BED,'pinPress'))
 
     def _sale(self,g,hint):
         x=self.w/2
@@ -252,7 +286,7 @@ class QuietHUD:
         if g.active!=self.room:
             self.room=g.active
             self.until=g.clock+2.5
-        if g.ui:
+        if g.ui and c.page!='postbox':
             placing=getattr(c,'placement',None)
             link=getattr(c,'link',None)
             if not c.page and link and link.active:
@@ -303,7 +337,15 @@ class QuietHUD:
         if g.sale.busy or g.sale.state=='paid':
             self._sale(g,hint)
         elif not cue or cue in ('archived','complete'):
-            if not (tip and (tip.target=='drawer' or hint=='Gişe 1   /   Çekmecede bir defter var')):
+            if tip and tip.target=='second':
+                self.prompt('İkinci zarfı al',self.h-78,True)
+            elif tip and tip.target=='lobby' and hint.startswith('E   /   Ustteki'):
+                aimed=g.lobby.find(g.eye,g.look)
+                if aimed and tip.step==FollowGuide.TOTAL and not FollowGuide.pair_available(aimed):
+                    self.prompt('Burada tek zarf var. İşaretli istife bak.',y,False)
+                elif aimed:
+                    self.prompt('İki zarfı al' if tip.step==FollowGuide.TOTAL else LABEL['take'],y,True)
+            elif not (tip and (tip.target=='drawer' or hint=='Gişe 1   /   Çekmecede bir defter var')):
                 self._action(g,hint)
             for i,label in enumerate(g.campaign.stations.lines):
                 self.text('station'+str(i),label,x,y+106+30*i,20,

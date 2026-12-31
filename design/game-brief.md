@@ -12,23 +12,25 @@ Gülseren Kaya, kırk yıl önce sel gecesinde yedi çuval postayla kaybolan bab
 2. Pulu köşesinden tutup sürükleyerek kıvır ve sök. Sürüklemeye ara verebilirsin. Pul tamamen ayrılınca otomatik olarak çantaya girer, boş zarf da masaüstü öğütücüye gider. Yedi Harika pulları zarflarıyla korunur. Pul kopana kadar sağ tık aynı zarfı istife geri koyar.
 3. Çantadaki pulu Gişe 1’deki mekanik pul alım kasasında doğrudan satabilir veya satın aldığın kontrol makinesinde inceleyebilirsin. Kasada E veya sol tıkla teklifi gör, tuşu bırakıp yeniden basarak sat ya da sağ tıkla vazgeç. Para yalnızca satış onaylandığında gelir. Kontrolsüz satışta il pulu kaybetme riski vardır.
 4. Kazancınla becerilerini, ekipmanını ve otomasyonunu geliştir. Koleksiyon koşulunu tamamlayınca sonraki odanın anahtarını ücretsiz al.
-5. İlerledikçe boşalan zemine ayaklı pul ayırma makinesini kur. Ayaklı öğütücüyü geliştirmeyle aç. İkisini konveyörle bağla. Küçük tekerlekli robotu çalışmasını istediğin yere bırak. İstif seçimi otomatiktir. Robot zarfları bağlı olduğu ayırıcıya götürür.
+5. Ayaklı ısıtıcıyı, pul ayırıcıyı ve öğütücüyü kur. Çıkışları konveyörlerle bağla. Küçük tekerlekli robotu çalışmasını istediğin yere bırak. Robot odadaki en yakın erişilebilir istiften topladığı zarfları kendi hattının ısıtıcısına götürür.
 
 **Kişisel ekipman · Pul çantası**
 
 Başlangıçta elde en fazla bir zarf, çantada bir pul taşınır. Çantanın kapasitesi geliştirilebilir. İlk beş zarf sırayla işlenir. Çanta dolduğunda kendiliğinden satış yapılmaz. Yeni bir pul için satış veya kontrol yoluyla yer açabilirsin. Yedi Harika pulları ve zarfları çanta kapasitesinden bağımsız korunur.
 
 **Hedef ve kaybetme koşulu**  
-Postaneyi oda oda açığa çıkar. İlk tur için 4–5 saat ve erken otomasyon hedeflenir. Yalnızca isteğe bağlı acil siparişler sürelidir. Kontrolsüz bir satış oyuncunun ilerlemesini kalıcı olarak kilitlememelidir.
+Postaneyi oda oda açığa çıkar. Kampanyayı kendi hızında tamamla. İlk otomasyon erken erişilebilir. Yalnızca isteğe bağlı acil siparişler sürelidir. Kontrolsüz satış ilerlemeyi kalıcı olarak kilitlemez.
 
 **14 oda ve 81 il koleksiyonu**
 - Ana salondaki 1.000.000 zarf ile 14 arşiv odasındaki 1.000.000 zarf toplam 2.000.000 eder. Gişe 2'deki beş tanıtım zarfı bu sayacın dışında kalır.
 - Salonda pencere önlerinde, sütunların arasında ve gişelerin iki yanında istifler vardır. Oyuncu en üstteki zarfı eliyle alıp Gişe 2'de işleyebilir. Bu denemede salon zarflarında gündelik pullar bulunur. İl koleksiyonları ve Yedi Harika arşiv odalarında kalır.
 - Arşiv odalarının dağılımı korunur. 01–07 sırasıyla 10.000, 15.000, 25.000, 35.000, 45.000, 55.000 ve 80.000 zarf içerir. 08–14 sırasıyla 40.000, 65.000, 85.000, 95.000, 120.000, 145.000 ve 185.000 zarf içerir.
-- Kapılarda yalnızca 01–14 numaraları yer alır. Gişe ve gizli peron ayrı oda olarak sayılmaz. 01 açıktır. 02–14 sırayla açılır. Her anahtar yalnızca bir önceki odanın koleksiyon koşuluna bağlıdır. Anahtar için para veya işlenmiş zarf kotası gerekmez. Önceki odalara dönülebilir.
+- Kapılarda yalnızca 01–14 numaraları yer alır. Gişe ve gizli peron ayrı oda sayılmaz. 01 açıktır. 02–14 sırasıyla açılır. Her ücretsiz anahtar için önceki odanın bütün il pulları sonuçlanmalıdır. 01–03 için oda başına 25, 04–13 için 30 il pulu gerekir. Önceki odalara dönülebilir.
+- Her benzersiz il pulunu bir kez say. Asılı baskılar ile kontrol edilmeden satılıp kalıcı olarak kaybedilen pulları ayrı göster. Bekleyen alarm, çekmecedeki veya eldeki baskı ve henüz satılmayan pul ilerleme sağlamaz. Salon, diğer odalar ve Yedi Harika bu sayıya girmez. Kayıpların yeri albümde boş kalır.
+- Hikâyedeki diğer koşullarla birlikte peron kepengi için 14. odadan alınmış en az bir zarfın pulu ayrılmalıdır. Taşıma, tepside bekleme ve ısıtma bu işlemi tamamlamaz.
 - Defterde beceri, ekipman ve makine alışverişi için o kademenin fiyatını karşılamak yeterlidir. İstenen oda sayısı ve anahtar için ayrılan bir bütçe yoktur. Panolar yerel, diğer geliştirmeler ortaktır.
 - Girişte 06 Ankara, birinci koridorda 01–41 arasındaki diğer 40 il, ikinci koridorda 42–81 arasındaki 40 il sergilenir. Her il tablosunda beş farklı baskı için yer vardır. Albüm duvara yerleştirilen 405 baskıyı izler.
-- Kontrol cihazı bir il pulunu ilk kez tanıdığında ışık ve zil ile haber verir. Yalnız o cihaz bekler. E ile sergi baskısını alınca asıl pul normal satış yoluna çıkar. Ödeme satışta bir kez yapılır. İl pulu motif setine girmez. Kontrolsüz satışta o turun baskısı kaçırılır.
+- Kontrol cihazı bir il pulunu ilk kez tanıdığında ışık ve zil ile haber verir. Elle verilen pullar ve tasnif kuyruğu her cihazda ayrı tutulur. Yalnız alarm veren cihaz bekler. E ile sergi baskısını alınca asıl pul normal satış yoluna çıkar. Ödeme satışta bir kez yapılır. İl pulu motif setine girmez. Kontrolsüz satışta o turun baskısı kaçırılır.
 - Baskılar pul çantasında yer kaplamaz. İlgili tabloya bakıp E ile o ile ait tüm baskıları yerleştir. Aynı ilde 5/5 olunca defterden **Otomatik baskı toplama** alınabilir. Satın alma bekleyen ve sonraki baskıları kendi cihazlarının çekmecelerine aktarır. Cihaz baskı için durmaz. Çekmeceyi E ile boşaltıp baskıları duvara oyuncu yerleştirir.
 - Kontrolsüz satılan bir il pulu normal fiyat getirir ve o turda kaybedilir. Öteki dört pul bulunursa o ilin sayfası 4/5 kalır. Telafi sandığı yoktur. Eksik sayfalar kapıları veya ana finali kilitlemez.
 - **Dağılım önerisi** · 01–03 arasındaki odaların her birinde 5 ilin, 04–14 arasındaki odaların her birinde 6 ilin pulları bulunur. Bir ilin 5 pulu aynı odada yer alır. Bu dağılım kapılara şehir adı eklemez.
@@ -49,10 +51,12 @@ Postaneyi oda oda açığa çıkar. İlk tur için 4–5 saat ve erken otomasyon
 | Masaüstü kâğıt öğütücü | Başlangıçta masadadır. Pul ayrılınca boş zarfı otomatik alır. |
 | Mekanik pul alım kasası | Gişe 1’de tutarı gösterir. Oyuncu onayladığında çekmece açılır ve ödeme yapılır. Denemede bir pul bir para eder. |
 | Pul kontrol makinesi | Çantadan veya ayırıcıdan gelen pulları inceler. İl pulu için sergi baskısı ayırır. Asıl pulu satış hattına verir. |
-| Ayaklı pul ayırma makinesi | Oyuncunun veya robotun hazneye bıraktığı zarfları sırayla işler. Pul ve boş zarf ayrı çıkışlardan ilerler. |
+| Ayaklı ısıtıcı | Elle veya robotla verilen zarfları ısıtır. Sıcak zarflar ayırıcıya elle veya konveyörle taşınır. |
+| Ayaklı pul ayırma makinesi | Isıtılmış zarfları sırayla işler. Pul ve boş zarf ayrı çıkışlardan ilerler. |
+| Çıkış sepetleri | Bağlı bant yokken ısıtılmış ve boş zarfları yere düşmeden toplar. Dolu çıkış yeni yükü bekletir. |
 | Ayaklı kâğıt öğütücü | Geliştirmeyle açılır. Zeminde çalışır. Elle veya konveyörle beslenebilir. |
 | Konveyör | Boş zarfları öğütücüye, pulları bağımsız kolda kontrol, tasnif veya kasete taşır. |
-| Küçük tekerlekli yardımcı robot | En yakın erişilebilir istifin üstünden zarf toplar. Dolunca yükünü ayırıcının giriş haznesine boşaltır. |
+| Küçük tekerlekli yardımcı robot | En yakın erişilebilir istifin üstünden zarf toplar. Dolunca yükünü ısıtıcının giriş haznesine boşaltır. |
 | Robot şarj istasyonu | Robot burada belirli bir süre şarj olur. Şarj bitince otomatik olarak işe döner. |
 
 **Hattın çalışması**
@@ -63,19 +67,19 @@ Postaneyi oda oda açığa çıkar. İlk tur için 4–5 saat ve erken otomasyon
 
 **Robotun otomatik istif seçimi**
 
-1. Oyuncu istif atamaz. Robot her seçimde bulunduğu noktadan erişebildiği ve içinde zarf kalan istifleri karşılaştırır. Yol mesafesi en kısa olanı seçer. İlk seçim oyuncunun robotu bıraktığı noktadan yapılır.
+1. Oyuncu istif atamaz. Robot her seçimde bulunduğu noktadan erişebildiği ve içinde zarf kalan istifleri karşılaştırır. Yol mesafesi en kısa olanı seçer. İlk seçim oyuncunun robotu bıraktığı noktadan yapılır. 07, 12, 13 ve 14’te iki hattın istifleri birlikte değerlendirilir. İki robot aynı zarfı alamaz.
 2. Robot zarfları üstten alır. Dolmadan istif biterse bulunduğu yerden yeni bir seçim yapar. Birden fazla robot aynı istiften sırayla alabilir. Aynı zarf iki kez alınamaz.
-3. Haznesi dolunca bağlı olduğu ayırıcıya döner. Yükünü boşalttıktan sonra bu kez ayırıcının yanından en yakın istifi arar. Önceki istife bağlı kalmaz.
+3. Haznesi dolunca bağlı olduğu ısıtıcıya döner. Yükünü boşalttıktan sonra bu kez ısıtıcının yanından en yakın istifi arar. Önceki istife bağlı kalmaz.
 4. Ulaşılabilir zarf kalmazsa son yükünü kısmen dolu olsa da teslim eder. İş kalmadığında bekler. Yeni bir istife erişim açılınca seçimi tekrarlar.
-5. Robot her alımdan önce teslimat ve şarja dönüş için yeterli enerji ayırır. Şarjı azaldığında varsa yükünü teslim edip istasyona gider. Ayırıcı doluysa yükünü korur. Beklemek dönüşü riske atarsa yükle şarj olur ve ardından önce teslimatı tamamlar.
-6. Dolu istasyonun önünde enerji harcamadan sırasını bekler. Şarjdan sonra bekleyen teslimatı yoksa istasyonun yanından en yakın istifi seçer. Şarj sırasında ayırıcı elle beslenebilir.
+5. Robot her alımdan önce teslimat ve şarja dönüş için yeterli enerji ayırır. Şarjı azaldığında varsa yükünü teslim edip istasyona gider. Isıtıcı doluysa yükünü korur. Beklemek dönüşü riske atarsa yükle şarj olur ve ardından önce teslimatı tamamlar.
+6. Dolu istasyonun önünde enerji harcamadan sırasını bekler. Şarjdan sonra bekleyen teslimatı yoksa istasyonun yanından en yakın istifi seçer. Şarj sırasında ısıtıcı elle beslenebilir.
 
 **İlk oynanabilir sürüm ve yapım sırası**
 1. Tek zarf taşıma, tepsiye bırakma, presi E ile ortalama, kol indirme, ısıtma ve elle pul sökme adımlarını dene. Pul çantaya bir kez girsin. Çanta dolduğunda pul kaybolmasın. Yalnızca boş ve korumasız zarflar otomatik olarak öğütülsün.
 2. Her istifi tek bir birim olarak yönet. Yalnızca en üstteki zarf seçilebilsin. Her çekişte istif alınan zarf sayısı kadar alçalsın ve sıradaki zarf seçilebilir hâle gelsin. Öndeki beş zarflık deste bitince tezgâh zili ortaya çıkıp çınlasın.
 3. Pul çantasının kapasitesini, elde taşınabilecek zarf sayısını ve tek hamlede alınabilecek zarf sayısını ayrı ayrı dene.
-4. İlk odada her ücretli adımı tam bakiyeyle ve bir para eksikle dene. Koleksiyon tamamlandığında sıfır bakiyeyle anahtar alınabilmeli, eksik olduğunda yüksek bakiye kapıyı açmamalı.
-5. Ayırıcının boş zarf çıkışını konveyörle ayaklı öğütücüye bağla. Robotu bir istifin yanına, ayırıcıyı başka bir istife yakın koy. İlk seçimde robotun bırakıldığı noktayı, teslimat sonrasında ayırıcının yanını esas aldığını dene. Son kısmi yükü ve şarj sonrası devamı da kontrol et.
+4. İlk odada her ücretli adımı tam bakiyeyle ve bir para eksikle dene. 24 asılı baskı ve 1 kayıp varken sıfır bakiyeyle anahtarı al. Son pul henüz sonuçlanmamışsa yüksek bakiye kapıyı açmamalı.
+5. Ayırıcının boş zarf çıkışını konveyörle ayaklı öğütücüye bağla. Robotu bir istifin yanına, ısıtıcıyı başka bir istife yakın koy. İlk seçimde robotun bırakıldığı noktayı, teslimat sonrasında ısıtıcının yanını esas aldığını dene. Son kısmi yükü ve şarj sonrası devamı da kontrol et.
 
 **Postanenin mimarisi**
 
@@ -85,7 +89,9 @@ Gişe 2, [birinci konseptteki yüksek kemerli ana salonda](concepts/01-kemerli-s
 
 Orta düzey psikolojik korku, uzaktaki insan silüetleri, cam yansımaları ve kendi kendine oynayan nesnelerle kurulur. Oyuncu el fenerini kullanabilir. Takip ve saldırı yoktur. [Gece olayları](concepts/gece-olaylari.md) belgesi 14 odada oynanabilen sahneleri anlatır. 03, 05, 11 ve 14'te elektrik kesilir. 07'de oyuncu uzaklaşsa da yansıması camda kalır. 01 ve 08 sakin geçer.
 
-Salonun ve her odanın kendi panosu vardır. Aşırı yük uyarısına rağmen makineyi çalıştırırsan sigorta atar. Yükü azaltıp şalteri kaldırırsın. Hikâyeye bağlı kesintilerde şalter yerinde kalır ve elektrik kendiliğinden döner. Bu kesintiler 03’te 2, 05’te 4,5, 11’de 7 ve 14’te 8,5 saniye sürer.
+Salonun ve her odanın kendi panosu vardır. Aşırı yük uyarısına rağmen makineyi çalıştırırsan sigorta atar. Yükü azaltıp şalteri kaldırırsın. Hikâyeye bağlı kesintilerde şalter yerinde kalır ve elektrik kendiliğinden döner. Bu kesintiler 03’te 2, 05’te 4,5, 11’de 7 ve 14’te 8,5 saniye sürer. Vardiya menüsünde devam eden kesinti sona erer. Esc ile duraklatmak zamanı durdurur. Yeni gece olayları menü açıkken başlamaz.
+
+İkinci zil çaldığında makbuz görünür. 05’teki fazladan öğütme sesi odadaki kesintiyle bir kez duyulur. 06’da iz belirdikten, 11 ve 14’te ilgili kesinti bittikten sonra kanıt dosyasındaki işlemler açılır. Finalde kısa süreliğine posta gözünden Gişe 2 görünür. Şeker kâğıdı hışırtısı yeni turda Gişe 2’ye ilk yaklaşmada bir kez tekrarlanır.
 
 **Unreal denemeleri**
 
@@ -102,10 +108,10 @@ Ahşap tezgâhların çevresinde farklı yüksekliklerde, hafif dağınık istif
 Bu bölüm oynanış hedefini tanımlar. Uygulama ve test durumu [oynanabilir sürümlerde](../.codex/worktrees/peel/prototypes/postoffice-concept/README.md) izlenir. [Oda planı](concepts/oda-yerlesimi.html), [olaylar](concepts/gece-olaylari.md), [albüm](concepts/pullar/baski.md) ve [ana hikâye](story-combined.md) bu kapsamın parçasıdır. Eski ekonomi taslağı arşivdir.
 
 ### İlk vardiya
-Gülseren postanede yürür. Kampanyada oda ve gişe ışınlanması, boş gezi, zaman hızlandırma ve test kontrolleri kapalıdır. Studio ayrı bir serbest denemedir. Sekiz adımlı kampanya öğreticisi bir zarf ve bir pul kapasitesiyle başlar. Gişe 2'de zarf al, tepsiye bırak, prese geç, kolu indir, ısınan pulu kıvırarak ayır, Gişe 1'de sat. İade ve iptal öğreticiyi bitirmez. İlk ödeme sonrası Gişe 1’in çekmecesinden memurun not defterini al. Defterdeki ilk öneri, kazanılan 1 P ile pul çantası kapasitesini ikiye çıkarmaktır. Öğretici ilk başarılı geliştirme alışverişinde tamamlanır. Gizem anlatısı ve finaldeki devir defteri ayrı kalır.
+Kampanyada oyuncu yürür. Studio ayrı bir serbest denemedir. On bir adımlı öğreticide elde bir zarf ve çantada bir pul kapasitesiyle başla. Gişe 2’de zarfı al, tepsiye bırak, prese geç, kolu indir, ısınan pulu kıvırarak ayır ve Gişe 1’de sat. Çekmeceye bakıp memurun not defterini al. Sırayla pul çantasını, Yelpaze tutuşunu ve Parmak tekniğini geliştir. Önceden alınanlar atlanır. Son alıştırmada salon istifinden tek çekişte iki zarf al, ikisini de işle ve pullarını aynı satışta teslim et. İade ve iptal öğreticiyi bitirmez. Makine satın alma şartı yoktur. Finaldeki devir defteri ayrı kalır.
 
-### Defter · 26 başlık
-Sadece para kullanılır. Tecrübe, uygulama görevi veya gizli beceri şartı yoktur. Altı kişisel beceride 19, dört ekipmanda 14, otomasyon bölümündeki 16 başlıkta 55 ücretli kademe vardır. Bu sayılara ilk alımlar dahildir. Pano kademeleri her alan için ayrı satın alınır. Oda boruları yerinde bağlanır ve bu sayılara dahil değildir. Yüzdeler tabana göre toplam etkidir.
+### Defter · 27 başlık
+Sadece para kullanılır. Tecrübe, uygulama görevi veya gizli beceri şartı yoktur. Altı kişisel beceride 19, dört ekipmanda 14, otomasyon bölümündeki 17 başlıkta 56 ücretli kademe vardır. Toplam 89 ücretli kademe ilk alımları da içerir. Üç sabit masa cihazı ücretsizdir. Pano kademeleri her alan için ayrı satın alınır. Oda boruları yerinde bağlanır ve bu sayılara dahil değildir. Yüzdeler tabana göre toplam etkidir.
 
 | Kişisel beceri | Geliştirme sonrası değerler |
 |---|---|
@@ -119,14 +125,16 @@ Sadece para kullanılır. Tecrübe, uygulama görevi veya gizli beceri şartı y
 | Fiziksel ekipman | İlerleme |
 |---|---|
 | Pul çantası | 1 → 2 → 3 → 5 → 10 → 20 → 30 |
-| Taşıma tepsisi | 1 / 2 / 3 deste. Bir deste el kapasitesi kadardır. Toplam üst sınır 30. Masada kalan zarflar satışa giderken bekler. Sıcak pres tepsisine tek zarf girer |
+| Taşıma tepsisi | Tepsisiz 1 deste, tepsiyle toplam 2 / 3 / 4 deste. Bir deste el kapasitesi kadardır. En fazla 40 zarf taşınır. Tek çekişi Parmak tekniği belirler. Masada kalan zarflar satışa giderken bekler. Sıcak pres tepsisine tek zarf girer |
 | Fener | Işık genişliği +%10 / 20 / 30. F ile açılır. Menzil ve pilsiz kullanım korunur |
 | Filatelist büyüteci | Albümde 1,5× / 2×. Nadirlik tespiti yapmaz |
 
 | Makine | Temel değer ve geliştirmeler |
 |---|---|
 | Sıcak pres, masaüstü öğütücü, mekanik kasa | Üç ayrı sabit cihaz. Isıtma 0,85 saniye |
+| Ayaklı ısıtıcı | 1 / 2 / 4 / 8 / 16 zarf/sn. Isıtıcıyı ayırıcıdan ayrı satın al ve geliştir. |
 | Ayaklı pul ayırıcı | 1 / 2 / 4 / 8 / 16 zarf/sn. Hazne aynı sırayla 128 / 192 / 256 / 384 / 512 |
+| Çıkış sepetleri | Tek satın alma. Her uygun çıkışta 48 zarf |
 | Ayaklı öğütücü | 1 / 2 / 4 / 8 / 16 boş zarf/sn |
 | Kontrol | 1 / 2 / 4 / 8 / 16 pul/sn. Her seviyede tam doğruluk |
 | Konveyör | Her bağımsız kolda 2 / 4 / 8 / 16 / 32 parça/sn |
@@ -138,22 +146,22 @@ Sadece para kullanılır. Tecrübe, uygulama görevi veya gizli beceri şartı y
 
 ### Kampanya fiyatları ve elektrik
 
-İlk tur için hedef 4–5 saat, planın ortası 270 dakika. [Önceki ekonomi ve oda takvimi](balance/kampanya-ekonomisi.md) ücretli anahtar dönemine aittir. Isıtıcı dahil ilk otomatik hat 66 para tutar. 64 pulluk ilk kaseti Gişe 1’e elle götürmek, 38 paralık satış robotunu finanse eder. Bu sıra öneridir.
+[Önceki ekonomi ve oda takvimi](balance/kampanya-ekonomisi.md) ücretli anahtar dönemine aittir. Isıtıcı dahil ilk otomatik hat 66 para tutar. 64 pulluk ilk kaseti Gişe 1’e elle götürmek, 38 paralık satış robotunu finanse eder. Bu sıra öneridir.
 
-Defterin içindekiler sayfası satın alınan kademelere ve bulunulan odadaki donanıma göre sıradaki yatırımı önerir. Aşama göstergesi ulaşılan son odayı dikkate alır. Aşamalar süreye göre kilit açmaz. Oda değiştikçe yerel pano ve boru önerileri değişir. Ortak bir yükseltme çalışan hatlarda güç sınırını aşacaksa defter, satın almadan önce etkilenen panoları gösterir. Oyuncu alışverişe devam edebilir. Tablodaki gelirler siparişsiz hedeflerdir. Oyuncu yalnız teslim ettiği stoktan gelir alır.
+Defterin içindekiler sayfası satın alınan kademelere ve bulunulan odadaki donanıma göre sıradaki yatırımı önerir. Aşama göstergesi ulaşılan son odayı dikkate alır. Aşamalar süreye göre kilit açmaz. Oda değiştikçe yerel pano ve boru önerileri değişir. Ortak bir yükseltme çalışan hatlarda güç sınırını aşacaksa defter, satın almadan önce etkilenen panoları gösterir. Oyuncu alışverişe devam edebilir. Tablo, sipariş geliri olmadan örnek satış miktarlarını ve harcamaları karşılaştırır. Oyuncu yalnız teslim ettiği stoktan gelir alır.
 
-| Aşama | Dakika | Gelir hedefi (P) | Alımlar (P) | Önemli adımlar |
+| Aşama | Örnek pul satışı (adet) | Örnek gelir (P) | Alımlar (P) | Önemli adımlar |
 |---|---|---:|---:|---|
-| 1. Çıraklık | 0–18 | 179 | 116 | Çanta, tutuş, ilk hat, 64’lük kaset ve ilk satış robotu |
-| 2. İlk otomasyon | 18–40 | 2.393,60 | 651 | İkinci hat, tasnif, Ustalık I, 128’lik kaset |
-| 3. Üretim hattı | 40–70 | 12.012 | 4.913 | Üçüncü hat, 20 güç, 4 pul/sn ve 256’lık kaset |
-| 4. Büyüme | 70–110 | 48.620 | 18.953 | 32 güç, 8 pul/sn, 512’lik kaset ve Ustalık II |
-| 5. Merkezi satış | 110–150 | 71.040 | 77.540 | Merkez I, 07 ve 09 boruları, 16 pul/sn ve 1.024’lük kaset |
-| 6. Sanayileşme | 150–195 | 109.890 | 86.240 | Merkez II, 10 ve 11 boruları ve Ustalık III |
-| 7. Tam otomasyon | 195–250 | 181.764 | 145.340 | Dördüncü hat, 12 ve 13 boruları ve gerekirse Merkez III |
-| 8. Final | 250–270 | 36.720 | 2.670 | 14’te isteğe bağlı pano, kanıtlar ve peron |
+| 1. Çıraklık | 152 | 179 | 116 | Çanta, tutuş, ilk hat, 64’lük kaset ve ilk satış robotu |
+| 2. İlk otomasyon | 1.760 | 2.393,60 | 651 | İkinci hat, tasnif, Ustalık I, 128’lik kaset |
+| 3. Üretim hattı | 8.400 | 12.012 | 4.913 | Üçüncü hat, 20 güç, 4 pul/sn ve 256’lık kaset |
+| 4. Büyüme | 34.000 | 48.620 | 18.953 | 32 güç, 8 pul/sn, 512’lik kaset ve Ustalık II |
+| 5. Merkezi satış | 48.000 | 71.040 | 77.540 | Merkez I, 07 ve 09 boruları, 16 pul/sn ve 1.024’lük kaset |
+| 6. Sanayileşme | 74.250 | 109.890 | 86.240 | Merkez II, 10 ve 11 boruları ve Ustalık III |
+| 7. Tam otomasyon | 118.800 | 181.764 | 145.340 | Dördüncü hat, 12 ve 13 boruları ve gerekirse Merkez III |
+| 8. Final | 24.000 | 36.720 | 2.670 | 14’te isteğe bağlı pano, kanıtlar ve peron |
 
-Normal satış geliri = satılan pul sayısı × 1 P × (1 + kombo + ustalık). Gişeye elden ve robotla gelen kasetlerle merkez teslimatları aynı hesabı kullanır. Toplam prim en çok %53. Kesirler sonraki satışa devreder. Siparişler yalnız normal veya acil sipariş bedeliyle ödenir. Planın 462.618,60 P geliri ve 336.423 P alımı, 126.195 P bakiye ve 0,60 P devir bırakır. Oda başına bir hattın çalıştığı örnek rotada Merkez IV, tüm boruları alma ve sipariş yapma zorunluluğu yoktur.
+Normal satış geliri = satılan pul sayısı × 1 P × (1 + kombo + ustalık). Gişeye elden ve robotla gelen kasetlerle merkez teslimatları aynı hesabı kullanır. Toplam prim en çok %53. Kesirler sonraki satışa devreder. Siparişler yalnız normal veya acil sipariş bedeliyle ödenir. Örnek hesabın 462.618,60 P geliri ve 336.423 P alımı, 126.195 P bakiye ve 0,60 P devir bırakır. Oda başına bir hattın çalıştığı örnek rotada Merkez IV, tüm boruları alma ve sipariş yapma zorunluluğu yoktur.
 
 İlk satıştan kazanılan 1 para ilk çanta artışına yeter. Defter açıkken satın alma yalnızca güncel bakiyeye bakar. Makinelerin çalışabilmesi için gereken elektrik, bağlantı ve taşıma koşulları sürer.
 
@@ -169,7 +177,9 @@ Normal satış geliri = satılan pul sayısı × 1 P × (1 + kombo + ustalık). 
 | Tepsi | 4 / 24 / 80 |
 | Fener | 5 / 30 / 150 |
 | Büyüteç | 8 / 95 |
+| Ayaklı ısıtıcı | 6 / 28 / 110 / 460 / 1.450 |
 | Ayırıcı | 15 / 70 / 280 / 1.150 / 3.600 |
+| Çıkış sepetleri | 4 |
 | Öğütücü | 7 / 38 / 180 / 740 / 2.400 |
 | Kontrol | 5 / 28 / 155 / 650 / 2.200 |
 | Bant | 6 / 35 / 150 / 610 / 1.800 |
@@ -183,16 +193,16 @@ Normal satış geliri = satılan pul sayısı × 1 P × (1 + kombo + ustalık). 
 | Tasnif | 7 / 26 / 135 / 540 / 1.800 |
 | Otomatik baskı toplama | 540 (ilk il tablosu tamamlanınca, tek seferlik deneme fiyatı) |
 
-Güç birimleri 12 → 20 → 32 → 64 olarak artar. Çalışan her hatta ayırıcı 2–6, öğütücü, bant ve kontrol ayrı ayrı 1–5 tüketir. Hatta bağlanan tasnif III’te 4, IV’te 5 tüketir. Her dolu şarj yuvası 1 ekler. Makine alımı tüm odalarda kurulum hakkı verir. Pano yereldir. Güç ve fiyatlar oyun süresi ölçüldükçe dengelenecek test değerleridir.
+Güç birimleri 12 → 20 → 32 → 64 olarak artar. Çalışan her hatta kurulu ısıtıcı 1, ayırıcı 2–6, öğütücü, bant ve kontrol ayrı ayrı 1–5 tüketir. Hatta bağlanan tasnif III’te 4, IV’te 5 tüketir. Her dolu şarj yuvası 1 ekler. Makine alımı tüm odalarda kurulum hakkı verir. Pano yereldir. Güç ve fiyatlar oyun süresi ölçüldükçe dengelenecek test değerleridir.
 
-Ayırıcı tek başına kullanıldığında 12 boş zarflık bir gözü vardır. Dolunca durur. Gözü ayırıcının yanında boşaltabilirsin. Ayaklı öğütücüyü satın aldıysan yanında elle besleyebilirsin. Bantla bağlayınca boş zarflar otomatik gider. Korumalı zarflar göze girmez.
+Bantsız sıcak ve boş zarf çıkışlarının her birinde en fazla 12 zarf yerde bekler. Çıkış sepetleri alınınca sınır 48 olur. Çıkış dolduğunda makine bekler. Sıcak zarfları ayırıcıya, boş zarfları öğütücüye elle veya bantla ver. Korumalı zarflar öğütülmez.
 
 ### Tasnif, satış ve teleks
 Defterdeki 27 başlıkta toplam 89 ücretli kademe var. Bu sayıya her alanda ayrı alınabilen üç pano kademesi birer kez dahil. Oda boruları alıcıdan satın alınır. Örnek rotadaki 115 alım, farklı odalardaki pano yükseltmelerini ve altı boru bağlantısını da içerir. İsteğe bağlı otomatik baskı toplama bu örnek rotanın dışındadır.
 
 Tasnif ekipmanı ilk alımdan sonra dört kez yükseltilebilir. Dört motif tren, boru, uçak ve çantadır. Kapasite ortak kullanılır. İlk edinim elle 32 pul, I otomatik motif 64 ve 2/sn, II sipariş ayırma 128 ve 4/sn, III hat bağlantısı 256 ve 8/sn, IV çoklu sipariş 512 ve 16/sn. Tasnif yokken çantanın tamamı teklif edilir. Edinince seçerek satış, saklama ve set hazırlama açılır. Yalnız doğrulanmış pullar motif ve sipariş hesabına girer. Gizli tür tekliften anlaşılmaz. Kontrolsüz satış uyarısı korunur. Sağ tıkla teklifi iptal etmek siparişten vazgeçmek anlamına gelmez.
 
-Bir pul 1 para eder. Deneme oranları tek satışta 2 / 5 / 10 / 20 / 30 pul için %5 / 10 / 15 / 18 / 20 toplu satış, aynı motiften 3 / 5 / 10 / 20 için %2 / 4 / 6 / 8 seri ve dört motiften 1 / 2 / 3 / 5 tam takım için %3 / 5 / 8 / 10 settir. Kesirler sonraki ödemeye devreder. Sipariş için ayrılan pul bir kez ödenir. Normal talep 3 kat, acil talep 5 kat deneme bedeli alır. Siparişlere ayrıca kombo eklenmez. Geliştirme ücretleri deneme değerleridir. Oyuncu bir sonraki kapıya erişme imkânını kaybedemez.
+Bir pul 1 para eder. Deneme oranları tek satışta 2 / 5 / 10 / 20 / 30 pul için %5 / 10 / 15 / 18 / 20 toplu satış, aynı motiften 3 / 5 / 10 / 20 için %2 / 4 / 6 / 8 seri ve dört motiften 1 / 2 / 3 / 5 tam takım için %3 / 5 / 8 / 10 settir. Kesirler sonraki ödemeye devreder. Gişedeki teklifle aynı anda bir otomatik ödeme gelirse yalnız kesir devrinin değişmesi onayı bozmaz. İçerik veya tam ödeme tutarı değişirse teklif yenilenir. Sipariş için ayrılan pul bir kez ödenir. Normal talep 3 kat, acil talep 5 kat deneme bedeli alır. Siparişlere ayrıca kombo eklenmez. Geliştirme ücretleri deneme değerleridir. Oyuncu bir sonraki kapıya erişme imkânını kaybedemez.
 
 | Tasnif | Teklif aralığı (aktif dakika) | Bekleyen / aktif |
 |---|---|---|
@@ -203,6 +213,8 @@ Bir pul 1 para eder. Deneme oranları tek satışta 2 / 5 / 10 / 20 / 30 pul iç
 | IV | 6–10 | 4 / 3 |
 
 İlk normal teklif ilk elle tasnif sonrasındadır. Süresiz teklifler tek zil, aciller çift zil ve fiziksel fişle bildirilir. İki normal teslimattan sonra 20–30 dakikada bir en fazla bir acil teklif gelir. Kabul penceresi 2 dakikadır. Kabulden sonra 2–30, 31–128, 129–512, 513–1.024 pul için 8, 12, 15, 20 dakika taban süre verilir. Gerekirse rota, kuyruk ve taşıma tahmini %50 payla yukarı yuvarlanır. Yalnız erişilebilir, serbest ve kontrol edilmiş stoktan acil istenir. Duraklama, oyun dışı zaman ve zorunlu hikâye kesintileri sayılmaz. Normal yürüyüş, şarj ve aşırı yük sayılır. İptalde ve sürenin bitiminde malzeme konumunda serbest kalır. Birden fazla hattın ve yoldaki kasetlerin kotası ortaktır.
+
+Normal ve acil teklifler ayrı sayaçlarla gelir. Bir teklif diğerinin süresini sıfırlamaz. İkisi aynı anda hazırsa iki boş yere ikisi de gelir. Son tek yeri stok uygunsa acil teklif alır. Normal teklifin süresi sıfırda bekler ve yer açılınca teklif görünür. Kayıt ve yükleme bu sırayı korur.
 
 ### Merkezi satış ve oda bağlantıları
 
@@ -223,7 +235,7 @@ Kaset dolumundan yerel konveyörle alıcıya çıkan mühürlü kaset, tavandaki
 
 Gişeler ve gişeye bağlı başlangıç donanımı sabittir. Oyuncu ısıtıcıyı, ayırıcıyı, ayaklı öğütücüyü, kontrol cihazını, dördüncü kademeden itibaren ayaklı tasnif makinesini, kaset dolumunu ve şarj istasyonunu istediği uygun zemine kurar. İlk satın alma her hatta bir kurulum hakkı verir. Makine hemen ya da daha sonra Tab menüsünden kurulabilir. Kurulmayan makine çalışmaz ve güç çekmez. Taşımak ücretsizdir. Yükseltmeler konumu değiştirmez. Eski kayıtlar yerleşimi, yeni vardiya ise kurulum haklarını korur.
 
-Oyuncu zemine bakıp E veya sol tıkla konumu sabitler. Açılan panelde makineyi 15° döndürebilir, 5 veya 1 cm kaydırabilir ve önerilen konumu seçebilir. Sağ tık bir adım geri döner. Taşımadan önce hat durmalı, boşalmalı ve teslimat bitmelidir. Uymayan bantlar listelenir ve yalnız ayrı onayla sökülür.
+Oyuncu zemine bakıp E veya sol tıkla konumu sabitler. Açılan panelde makineyi 15° döndürebilir, 5 veya 1 cm kaydırabilir ve önerilen konumu seçebilir. Sağ tık bir adım geri döner. Taşımadan önce hat durmalı, boşalmalı ve teslimat bitmelidir. Elde veya rafta bekleyen son kaset de teslimat sayılır. Uymayan bantlar listelenir ve yalnız ayrı onayla sökülür.
 
 ### Etkileşimler
 
@@ -235,7 +247,7 @@ Tab vardiyayı açar veya kapatır. F el feneridir. Esc oyun sırasında durakla
 
 Bant planında 25 cm hizalama ve 5 cm ince ayar kullanılır. Bant düz veya 45° ve 90° kavislerle döşenir. U dönüşü iki dirsektir. Ağızda 50 cm düz bölüm, 60 cm bant genişliği ve merkezde 75 cm dönüş yarıçapı hedeflenir. Yükseklik 10 cm adımlıdır. Düz bölümde en çok 1/4 eğim, geçiş altında 2,2 m açıklık gerekir. Yüksekliği ayrılmış kesişmeler ve uyumlu kolların ayrılması/birleşmesi desteklenir.
 
-2 m robot yolu, 1,4 m yaya yolu, girişte 2 × 2 m dönüş, kapı ve pano erişimi korunur. 01–03 doğrusal, orta odalar L, 07/12/13/14 karşılıklı çift hat hedefler. Eski 5 × 2,4 m bölmenin yeni ekipmanla geçişleri yeniden sınanır. Hat hızını en yavaş bağlı bileşen ve gerçek robot turu belirler. İki adet 256 zarf taşıyan robot 32 saniyede birer tur yaptığında 16 zarf/sn besler. Dolu çıkışta üretim bekler, kesintide işlem ve yük korunur. Sıradan robot çıktısı da envantere bir kez girer. Kontrolsüz güzergâh doğrudan kasete gider. Son eksik kaset sevk edilebilir.
+Oda istiflerinin önünde ve salonun ana robot güzergâhında 2 m robot yolu, 1,4 m yaya yolu, girişte 2 × 2 m dönüş, kapı ve pano erişimi korunur. 01–03 doğrusal, orta odalar L, 07/12/13/14 karşılıklı çift hat hedefler. Eski 5 × 2,4 m bölmenin yeni ekipmanla geçişleri yeniden sınanır. Hat hızını en yavaş bağlı bileşen ve gerçek robot turu belirler. İki adet 256 zarf taşıyan robot 32 saniyede birer tur yaptığında 16 zarf/sn besler. Dolu çıkışta üretim bekler, kesintide işlem ve yük korunur. Sıradan robot çıktısı da envantere bir kez girer. Kontrolsüz güzergâh doğrudan kasete gider. Son eksik kaset sevk edilebilir.
 
 ### Teslim ve doğrulama
 İlk ücret → defter → ilk geliştirme → ikinci oda → taşıma ve iade → hat, kontrol, albüm, tasnif ve kaset → normal/acil sipariş → 14 ve peron → kanıt, imza, bilinçli zil → isteğe bağlı 7/7 yeni tur. Kayıt zarf kimliğini, ilerlemeyi, siparişi, sırayı, yükü, oda durumunu ve koleksiyonları korur. Her adım eski öğretici ve serbest Studio ile birlikte sınanır. Ana final için bütün zarfları işlemek gerekmez.

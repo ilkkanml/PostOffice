@@ -5,6 +5,7 @@ from pathlib import Path
 import json
 import math
 import ShiftLayout as L
+from RoomWork import processed
 from StampStock import ORDINARY, FIRST_WONDER, PER_PAGE
 
 BOOK = json.loads(Path(__file__).with_suffix('.json').read_text(encoding='utf-8'))
@@ -62,32 +63,66 @@ class ArchiveStory:
             return 'Önce 14 numaralı odaya ulaş.'
         if i == 4 and (g.intro or g.order):
             return 'Gişe 2’de ilk beş zarfı işle.'
-        if i == SHUTTER and sum(a.remain() for a in g.runs[14])>=L.ROOMS[-1]['count']:
-            return '14’teki istiflerden en az bir zarf işle.'
+        if i==4 and not d['answered']:
+            return 'Gişe 2’de dosyayı kapat ve ikinci zili bekle.'
+        if i == SHUTTER and processed(c,14)<1:
+            return '14’ten aldığın en az bir zarfın pulunu ayır.'
         if not self._near(g,where):
             if where in PIER and not self.in_platform(g):
                 return BOOK['hints']['shutter']
             return BOOK['hints'][where]
+        if where=='print':
+            echo=g.night.echoes
+            if 6 not in echo.visit.seen or echo.active==6:
+                return 'Dosyayı kapat. Sütuna doğru yürü, dur ve izin belirmesini bekle.'
+        if where in ('wire','shutter'):
+            room=BOOK['rooms'][where]
+            if g.night.events.active==room:
+                return 'Elektriğin geri gelmesini bekle.'
+            if room not in g.night.events.finished:
+                return ('Dosyayı kapat. Sağdaki süpürgeliğe dön ve teli izle.' if where=='wire'
+                        else 'Dosyayı kapat. Kepenge birkaç adım uzaktan bak.')
         return ''
 
     def restore(self,c):
         """Reapply mutable scenery after restoring the JSON story payload."""
         self.delay = 0.
         self.shadow = 0.
+        self.slot_age=0.
         self.focus = None
         self.hint = ''
         if self.art:
             self.art.draw(c,self)
 
+    def exit_slot(self,c):
+        if c.page!='postbox':
+            return
+        self.art.exit_slot(c.g)
+        c.page='story'
+        c.cursor=0
+        # Wait for the restored camera to be sampled before saving its pose.
+        c.save_delay=.35
+
     def tick(self,c,dt):
         """Only local one-shot audio and visuals can advance without an action."""
         g,d = c.g,self.data
+        if c.page=='postbox':
+            self.art.hold_slot(g)
+            old=self.slot_age
+            self.slot_age+=dt
+            if old<1.65<=self.slot_age:
+                g.sound('ShiftWrapper',.24)
+            if self.slot_age>=4.2:
+                self.exit_slot(c)
         if self.art:
             self.art.draw(c,self)
         self.shadow = max(0.,self.shadow-dt)
         if not g.furnished or c.page or g.sale.busy:
             return
         desk = self._near(g,'desk')
+        if desk and getattr(c,'run',1)>1 and not d.get('wrapper') and d['stage']<=3:
+            d['wrapper']=True
+            g.sound('ShiftWrapper',.15)
         if desk and not d['shadow'] and g.intro==1 and g.order and g.drag>=.5:
             d['shadow']=True
             self.shadow=1.8
@@ -101,12 +136,7 @@ class ArchiveStory:
                 self.delay=0.
                 g.sound('CounterBell',.09)
                 c.message('Duvarın arkasından ikinci bir zil.  Tab')
-        if d['stage']>=7 and not d['mill'] and (desk or g.active==5):
-            self.delay += dt
-            if self.delay>=BOOK['echoDelay']:
-                g.sound('PaperMill',.085)
-                d['mill']=True
-                self.delay=0.
+        # Room 05 owns the one spatial shred cue, synchronized with its outage.
         if getattr(g,'guide',None) and g.guide.visible:
             return
         clue = ''
@@ -156,6 +186,12 @@ class ArchiveStory:
                 return
         d['stage']=i+1
         d['complete']=i+1==END
+        if i==END-2 and self.art:
+            # Reuse the open dossier's input lock without pushing a history row.
+            self.slot_age=0.
+            self.art.enter_slot(g)
+            c.page='postbox'
+            return
         if i==SHUTTER:
             self._cross(c,True)
             return

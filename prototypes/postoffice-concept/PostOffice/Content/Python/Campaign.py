@@ -7,6 +7,7 @@ import ShiftLayout as L
 from ShiftPlay import key
 from ShiftRoute import put,show
 import CampaignStore as S
+from CampaignSave import Saves
 import Progression as P
 import FollowGuide
 import Pneumatic
@@ -43,6 +44,16 @@ if TEST and '-PriceTest' in u.SystemLibrary.get_command_line().split():
     PATH=SAVE.with_name('PriceTest.json')
 if TEST and '-GalleryTest' in u.SystemLibrary.get_command_line().split():
     PATH=SAVE.with_name('GalleryTest.json')
+if TEST and '-TutorialPracticeTest' in u.SystemLibrary.get_command_line().split():
+    PATH=SAVE.with_name('TutorialPracticeTest.json')
+if TEST and '-SaveMenuTest' in u.SystemLibrary.get_command_line().split():
+    PATH=SAVE.with_name('SaveMenuTest.json')
+if TEST and '-DecisionTest' in u.SystemLibrary.get_command_line().split():
+    PATH=SAVE.with_name('DecisionTest.json')
+if TEST and '-TrayTest' in u.SystemLibrary.get_command_line().split():
+    PATH=SAVE.with_name('TrayTest.json')
+if TEST and '-FinalCheck' in u.SystemLibrary.get_command_line().split():
+    PATH=SAVE.with_name('FinalCheck.json')
 if not TEST and '-RoomPreview' in u.SystemLibrary.get_command_line().split():
     # Walk the full archive with an isolated copy. Both save paths use PATH.
     PATH=SAVE.with_name('OdaTesti.json')
@@ -107,6 +118,8 @@ class Campaign:
         g.till.campaign=self
         if state:
             S.restore(self,state)
+        self.lesson=FollowGuide.restored(self,state)
+        self.saves=Saves(PATH,lambda:u.SystemLibrary.execute_console_command(g.w,'Quit'))
         self.apply()
         self.floor.restore(self)
         self.story.restore(self)
@@ -179,9 +192,12 @@ class Campaign:
 
     def can_move_line(self,origin):
         return (self.factory.can_move(origin) and not self.trade.pending(origin)
+                and not self.trade.checking(origin) and not self.trade.delivery_open(origin)
                 and not self.pipes.busy(origin) and not courier_busy(self,origin))
 
     def go(self,page):
+        if self.page=='postbox':
+            self.story.exit_slot(self)
         self.hud.hover=None
         if not self.page and page:
             self.g.ui=True
@@ -224,7 +240,7 @@ class Campaign:
             self.message('Önce bir il tablosunun beş yuvasını doldur')
             return
         if self.spend(costs[level-base]):
-            first=FollowGuide.stage(self)==FollowGuide.TOTAL
+            guided=k==FollowGuide.recommended(self)
             if k=='panel':
                 self.panels[self.g.active]+=1
             else:
@@ -241,10 +257,13 @@ class Campaign:
             self.back()
             if new_unit:
                 self.go('setup/'+k)
-            if first:
-                count=FollowGuide.TOTAL
-                result=f'Artık {self.value(k)} pul taşıyabilirsin.' if k=='bag' else f'{name} alındı.'
-                self.message(f'{count}/{count}  ·  Öğretici tamamlandı  ·  {result}')
+            if guided:
+                result={'bag':'Artık {} pul taşıyabilirsin.',
+                        'hand':'Artık elinde {} zarf taşıyabilirsin.',
+                        'grab':'Artık tek çekişte {} zarf alabilirsin.'}
+                self.message(result[k].format(self.value(k))+'  ·  Tab ile kapat.')
+            elif k=='tray':
+                self.message(f"Taşıma tepsisi  ·  {self.value(k)} deste  ·  Toplam {self.hands._capacity(self)} zarf")
             elif not new_unit:
                 self.message(f'{name}  /  {unit}  {self.value(k)}')
     
@@ -259,8 +278,11 @@ class Campaign:
         self.g.sound('TillLatch',.35)
         self.back()
         self.message('%02d numaralı kapı açıldı'%self.unlocked)
+    def facing_drawer(self):
+        return self.at_till() and FollowGuide.facing(self.g,FollowGuide.DRAWER)
+
     def collect(self):
-        if self.at_till() and self.g.guide.done:
+        if self.facing_drawer() and self.g.guide.done:
             self.book=True
             self.go('book')
             self.save_delay=.1
@@ -274,7 +296,7 @@ class Campaign:
         lv=self.level(k)
         rows=[(note,None),(unit+'  /  '+' → '.join(map(str,values)),None),
               ('Şimdi   '+(str(values[lv]) if lv>=0 else 'Henüz yok'),None)]
-        if k=='grab' and self.value('hand')<values[min(len(values)-1,lv+1)]:
+        if k=='grab' and self.hands._capacity(self)<values[min(len(values)-1,lv+1)]:
             rows.append(('Boş taşıma kapasitesiyle sınırlı',None))
         if lv+1<len(values):
             rows.insert(0,(f'Satın al    {values[lv+1]}   /   {costs[lv-base]} para',lambda:self.purchase(k)))
@@ -324,10 +346,7 @@ class Campaign:
             return 'Memurun not defteri',[(name,lambda key=key:self.go(key)) for key,name in
                 [('skill','I   Kişisel beceriler'),('gear','II  Fiziksel ekipmanlar'),('machine','III Makineler ve otomasyon')]]
         if p=='pause':
-            rows=[('Devam et',self.back)]
-            if not (self.g.order or self.g.sale.busy or self.g.flying or self.link.active or self.placement.active):
-                rows.extend([('Kaydet',self.manual_save),('Arayüzü gizle   /   Tab ile geri aç',self.toggle_display)])
-            return 'Vardiya duraklatıldı',rows
+            return 'Vardiya duraklatıldı',self.saves.rows(self)
         return f'Gülseren Kaya   /   Vardiya {self.run:02d}',[(label,fn) for _,label,fn in self.home_entries()]
 
     def home_entries(self):
@@ -345,7 +364,7 @@ class Campaign:
             add('Makine kur veya taşı','machines')
             add('Bant ve hat yerleşimi','floor')
         elif self.g.guide.done:
-            rows.append(('book','Çekmeceden not defterini al',self.collect) if self.at_till() else ('book','Defter için Gişe 1 çekmecesine dön',None))
+            rows.append(('book','Çekmeceden not defterini al',self.collect) if self.facing_drawer() else ('book','Gişe 1 çekmecesine bak',None))
         add('Kanıtlar ve gece vardiyası','story')
         add('Pul albümü','album')
         rows.append(('save','Kaydet',self.manual_save))
@@ -353,10 +372,11 @@ class Campaign:
         return rows
 
     def manual_save(self):
-        if not self.g.order and not self.g.sale.busy and not self.g.flying:
-            S.save(PATH,S.encode(self))
-            self.message('Vardiya kaydedildi')
-            self.save_delay=10.
+        return self.saves.write(self)
+
+    def exit_game(self):
+        if self.page=='pause':
+            return self.saves.write(self,exit_after=True)
 
     def new_game(self):
         if self.story.data['complete'] and len(self.g.stock.wonders)==7:
@@ -391,6 +411,12 @@ class Campaign:
         self.gallery.pointed=None
         self.stations.lines=()
         self.ports.focus=None
+        if self.page=='postbox':
+            if buttons.intersection(('Tab','Escape','RightMouseButton','E','Enter','LeftMouseButton')):
+                self.story.exit_slot(self)
+                if 'Tab' in buttons:
+                    self.go(None)
+            return ''
         if 'LeftMouseButton' in held and 'E' in held and not {'E','LeftMouseButton'}<=buttons:
             buttons=buttons-{'E','LeftMouseButton'}
         if 'Escape' in buttons:
@@ -447,7 +473,7 @@ class Campaign:
             if 'Tab' in buttons:
                 self.go('home')
                 return ''
-            if g.guide.done and not self.book and self.at_till() and not g.bag and 'E' in buttons:
+            if g.guide.done and not self.book and self.facing_drawer() and not g.bag and 'E' in buttons:
                 self.collect()
                 return ''
         free=not g.order or g.press.phase=='carry'
@@ -471,7 +497,7 @@ class Campaign:
                     if abs(g.eye[0]-room['centre'])<108 and abs(g.eye[1]-room['edge'])<245 and g.look[1]*room['side']>.46:
                         return 'Tab   /   '+P.key_label(self)
             if g.guide.done and not self.book:
-                if self.at_till() and not g.bag:
+                if self.facing_drawer() and not g.bag:
                     return 'E   /   Çekmeceden defteri al'
                 if not g.find():
                     return 'Gişe 1   /   Çekmecede bir defter var'
@@ -502,6 +528,7 @@ class Campaign:
         self.day_paused=bool(g.night.events.active)
         d=dt
         self.hands.after(self,d)
+        FollowGuide.update(self)
         self.story.tick(self,d)
         self.trade.tick(self,d)
         self.factory.tick(self,d)
@@ -516,9 +543,8 @@ class Campaign:
         if self.restart:
             return
         self.save_delay-=dt
-        if self.save_delay<=0 and not g.order and not g.sale.busy and not g.flying and not self.day_paused and g.frames>15:
-            S.save(PATH,S.encode(self))
-            self.save_delay=8.
+        if self.save_delay<=0 and g.frames>15:
+            self.saves.write(self,automatic=True)
 
     def reset(self):
         g=self.g

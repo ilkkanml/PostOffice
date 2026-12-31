@@ -20,8 +20,12 @@ class Campaign:
         self.unlocked=14
         self.g=Obj(active=0,eye=(0.,0.,160.),intro=5,order=None,look=(0,-1,0),
                    stock=Obj(wonders=set()),place=self.place,sound=lambda *_: None,
-                   runs={14:[Obj(remain=lambda:184999)]},sale=Obj(busy=False),
+                   runs={14:[Obj(r=L.ROOMS[-1],remain=lambda:L.ROOMS[-1]['count']-1)]},sale=Obj(busy=False),
                    furnished=True,clock=2,pitch=0,yaw=90,ui=True)
+        self.hands=Obj(desk=[],extra=[])
+        self.g.night=Obj(events=Obj(active=0,finished=set()),
+                         echoes=Obj(active=0,visit=Obj(seen=set())))
+        self.factory=Obj(data=dict(carry=dict(warm=[]),lines={}))
         self.album=set()
         self.restarted=False
         self.story=A.ArchiveStory(self)
@@ -67,8 +71,105 @@ class Campaign:
 
 
 class Investigation(unittest.TestCase):
+    def test_wrapper_only_on_first_approach_in_a_new_shift(self):
+        c=Campaign()
+        c.run=1
+        c.visit('desk')
+        clips=[]
+        c.g.sound=lambda name,*_:clips.append(name)
+        c.story.tick(c,.1)
+        self.assertEqual(clips,[])
+        c.run=2
+        c.story.tick(c,.1)
+        saved=json.loads(json.dumps(c.story.data))
+        c.story=A.ArchiveStory(c)
+        c.story.data=saved
+        c.story.tick(c,.1)
+        self.assertEqual(clips,['ShiftWrapper'])
+
+    def test_postbox_returns_to_same_page_without_advancing_receipt(self):
+        c=Campaign()
+        s=c.story
+        moves=[]
+        s.art=Obj(enter_slot=lambda g:moves.append('enter'),exit_slot=lambda g:moves.append('exit'),
+                  draw=lambda *_:None,hold_slot=lambda *_:None)
+        c.page='story'
+        s.data['stage']=A.END-2
+        c.choose(A.CHAPTERS[A.END-2][-1])
+        self.assertEqual(c.page,'postbox')
+        s.tick(c,1.4)
+        self.assertEqual(c.page,'postbox')
+        s.tick(c,4.)
+        self.assertEqual(c.page,'story')
+        self.assertEqual(moves,['enter','exit'])
+        self.assertEqual(s.data['stage'],A.END-1)
+        self.assertFalse(s.data['complete'])
+
+    def test_location_alone_never_completes_unseen_evidence(self):
+        for stage in (4,7,8,9):
+            with self.subTest(stage=stage):
+                c=Campaign()
+                c.g.intro=0
+                c.visit(A.CHAPTERS[stage][1])
+                c.story.data['stage']=stage
+                c.story._advance(c,stage)
+                self.assertEqual(c.story.data['stage'],stage)
+                if stage==4:
+                    c.story.tick(c,A.BOOK['echoDelay']+.1)
+                elif stage==7:
+                    c.g.night.echoes.visit.seen.add(6)
+                    c.g.night.echoes.active=6
+                    self.assertTrue(c.story._missing(c))
+                    c.g.night.echoes.active=0
+                else:
+                    room=11 if stage==8 else 14
+                    c.g.night.events.active=room
+                    self.assertTrue(c.story._missing(c))
+                    c.g.night.events.active=0
+                    c.g.night.events.finished.add(room)
+                self.assertFalse(c.story._missing(c))
+                c.story._advance(c,stage)
+                self.assertEqual(c.story.data['stage'],stage+1)
+
+    def test_room_five_has_no_desk_shred_trigger(self):
+        c=Campaign()
+        c.visit('desk')
+        c.story.data.update(stage=7,answered=True)
+        sounds=[]
+        c.g.sound=lambda clip,*_:sounds.append(clip)
+        c.story.tick(c,2.)
+        self.assertNotIn('PaperMill',sounds)
+
+    def test_shutter_needs_one_finished_room_14_separation(self):
+        for source in ('full','desk','hand','cart','hopper','warm','ready','carry','done'):
+            with self.subTest(source=source):
+                c=Campaign()
+                c.story.data['stage']=A.SHUTTER
+                c.g.night.events.finished.add(14)
+                c.visit('shutter')
+                line=dict(hopper=[],warm=[],ready=[],cart=[])
+                c.factory.data['lines']['14:0']=line
+                if source=='full':
+                    c.g.runs[14][0].remain=lambda:L.ROOMS[-1]['count']
+                elif source=='desk':
+                    c.hands.desk.append([14,0,0,0,0])
+                elif source=='hand':
+                    c.g.order=(c.g.runs[14][0],0)
+                    c.g.peeled=False
+                elif source=='cart':
+                    line['cart']=[dict(load=[2])]
+                elif source=='carry':
+                    c.factory.data['carry']=dict(warm=[3],origin='14:0')
+                elif source!='done':
+                    line[source]=[0]
+                c.story._advance(c,A.SHUTTER)
+                self.assertEqual(c.story.in_platform(c.g),source=='done')
+                self.assertEqual(c.story.data['stage'],A.SHUTTER+int(source=='done'))
+
     def _walk(self,glow=False):
         c=Campaign()
+        c.g.night.echoes.visit.seen.add(6)
+        c.g.night.events.finished.update((11,14))
         s=c.story
         for i,(_,where,_,act) in enumerate(A.CHAPTERS[:-1]):
             self.assertEqual(s.data['stage'],i)

@@ -6,7 +6,7 @@ from types import SimpleNamespace as Obj
 from unittest.mock import Mock,patch
 
 from CampaignFactory import Factory, battery, move
-from CampaignRobots import deploy, source, _length, _return
+from CampaignRobots import deploy, remaining, source, _length, _return
 from FloorPlan import FloorPlan, Lobby, Network, origins
 
 
@@ -58,7 +58,7 @@ class DispatchChecks(unittest.TestCase):
                 self.assertTrue(source(c.factory,k,c.lanes[k],a))
                 self.assertTrue(a['path'])
                 self.assertEqual(a['mode'],'pick')
-                self.assertIn(tuple(a['path'][-1]),c.floor.sources(k)[a['index']])
+                self.assertIn(tuple(a['path'][-1]),c.floor.sources(a.get('source',k))[a['index']])
                 self.assertFalse(deploy(c,k))
                 line['cart']=json.loads(json.dumps(line['cart']))
                 a=line['cart'][0]
@@ -163,6 +163,116 @@ class DispatchChecks(unittest.TestCase):
         self.assertTrue(source(c.factory,k,lane,a))
         self.assertTrue(source(c.factory,k,lane,b))
         self.assertNotEqual(a['index'],b['index'])
+
+    def test_both_sides_reach_nearest_pile_but_keep_their_own_heater(self):
+        for n in (7,12,13,14):
+            for side in range(2):
+                with self.subTest(room=n,side=side):
+                    c=Dispatch()
+                    k,peer=f'{n}:{side}',f'{n}:{1-side}'
+                    lane,other=c.lanes[k],c.lanes[peer]
+                    lane.side,other.side=side,1-side
+                    lane.restock,other.restock=Mock(),Mock()
+                    c.g.stock=Obj(take=Mock(side_effect=lambda *key:key))
+                    c.g.mix=Mock()
+                    c.g.night=Obj(events=Obj(active=0))
+                    # Leave the collector next to the opposite, idle line.
+                    goal=c.floor.sources(peer)[0][0]
+                    c.stand(k,goal)
+                    self.assertTrue(deploy(c,k))
+                    f=c.factory
+                    line=f.data['lines'][k]
+                    line['on']=True
+                    a=line['cart'][0]
+                    self.assertTrue(source(f,k,lane,a))
+                    self.assertEqual((a.get('source'),a['index']),(peer,0))
+                    self.assertEqual(tuple(a['path'][-1]),goal)
+                    # Reload en route, then pick, wait, travel back and deliver.
+                    f.data=json.loads(json.dumps(f.data))
+                    f.migrate()
+                    line=f.data['lines'][k]
+                    a=line['cart'][0]
+                    drop,dock=(c.floor.pose(k,t)[:2] for t in ('drop','dock'))
+                    before=other.data.piles[0][2]
+                    def step():
+                        f._cart(k,n,line,a,0,lane,60.,drop,dock,True)
+                    step()
+                    expected=[(n,1-side,0,before-j) for j in range(c.value('robot'))]
+                    self.assertEqual(a['load'],expected)
+                    self.assertEqual(c.g.stock.take.call_args_list,c.g.mix.take.call_args_list)
+                    other.restock.assert_called_once_with(0,True)
+                    lane.restock.assert_not_called()
+                    self.assertGreaterEqual(a['power'],_return(c.floor._network(k),goal,drop,dock))
+                    step()
+                    step()
+                    self.assertEqual((a['mode'],tuple(a['path'][-1])),('drop',drop))
+                    step()
+                    self.assertEqual(line['hopper'],expected)
+                    self.assertFalse(a['load'])
+                    self.assertFalse(f.data['lines'][peer]['on'])
+                    self.assertFalse(f.data['lines'][peer]['hopper'])
+
+    def test_last_short_batch_waits_for_enough_power(self):
+        c=self.c
+        k,peer='12:1','12:0'
+        lane,other=c.lanes[k],c.lanes[peer]
+        for bank in (lane,other):
+            for p in bank.data.piles:
+                p[2]=0
+            bank.remain=lambda bank=bank:sum(p[2] for p in bank.data.piles)
+        other.data.piles[0][2]=3
+        other.side=0
+        other.restock=Mock()
+        c.g.stock=Obj(take=lambda n,s,i,h:h)
+        c.g.mix=Mock()
+        c.g.night=Obj(events=Obj(active=0))
+        f=c.factory
+        line=f.data['lines'][k]
+        drop,dock=(c.floor.pose(k,t)[:2] for t in ('drop','dock'))
+        c.stand(k,drop)
+        self.assertTrue(deploy(c,k))
+        line['on']=True
+        a=line['cart'][0]
+        self.assertTrue(remaining(c,k,lane))
+        a['power']=_length(drop,c.floor.path(k,drop,dock))+1.
+        self.assertTrue(source(f,k,lane,a))
+        self.assertEqual((a['mode'],tuple(a['path'][-1])),('charge',dock))
+        def step():
+            f._cart(k,12,line,a,0,lane,60.,drop,dock,True)
+        step()
+        self.assertEqual(a['mode'],'pick')
+        self.assertEqual(a['power'],battery(12))
+        step()
+        self.assertFalse(remaining(c,k,lane))
+        self.assertEqual(a['load'],[3,2,1])
+        step()
+        step()
+        self.assertEqual(a['mode'],'drop')
+        step()
+        self.assertEqual(line['hopper'],[3,2,1])
+        self.assertFalse(a['load'])
+
+    def test_room_reservations_and_old_cart_without_source(self):
+        c=self.c
+        f=c.factory
+        for k in ('7:0','7:1'):
+            for p in c.lanes[k].data.piles:
+                p[2]=0
+            c.lanes[k].data.piles[0][2]=1
+            f.data['lines'][k]['on']=True
+        k,peer='7:0','7:1'
+        goal=c.floor.sources(peer)[0][0]
+        a=dict(xy=goal,mode='idle',path=[],power=battery(7),load=[])
+        old=dict(a,mode='pick',index=0)
+        f.data['lines'][k]['cart']=[a]
+        f.data['lines'][peer]['cart']=[old]
+        self.assertTrue(source(f,k,c.lanes[k],a))
+        self.assertEqual(tuple(a['path'][-1]),c.floor.sources(k)[0][0])
+        old['mode']='idle'
+        c.lanes[k].data.piles[0][2]=0
+        self.assertTrue(source(f,k,c.lanes[k],a))
+        self.assertEqual(tuple(a['path'][-1]),goal)
+        self.assertFalse(source(f,peer,c.lanes[peer],old))
 
     def test_mail_rigs_reuse_slots_without_leaking_across_rooms(self):
         c=self.c

@@ -100,7 +100,7 @@ def check(g):
     c.levels['bag']=6
     c.apply()
     g.place((680,143,-16,85))
-    c.factory.data['carry']['warm']=[0]*30
+    c.factory.data['carry']['warm']=[0]*40
     yield from shot('Carried')
     c.factory.data['carry']['warm']=[]
     g.bag[0]=29

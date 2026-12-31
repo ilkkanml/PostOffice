@@ -1,9 +1,9 @@
 # PROTOTYPE - NOT FOR PRODUCTION
-# Question: Can only mail from the required room advance its key?
+# Question: Does a free key depend only on the previous room’s collection?
 """Door and notebook invariants, independent of input and rendering."""
 from types import SimpleNamespace
 from unittest import TestCase
-from unittest.mock import patch
+from StampStock import ORDINARY, FIRST_WONDER
 from CampaignStore import ITEMS
 import Progression as P
 
@@ -12,28 +12,61 @@ class ProgressionCheck(TestCase):
     def setUp(self):
         self.levels={key:item[3] for key,item in ITEMS.items()}
         self.c=SimpleNamespace(unlocked=1,money=0,level=self.levels.get,buy_key=lambda:None,
-            g=SimpleNamespace(active=0),pipes=SimpleNamespace(paid=lambda n:False))
+            g=SimpleNamespace(active=0),album=set(),trade=SimpleNamespace(data={}),
+            pipes=SimpleNamespace(paid=lambda n:False))
 
-    def test_key_thresholds_and_funds(self):
-        for room,target in enumerate([100,150,250,1050,1350,1650,2400,2000,3250,4250,4750,12000,14500],1):
+    def test_only_previous_collection_can_supply_free_key(self):
+        c=self.c
+        first=ORDINARY
+        for room in range(1,14):
             with self.subTest(room=room):
-                c=self.c
                 c.unlocked=room
                 c.money=10**9
-                with patch('Progression.processed',return_value=target-1) as count:
-                    self.assertEqual(P.target(room),target)
-                    self.assertFalse(P.can_buy_key(c))
-                    self.assertIsNone(P.key_rows(c)[1][0][1])
-                    count.assert_called_with(c,room)
-                    count.return_value=target
-                    c.money=0
-                    self.assertTrue(P.can_buy_key(c))
-                    self.assertEqual(P.key_rows(c)[1][0][1],c.buy_key)
-                    self.assertIn('Ücretsiz',P.key_label(c))
-                    self.assertNotIn(' P',P.key_rows(c)[1][0][0])
-        self.c.unlocked=14
-        self.assertFalse(P.can_buy_key(self.c))
-        self.assertIsNone(P.key_rows(self.c)[1][0][1])
+                size=25 if room<=3 else 30
+                stamps=set(range(first,first+size))
+                self.assertEqual(set(P.room_stamps(room)),stamps)
+                c.album=set(range(FIRST_WONDER+7))-stamps
+                self.assertFalse(P.can_buy_key(c))
+                self.assertIsNone(P.key_rows(c)[1][0][1])
+                c.album=stamps
+                c.money=0
+                self.assertTrue(P.can_buy_key(c))
+                self.assertEqual(P.key_rows(c)[1][0][1],c.buy_key)
+                self.assertIn('Ücretsiz',P.key_label(c))
+                self.assertNotIn(' P',P.key_rows(c)[1][0][0])
+                first+=size
+        c.unlocked=14
+        self.assertFalse(P.can_buy_key(c))
+        self.assertIsNone(P.key_rows(c)[1][0][1])
+
+    def test_alarm_drawer_and_held_print_are_not_on_display(self):
+        c=self.c
+        c.album=set(range(9,29))
+        c.trade.data.update(lostProvince=[4,4,5,29,FIRST_WONDER],
+                            prints=dict(held=[6],drawers={'1:0':[7]},alarms={'desk':[[8,'case']]}))
+        self.assertFalse(P.can_buy_key(c))
+        c.trade.data['prints']={}
+        c.trade.data['lostProvince']=list(range(4,9))
+        self.assertTrue(P.can_buy_key(c))
+        self.assertEqual(c.album,set(range(9,29)))
+        c.album.clear()
+        self.assertFalse(P.can_buy_key(c))
+        c.trade.data['lostProvince']=list(range(4,29))
+        self.assertTrue(P.can_buy_key(c))
+        self.assertFalse(c.album)
+
+    def test_final_slot_and_loss_are_separate(self):
+        c=self.c
+        c.album=set(range(4,28))
+        c.trade.data['lostProvince']=[4,29,FIRST_WONDER]
+        self.assertEqual(P.collection(c,1),(24,0,25))
+        self.assertFalse(P.can_buy_key(c))
+        self.assertIn('24/25',P.key_label(c))
+        c.trade.data['lostProvince'].extend([28,28])
+        self.assertEqual(P.collection(c,1),(24,1,25))
+        self.assertTrue(P.can_buy_key(c))
+        self.assertIn('Kayıp 1',P.key_rows(c)[1][3][0])
+        self.assertNotIn(28,c.album)
 
     def test_advice_is_not_a_prerequisite(self):
         from EconomyPlan import ROUTE,STAGES,advice

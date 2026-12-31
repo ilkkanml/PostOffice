@@ -164,7 +164,7 @@ class Game:
         self.press_audio=None
         self.sfx={name:u.load_asset('/Game/Postal/Sounds/'+name)
                   for name in ('PaperLift','PaperTear','CounterBell','PaperMill',
-                               'PressDown','PressHeat','PressUp','TillLatch')}
+                             'PressDown','PressHeat','PressUp','TillLatch','ShiftWrapper')}
         self.last={}
         self.place(L.START_POSE)
         self.hand_visible(False)
@@ -287,6 +287,9 @@ class Game:
 
     def carry_pose(self):
         if self.campaign:
+            if self.order and self.order[0] is not None and self.campaign.value('tray')>0:
+                import MailTray
+                return MailTray.carry(self,len(self.campaign.hands.extra))
             from CharacterMotion import offset
             pose=offset(self.campaign.gait,(46,9,-11))
         else:
@@ -341,7 +344,9 @@ class Game:
 
     def find(self):
         if self.intro and self.near(P.STACK,P.REACH*self.reach):
-            return (None,self.intro-1)
+            from FollowGuide import facing
+            if not self.campaign or facing(self,P.STACK,.80):
+                return (None,self.intro-1)
         if self.lobby and not self.active:
             return self.lobby.find(self.eye,self.look)
         candidates=[]
@@ -353,7 +358,7 @@ class Game:
                 dist=math.dist(pos,self.eye)
                 if dist<165*self.reach:
                     dot=sum((pos[j]-self.eye[j])*self.look[j]/dist for j in range(3))
-                    if dot>.42 or dist<106:
+                    if dot>.42 or (not self.campaign and dist<106):
                         candidates.append((dist*(1.5-dot),lane,i))
         if candidates:
             _,lane,i=min(candidates,key=lambda t:t[0])
@@ -666,7 +671,9 @@ class Game:
             self.quiet.draw(self,'')
             self.focus_pickup.draw('')
             return
-        if self.night and not (self.campaign and self.campaign.page):
+        if self.night and self.campaign and self.campaign.page:
+            self.night.menu_step(dt)
+        elif self.night:
             self.night.step(dt,held-self.was)
             if not self.order and not self.sale.busy and (hint.startswith('B   ') or (self.campaign and hint.startswith('Tab   '))):
                 hint=self.night.caption() or hint

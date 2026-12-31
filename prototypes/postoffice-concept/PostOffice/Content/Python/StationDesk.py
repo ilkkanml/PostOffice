@@ -8,6 +8,7 @@ import PlantAccess
 import PortActions
 import PortFocus
 from MachineStation import DESK
+from CounterTrade import inspection
 from FloorPlan import UNITS
 
 
@@ -51,7 +52,7 @@ class Stations:
             t._transfer(c,place=origin)
         elif not t._online(c,origin):
             c.message('Elektrik yok')
-        elif t.data['waiting'] and origin==t.data.get('counter','desk'):
+        elif inspection(t.data,origin)['waiting']:
             t._sort_one(c,origin)
         elif not t.data['started'] and sum(t._pool(origin)):
             t._sort_one(c,origin)
@@ -65,7 +66,7 @@ class Stations:
         t,d=c.trade,c.trade.data
         self.place,self.unit='desk',part
         pool=t._pool('desk')
-        ready=d['waiting'] and d.get('counter','desk')=='desk'
+        ready=inspection(d,'desk')['waiting']
         raw=sum(c.g.bag.values())+sum(len(b['raw']) for b in t._carrying())
         checked=sum(sum(b['plain'])+sum(b.get('released',())) for b in t._carrying())
         if part=='sorter' and ready:
@@ -74,7 +75,7 @@ class Stations:
             caption,fn='Kontrollü pulları çekmeceye al',lambda:t.unload_checked(c,'desk')
         elif part=='sorter' and sum(pool) and not checked:
             caption,fn='Tasnif çekmecesi',lambda:self.sort('desk')
-        elif part=='checker' and raw and not d['hand'] and not d['queue'] and not d['waiting']:
+        elif part=='checker' and raw and not d['hand'] and not t.checking('desk'):
             caption,fn='Pulları kontrol et',lambda:t._inspect_bag(c,'desk')
         elif not d['hand'] and not d.get('parked',{}).get('desk') and d['out'].get('desk'):
             caption,fn='Çıkıştan al',lambda:t._collect(c,'desk')

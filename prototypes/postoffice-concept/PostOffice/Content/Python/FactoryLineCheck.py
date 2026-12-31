@@ -84,6 +84,20 @@ class Flow(TestCase):
         self.assertTrue(self.f.give('desk'))
         self.assertFalse(self.f.line_busy(K))
 
+    def test_four_bundles_in_and_out_of_a_machine(self):
+        self.rates.update(hand=10,tray=4)
+        self.b.update(warm=[0]*39+[FIRST_WONDER,3],paper=42)
+        self.assertTrue(self.f.take(K,'warm'))
+        self.assertEqual(self.f.carry(),('warm',40))
+        self.assertEqual(self.b['warm'],[3])
+        self.assertTrue(self.f.give(K))
+        self.assertEqual(self.b['ready'],[0]*39+[FIRST_WONDER])
+        self.assertTrue(self.f.take(K,'paper'))
+        self.assertEqual(self.f.carry(),('paper',40))
+        self.assertEqual(self.b['paper'],2)
+        self.assertTrue(self.f.give(K))
+        self.assertEqual(self.b['waste'],40)
+
     def test_floor_reservation(self):
         self.b['hopper']=[1]*30
         self.advance(40)

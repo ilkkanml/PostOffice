@@ -153,7 +153,8 @@ class FloorControls(TestCase):
         self.c.unplaced={}
         frame=self.c.floor._frames[self.k]
         eye=self.c.g.eye=frame.world(275,416,167.5)
-        target=frame.world(570,300,0)
+        # Moving across the mill belt would strand the robot in a narrow gap.
+        target=frame.world(300,380,0)
         self.c.g.look=tuple((b-a)/dist(eye,target) for a,b in zip(eye,target))
         self.m.start(self.k,'heater')
         self.press('E')

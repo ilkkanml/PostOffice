@@ -1,5 +1,4 @@
 {
-  "percent": [1, 1, 1, 3, 3, 3, 3, 5, 5, 5, 5, 10, 10],
   "labels": {
     "recommended": "Önerilen",
     "room": "Oda {room:02d}",

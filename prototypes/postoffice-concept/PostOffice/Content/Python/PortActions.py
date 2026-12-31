@@ -2,6 +2,7 @@
 # Question: Does aiming at an inlet always deposit, and aiming at an outlet only collect?
 """One physical action per input edge. The factory and trade queues own every item."""
 from CampaignFactory import HOPPER
+from CounterTrade import inspection
 from PlantAccess import level
 
 TAKE='E   /   '
@@ -63,12 +64,11 @@ def _input(c,p,pressed):
     held=t._carrying()
     bag=sum(c.g.bag.values())
     if p.unit=='checker':
-        if d['waiting'] or d['queue']:
-            if d.get('counter','desk')!=k:
-                return 'Önce diğer cihazdaki kontrolü tamamla'
-            if d['waiting']:
-                return 'Tasnif çekmecesinde pul bekliyor'
-            return f"Kontrol sürüyor  ·  {len(d['queue'])} pul"
+        work=inspection(d,k)
+        if work['waiting']:
+            return 'Tasnif çekmecesinde pul bekliyor'
+        if work['queue']:
+            return f"Kontrol sürüyor  ·  {len(work['queue'])} pul"
         count=bag or (len(held[0]['raw']) if held else 0)
         if not count:
             return 'Kontrol girişi  /  Kontrolsüz pul getir'
@@ -123,7 +123,7 @@ def _output(c,p,pressed):
             return TAKE+f'{verb}  ·  {n} pul'
     if p.unit in ('sorter','checker'):
         tier=level(c,k,'sorter')
-        waiting=d.get('counter')==k and d['waiting']
+        waiting=inspection(d,k)['waiting']
         count=sum(d['store'].get(k,()))
         if p.unit=='sorter' or 0<=tier<3:
             if pressed:

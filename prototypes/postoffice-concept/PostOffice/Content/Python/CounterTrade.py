@@ -25,6 +25,17 @@ def _empty():
     return [0]*ORDINARY
 
 
+def inspection(data,place):
+    """Read a local manual feed without creating a save entry on hover.
+
+    The original save slot stays attached to its current checker. Concurrent
+    checkers own separate queues and progress, including on a legacy save.
+    """
+    if place==data.get('counter','desk'):
+        return data
+    return data.get('inspections',{}).get(place,dict(queue=(),waiting=()))
+
+
 def _move(target,amount,sign=1):
     for i,n in enumerate(amount):
         target[i]+=n*sign
@@ -60,7 +71,7 @@ class Trade:
     """One shift. All saved dictionary keys are strings."""
     def __init__(self):
         self.data=dict(store={},out={},transit={},hand=[],raw=[],province=[],waiting=[],queue=[],
-                       carried=0.,serial=0,sold=0,fraction=0,
+                       carried=0.,serial=0,sold=0,fraction=0,lostProvince=[],
                        jobs=[],offers=[],seq=0,delay=0.,urgent=0.,done=0,started=False)
         self._receipt=None
         self._select={}
@@ -92,6 +103,7 @@ class Trade:
         """Commit only accounting. ShiftTill credits the full payment."""
         before=self.data['sold']
         self._sale(sum(0<=s<FIRST_WONDER for s in stamps),_empty(),True,c)
+        Prints.record_sale(c,stamps)
         self._award(c,before)
 
     def _carrying(self):
@@ -127,7 +139,12 @@ class Trade:
 
     def settle(self,c,ticket):
         """At the till, verify every location again before moving anything."""
-        if not c.at_till() or not ticket or not ticket['n'] or self.receipt(c)!=ticket:
+        if not c.at_till() or not ticket or not ticket['n']:
+            return 0
+        # A courier can change hundredths during the quote animation. Revalidate
+        # all stock, rates and whole P, then let _pay use the latest remainder.
+        current=self.receipt(c)
+        if current!={**ticket,'carry':current['carry']}:
             return 0
         d=self.data
         if d['hand']:
@@ -155,6 +172,7 @@ class Trade:
         if n:
             c.g.stock.unchecked.difference_update(s for s in raw if s>=ORDINARY)
             c.credit(self._sale(n,plain,True,c))
+            Prints.record_sale(c,raw)
             self._award(c,before)
 
     def _next(self):
@@ -262,6 +280,17 @@ class Trade:
         """Count everything still on this lane, including partially filled cases."""
         return sum(b['n'] for b in self.data['out'].get(origin,[]))
 
+    def delivery_open(self,origin):
+        """A hand-delivered case still belongs to its line, even on a rack."""
+        d=self.data
+        if origin in d.get('parked',{}):
+            return True
+        for slip in [*d['hand'],*d.get('parked',{}).values()]:
+            case=d['transit'].get(str(slip['id']))
+            if case and case.get('origin')==origin:
+                return True
+        return False
+
     def origins(self):
         """Return pickup stops for a sales robot. Loose mail requires a free bag."""
         return [key for key,q in self.data['out'].items()
@@ -279,6 +308,7 @@ class Trade:
         batch=[]
         while q and len(batch)<slots and q[0]['sealed'] and not q[0]['bag']:
             box=q.pop(0)
+            box['origin']=origin
             self.data['transit'][str(box['id'])]=box
             batch.append(box)
         return batch
@@ -346,8 +376,10 @@ class Trade:
         d['offers'].append(dict(id=serial,client=client,need=need,reserved=_empty(),ready=_empty(),
                                 source=source,window=CONFIG['urgentWindow'] if urgent else None,
                                 left=None))
-        d['delay']=rng.randint(*CONFIG['offerMinutes'][tier])*60
-        if urgent or not d['urgent']:
+        # The first manual sort seeds both clocks. Later offers reset only their own.
+        if not urgent:
+            d['delay']=rng.randint(*CONFIG['offerMinutes'][tier])*60
+        if urgent or serial==1:
             d['urgent']=rng.randint(*CONFIG['urgentMinutes'])*60
         self._announce(c,urgent)
         return True
@@ -466,10 +498,15 @@ class Trade:
         tier=c.level('sorter')
         if tier<0 or len(d['offers'])>=CONFIG['maxWaiting'][tier] or len(d['jobs'])>=CONFIG['maxActive'][tier]:
             return
-        d['delay']-=dt
+        # Zero is a due normal offer, retained across a full list and save/load.
+        d['delay']=max(0.,d['delay']-dt)
         if d['done']>=CONFIG['urgentAfter'] and not any(j['window'] is not None for j in d['jobs']+d['offers']):
             d['urgent']-=dt
             if d['urgent']<=0:
+                # Reserve the last slot for express. With two slots, announce
+                # express last so its time-sensitive notice stays visible.
+                if d['delay']==0 and len(d['offers'])+2<=CONFIG['maxWaiting'][tier]:
+                    self._offer(c)
                 if self._offer(c,True):
                     return
                 d['urgent']=60
@@ -494,10 +531,33 @@ class Trade:
     def _online(self,c,place):
         return place in ('desk','till') or c.factory.powered(int(place.split(':')[0]))
 
+    def inspections(self):
+        """Yield manual work once per device, including the original save slot."""
+        d=self.data
+        yield d.get('counter','desk'),d
+        yield from d.get('inspections',{}).items()
+
+    def checking(self,place):
+        """A pending inspection or unsorted stamp belongs to this machine."""
+        work=inspection(self.data,place)
+        return bool(work['queue'] or work['waiting'])
+
+    def _enqueue(self,place,letters):
+        # Only an empty original slot can be reassigned to a different device.
+        d=self.data
+        if place==d.get('counter','desk') or (
+                not d['queue'] and not d['waiting'] and place not in d.get('inspections',{})):
+            d['counter']=place
+            work=d
+        else:
+            work=d.setdefault('inspections',{}).setdefault(place,dict(queue=[],waiting=[]))
+        work['carried']=0.
+        work['queue'].extend(letters)
+
     def _inspect_bag(self,c,place=None):
         d=self.data
         place=place or self._station(c)
-        if not place or place=='till' or level(c,place,'checker')<0 or d['queue'] or d['waiting']:
+        if not place or place=='till' or level(c,place,'checker')<0 or self.checking(place):
             return
         if Prints.busy(c,place):
             return
@@ -517,16 +577,14 @@ class Trade:
             if letters:
                 del box['raw'][:len(letters)]
                 self._unpack(box,len(letters))
-                d['counter']=place
-                d['queue'].extend(letters)
+                self._enqueue(place,letters)
                 return
         if not letters:
             c.message('Çanta boş')
             return
-        d['counter']=place
         c.g.bag.subtract(letters)
         c.g.bag+=Counter()
-        d['queue'].extend(letters)
+        self._enqueue(place,letters)
 
     def rack(self,c,place):
         """A local holding slot for a part-inspected cassette. Never issue a second slip."""
@@ -573,8 +631,8 @@ class Trade:
             return
         tray=self._pool(place)
         room=CONFIG['buffer'][tier]-sum(tray)
-        if self.data.get('counter')==place:
-            room-=len(self.data['queue'])+len(self.data['waiting'])
+        work=inspection(self.data,place)
+        room-=len(work['queue'])+len(work['waiting'])
         box=self._carrying()[0]
         count=0
         for items in (box['plain'],box.get('released',())):
@@ -592,8 +650,9 @@ class Trade:
         if not place or level(c,place,'sorter')<0 or not self._online(c,place):
             return
         tray=self._pool(place)
-        if d['waiting'] and place==d.get('counter','desk'):
-            tray[d['waiting'].pop(0)]+=1
+        waiting=inspection(d,place)['waiting']
+        if waiting:
+            tray[waiting.pop(0)]+=1
         elif not d['started'] and sum(tray):
             # A previously verified delivery can also be sorted by hand at
             # the till. Select one real stamp, keeping its ownership in place.
@@ -605,14 +664,19 @@ class Trade:
         self._start(c)
 
     def tick(self,c,dt):
-        """Use active gameplay time. Only the caller knows when the story freezes input."""
-        if dt<=0 or getattr(c,'day_paused',False):
+        """Freeze shared deadlines during story outages. Check local power separately."""
+        if dt<=0:
             return
         d=self.data
-        if d['started']:
+        if d['started'] and not getattr(c,'day_paused',False):
             self._clock(c,dt)
         Prints.retry(c)
-        place=d.get('counter','desk')
+        for place,work in self.inspections():
+            if work['queue'] or work['waiting']:
+                self._check_local(c,place,work,dt)
+
+    def _check_local(self,c,place,d,dt):
+        # game-brief: only the origin of a print alarm waits for acknowledgement.
         if Prints.busy(c,place):
             return
         tier=level(c,place,'sorter')
@@ -624,7 +688,7 @@ class Trade:
             for motif in d['waiting']:
                 tray[motif]+=1
             d['waiting'].clear()
-        auto=tier>=1 and d['started']
+        auto=tier>=1 and self.data['started']
         if d['queue'] or (d['waiting'] and auto):
             if not self._online(c,place):
                 return
@@ -642,7 +706,7 @@ class Trade:
                         if Prints.busy(c,place):
                             d['carried']=0.
                             return
-                    elif tier==0 or (tier>0 and not d['started'] and not d['waiting']):
+                    elif tier==0 or (tier>0 and not self.data['started'] and not d['waiting']):
                         d['waiting'].append(stamp)
                     else:
                         self._pool(place)[stamp]+=1
@@ -650,7 +714,7 @@ class Trade:
                     self._pool(place)[d['waiting'].pop(0)]+=1
                 if not d['queue'] and not (d['waiting'] and auto):
                     d['carried']=0.
-                    c.message('Teleks için ilk pulu elle ayır' if d['waiting'] and not d['started']
+                    c.message('Teleks için ilk pulu elle ayır' if d['waiting'] and not self.data['started']
                               else 'Kontrol tamamlandı')
                     break
 
@@ -704,7 +768,7 @@ class Trade:
                 return
         else:
             if local:
-                box=dict(id=self._next(),cap=limit,bag=False,sealed=True,
+                box=dict(id=self._next(),cap=limit,bag=False,sealed=True,origin=place,
                          raw=[],plain=_empty(),sets={},n=0)
             else:
                 box=self._pack(place,limit,bag)

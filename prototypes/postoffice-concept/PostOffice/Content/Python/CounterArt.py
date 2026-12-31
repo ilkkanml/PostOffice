@@ -4,7 +4,8 @@
 import unreal as u
 import HopperArt
 import ShiftPress as Press
-from CounterTrade import CONFIG as TRADE
+from CounterTrade import CONFIG as TRADE, inspection
+import MailTray as Tray
 from StampStock import ORDINARY
 from ShiftLayout import ROOMS
 from ShiftPlay import point
@@ -44,7 +45,7 @@ class CounterArt:
         if self.cache.get(i)!=style:
             mesh=actor.static_mesh_component
             if model:
-                asset=HopperArt.mesh(model)
+                asset=Tray.mesh(model) if model=='Cradle' or model.startswith('Mail') else HopperArt.mesh(model)
                 mesh.set_static_mesh(asset)
                 mesh.set_material(0,asset.get_material(0))
                 actor.set_actor_scale3d(u.Vector(*size))
@@ -207,9 +208,9 @@ class CounterArt:
         scanner=visible and c.level('checker')>=0
         sorter=visible and c.level('sorter')>=0
         d=c.trade.data
-        local=d.get('counter','desk')=='desk'
-        checking=len(d['queue']) if scanner and local else 0
-        waiting=len(d['waiting']) if scanner and local else 0
+        work=inspection(d,'desk')
+        checking=len(work['queue']) if scanner else 0
+        waiting=len(work['waiting']) if scanner else 0
         limit=TRADE['buffer'][max(0,c.level('sorter'))]
         stock=any(d['store'].get('desk',()))
         if not self._begin(500,539,(scanner,sorter,checking,waiting,stock,limit)):
@@ -311,24 +312,25 @@ class CounterArt:
         stamp=c.factory.data['carry']['warm'][0] if visible and kind=='warm' else None
         tray=c.value('tray')>0
         from CharacterMotion import offset
-        anchor=offset(getattr(c,'gait',None),(51.,23.,-18.))
+        anchor=offset(getattr(c,'gait',None),Tray.ANCHOR if tray else (51.,23.,-18.))
         key=(g.eye,g.pitch,g.yaw,count,tray,stamp,anchor) if visible else ()
-        if not self._begin(575,600,key):
+        if not self._begin(575,582,key):
             return
         if visible:
             center=point(g.eye,g.pitch,g.yaw,*anchor)
-            pitch=g.pitch+34.
+            pitch=g.pitch+(Tray.PITCH if tray else 34.)
             def part(x,y,z,size,skin,print_id=None):
                 self._part(point(center,pitch,g.yaw,x,y,z),size,skin,g.yaw,pitch,stamp=print_id)
             if tray:
-                part(0,0,-.44,(19,33,.6),'teal')
-                for sign in (-1,1):
-                    part(0,sign*16.3,.45,(19,.45,2.25),'brass')
-                part(-9.28,0,.2,(.45,32.5,1.8),'teal')
-            h=(count-1)*.21
-            if h:
-                p=point(center,pitch,g.yaw,0,0,-.1+h*.5)
-                self._part(p,(17.5/13.,30.3/21.,h),None,g.yaw,pitch,model='Spent')
+                self._part(center,(1.,1.,1.),None,g.yaw,pitch,model='Cradle')
+                for _,name,delta in Tray.packets(count-1):
+                    self._part(point(center,pitch,g.yaw,*delta),(1.,1.,1.),None,g.yaw,pitch,model=name)
+                h=Tray.top(count-1)
+            else:
+                h=(count-1)*.21
+                if h:
+                    p=point(center,pitch,g.yaw,0,0,-.1+h*.5)
+                    self._part(p,(17.5/13.,30.3/21.,h),None,g.yaw,pitch,model='Spent')
             self.assets['letter']=g.hand_prints[0]
             part(0,0,h,(18,31,.2),'letter')
             if stamp is not None:

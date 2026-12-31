@@ -197,6 +197,45 @@ class CounterTests(unittest.TestCase):
             self.assertEqual(g.till.money,88)
             self.assertEqual([digits[i] for i in [0,1,2,3]],list('0000'))
 
+    def test_automatic_sale_may_change_rounding_but_not_the_quoted_amount(self):
+        self.here='till'
+        for fraction,expected in [(0,1),(80,0)]:
+            with self.subTest(fraction=fraction):
+                self.g.bag=Counter([0])
+                self.t.data['fraction']=fraction
+                ticket=self.t.receipt(self)
+                self.assertTrue(self.t.feed(self,[1,2],'1:0',False,False))
+                self.t.flush('1:0')
+                self.t.deliver(self,self.t.pickup('1:0',1),True)
+                if expected:
+                    self.assertEqual(self.t.settle(self,ticket),1)
+                    self.assertEqual(self.t.data['fraction'],10)
+                    self.assertFalse(self.g.bag)
+                else:
+                    # The next automatic sale pushes the two-stamp quote over a whole P.
+                    self.g.bag.update([0])
+                    self.t.data['fraction']=80
+                    ticket=self.t.receipt(self)
+                    self.t.data['fraction']=90
+                    self.assertEqual(self.t.settle(self,ticket),0)
+                    self.assertEqual(self.g.bag,Counter([0,0]))
+
+    def test_last_hand_case_locks_its_source_until_delivered(self):
+        self.g.active=1
+        k='1:0'
+        self.assertTrue(self.t.feed(self,[1,2],k,False,False))
+        self.t._collect(self,k)
+        self.assertTrue(self.t.data['hand'])
+        self.assertEqual(self.t.pending(k),0)
+        self.assertTrue(self.t.delivery_open(k))
+        self.assertFalse(self.t.delivery_open('1:1'))
+        self.t.rack(self,'desk')
+        self.t.data=json.loads(json.dumps(self.t.data))
+        self.assertTrue(self.t.delivery_open(k))
+        self.t.rack(self,'desk')
+        self.t.deliver(self,self.t.data['hand'],False)
+        self.assertFalse(self.t.delivery_open(k))
+
     def test_manual_payment_preserves_orders_and_rejects_stale_ticket(self):
         from ShiftTill import Till
         self.g.till=Till(self.g.bag,self.g.stock)
@@ -308,6 +347,75 @@ class CounterTests(unittest.TestCase):
         snap=json.dumps(self.t.data)
         self.t.tick(self,3600)
         self.assertEqual(json.dumps(self.t.data),snap)
+
+    def _prime_offers(self,normal,urgent):
+        self.t._start(self)
+        d=self.t.data
+        d['store']['till']=[2,1,1,2]
+        d.update(done=CONFIG['urgentAfter'],delay=normal,urgent=urgent)
+        return d
+
+    def test_express_leaves_one_second_on_normal_clock(self):
+        d=self._prime_offers(2.,1.)
+        self.day_paused=True
+        self.t.tick(self,60.)
+        self.assertEqual((d['delay'],d['urgent']),(2.,1.))
+        self.day_paused=False
+        self.t.tick(self,1.)
+        self.assertEqual(d['offers'][-1]['window'],CONFIG['urgentWindow'])
+        self.assertEqual(d['delay'],1.)
+        next_express=d['urgent']
+        self.t.tick(self,1.)
+        self.assertEqual(len(d['offers']),3)
+        self.assertIsNone(d['offers'][-1]['window'])
+        self.assertEqual(d['urgent'],next_express)
+
+    def test_simultaneous_offers_with_space_publish_both(self):
+        d=self._prime_offers(1.,1.)
+        self.t.tick(self,1.)
+        self.assertEqual(len(d['offers']),3)
+        self.assertCountEqual([o['window'] for o in d['offers'][1:]],[None,CONFIG['urgentWindow']])
+        self.assertGreater(d['delay'],0)
+        self.assertGreater(d['urgent'],0)
+
+    def test_last_slot_prioritizes_express_and_preserves_due_normal_on_load(self):
+        self.levels['sorter']=0
+        d=self._prime_offers(1.,1.)
+        self.t.tick(self,1.)
+        self.assertEqual(len(d['offers']),CONFIG['maxWaiting'][0])
+        self.assertEqual(d['offers'][-1]['window'],CONFIG['urgentWindow'])
+        self.assertEqual(d['delay'],0.)
+        saved=json.dumps(d)
+        self.t=self.trade=Trade()
+        self.t.data=d=json.loads(saved)
+        self.t.tick(self,1.)
+        self.assertEqual(len(d['offers']),CONFIG['maxWaiting'][0])
+        self.assertEqual(d['offers'][-1]['window'],CONFIG['urgentWindow']-1)
+        self.t._decline(d['offers'][0])
+        self.t.tick(self,.1)
+        self.assertEqual([o['id'] for o in d['offers']],[2,3])
+        self.assertIsNone(d['offers'][-1]['window'])
+        self.assertGreater(d['delay'],0)
+
+    def test_normal_offer_keeps_express_clock_across_full_list_and_load(self):
+        self.levels['sorter']=0
+        d=self._prime_offers(1.,2.)
+        self.t.tick(self,1.)
+        self.assertEqual(d['urgent'],1.)
+        self.t.data=d=json.loads(json.dumps(d))
+        self.t.tick(self,30.)
+        self.assertEqual(d['urgent'],1.)
+        self.t._decline(d['offers'][0])
+        self.t.tick(self,1.)
+        self.assertEqual(d['offers'][-1]['window'],CONFIG['urgentWindow'])
+
+    def test_no_express_stock_does_not_block_due_normal(self):
+        d=self._prime_offers(1.,1.)
+        d['store'].clear()
+        self.t.tick(self,1.)
+        self.assertEqual(len(d['offers']),2)
+        self.assertIsNone(d['offers'][-1]['window'])
+        self.assertGreater(d['urgent'],0)
 
     def test_no_case_inventory_limit(self):
         self.levels['case']=-1

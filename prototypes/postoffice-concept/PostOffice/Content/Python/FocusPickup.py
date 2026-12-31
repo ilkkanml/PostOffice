@@ -6,6 +6,7 @@ import math
 import ShiftPress as Press
 import PostalCassette as Cassette
 from MachineStation import DESK,HEIGHT
+from MailTray import DESK_TOP
 
 
 def _sheet(actor,width,depth,*details):
@@ -86,7 +87,7 @@ def _target(g,hint):
         return None
     elif hint.startswith('E  /  Bekleyen tepsi'):
         if c.hands.desk:
-            return _sheet(c.pool('extra',len(c.hands.desk)-1),22.,11.2,c.pool('extra',33))
+            return _sheet(c.pool('extra',DESK_TOP),22.,11.2,c.pool('extra',33))
         return None
     elif not hint.startswith('E   /   Ustteki zarfi al'):
         return _station(c,hint) if c.book else None

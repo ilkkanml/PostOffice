@@ -6,7 +6,7 @@ from types import SimpleNamespace as NS
 import json
 import math
 from collections import Counter
-from CampaignStore import ITEMS
+from CampaignStore import ITEMS, letter_capacity
 from EconomyPlan import ROUTE,STAGES
 from Pneumatic import Network
 import Progression
@@ -151,12 +151,17 @@ class Trial:
         self.print_trip_seconds+=self.time-start
 
     def _funds(self,amount):
+        paid=self.money
+        idle=0
         while self.money<amount:
-            if self.time>10*3600:
-                raise RuntimeError((self.unlocked,self.seller.data,[b['reason'] for k,n,b in self.active]))
+            if paid!=self.money:
+                paid,idle=self.money,0
+            idle+=1
+            if idle>1800:
+                raise RuntimeError(('no payments',self.unlocked,[(k,b['reason']) for k,n,b in self.active]))
             if not self.active:
                 # One transaction per bag. Five desk letters are handled individually.
-                size=1 if self.manual<5 else min(self.value('hand'),self.value('bag'))
+                size=1 if self.manual<5 else min(letter_capacity(self.value('hand'),self.value('tray')),self.value('bag'))
                 if self.manual>=5:
                     # Hand work consumes the same supply as robot work, even after a stop.
                     lane=self.lanes['0:0']
@@ -292,7 +297,8 @@ class Trial:
         removed=self.initial-sum(l.remain() for l in self.lanes.values())
         assert removed==max(0,self.manual-5)+self.g.stamps+inside+held
         t=self.trade.data
-        stored=sum(map(sum,t['store'].values()))+len(t['raw'])+len(t['waiting'])
+        stored=sum(map(sum,t['store'].values()))+len(t['raw'])
+        stored+=sum(len(q['queue'])+len(q['waiting']) for _,q in self.trade.inspections())
         reserved=sum(sum(job['ready']) for job in t['jobs'])
         boxes=[box for q in t['out'].values() for box in q]+list(t['transit'].values())
         assert len({b['id'] for b in boxes})==len(boxes)
@@ -382,13 +388,43 @@ class Trial:
         if ticket['n'] and not t.settle(self,ticket):
             raise RuntimeError('manual delivery not paid')
 
+    def _hang(self,n):
+        """After the last pickup, estimate a return walk along the gallery walls."""
+        import ProvinceGallery as Frames
+        provinces=sorted({Frames.province(s) for s in PrintLedger.held(self)
+                          if s in Progression.room_stamps(n)})
+        if not provinces:
+            return
+        start=self.time
+        self._walk(0)
+        # Group frames on each corridor into one out-and-back visit.
+        lengths={}
+        for province in provinces:
+            x,y=Frames.local(province,90)[:2]
+            row=Frames.area(province)
+            lengths[row]=max(lengths.get(row,0),abs(x-TILL[0])+abs(y-TILL[1]))
+        self.advance((2*sum(lengths.values())/speed(False,self.value('walk'))+len(provinces))*self.pace)
+        for province in provinces:
+            assert PrintLedger.place(self,province)
+        self.print_trip_seconds+=self.time-start
+
     def _door(self,n):
-        """Wait for actual collected marks from this room. Check both banks if needed."""
+        """Handle both banks. Detect stalled lines without limiting shift duration."""
         assert self.unlocked==n
+        goal=set(Progression.room_stamps(n))
+        last,idle=None,0
         while not Progression.can_buy_key(self):
-            if self.time>10*3600:
-                raise RuntimeError(('door',n,self.time,self.money))
+            remaining=goal-self.album-set(PrintLedger.held(self))-PrintLedger.lost(self)
+            if not remaining:
+                self._hang(n)
+                assert Progression.can_buy_key(self)
+                break
             key,_,line=next(row for row in self.active if row[1]==n)
+            progress=key,line['done'],len(remaining)
+            idle=idle+1 if progress==last else 0
+            last=progress
+            if idle>900:
+                raise RuntimeError(('no separations',key,line['reason'],sorted(remaining)))
             if not self.lanes[key].remain() and not self.factory.line_busy(key):
                 assert key.endswith(':0') and f'{n}:1' in self.lanes,(n,self.album)
                 self._stop((key,n,line))
@@ -477,7 +513,8 @@ class Trial:
                     sold=self.trade.data['sold'],gap=round(self.longest),turns=self.seller.data['cycle'],
                     orders=self.trade.data['done'], stages=snapshots, pipes=self.pipes.data['paid'],
                     cash=self.money,measured=measured,first_delivery=self.first_delivery,
-                    manual_prints=len(PrintLedger.held(self)),print_trip_seconds=round(self.print_trip_seconds,1),
+                    manual_prints=len(PrintLedger.held(self))+len(self.album),mounted=len(self.album),
+                    print_trip_seconds=round(self.print_trip_seconds,1),
                     local_metres=round(self.local_metres,1),inlets=self.inlets,last_ten_sold=last_ten_sold)
 
 if __name__=='__main__':

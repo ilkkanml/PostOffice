@@ -121,6 +121,7 @@ class PortChecks(TestCase):
         self.ports.sort.assert_not_called()
 
     def test_manual_chain_and_source_return(self):
+        self.levels['tray']=-1  # Fresh clerk carrying one letter without a tray.
         self.b['warm']=[0,1]
         self.press('heater','output','warm')
         self.assertEqual(self.factory.carry(),('warm',1))
@@ -138,6 +139,17 @@ class PortChecks(TestCase):
         self.press('mill','input')
         self.assertEqual((self.b['waste'],self.b['paper']),(1,0))
         self.assertEqual(self.factory.carry(),('',0))
+
+    def test_first_tray_returns_both_letters_in_order(self):
+        self.b['warm']=[0,1,2]
+        self.press('heater','output','warm')
+        self.assertEqual(self.factory.carry(),('warm',2))
+        self.assertEqual(self.b['warm'],[2])
+        self.assertTrue(self.factory.put_back())
+        self.assertEqual(self.b['warm'],[0,1,2])
+        self.press('heater','output','warm')
+        self.press('separator','input')
+        self.assertEqual(self.b['ready'],[0,1])
 
     def test_blocked_input_retains_load(self):
         self.b['paper']=1

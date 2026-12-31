@@ -6,8 +6,11 @@ Every other letter remains a compact [room, side, pile, face, stamp] entry.
 Draws made by robots cannot consume these letters until an explicit return.
 """
 from StampStock import is_wonder
+from CampaignStore import letter_capacity
 import ShiftPress as P
+import FollowGuide
 import PostalCassette as Cassette
+import MailTray as Tray
 
 # 22 x 11.2 cm stack, along the free front edge of the existing countertop.
 _PARK=P.PARK
@@ -24,7 +27,7 @@ class Hands:
         self._print={}
 
     def _capacity(self,c):
-        return c.value('hand')*max(1,c.value('tray'))
+        return letter_capacity(c.value('hand'),c.value('tray'))
 
     def count(self,c):
         """Letters currently available for an explicit factory unload."""
@@ -98,6 +101,7 @@ class Hands:
         g.order=self._lane(c,item)
         g.face,g.stamp=item[-2:]
         self.desk.pop(0)
+        FollowGuide.presented(c)
         g.crackle=g.lift=g.flying=g.drag=0.
         g.ready=g.peeled=False
         if hasattr(g,'ink'):
@@ -158,6 +162,7 @@ class Hands:
         if not g.order:
             return None
         self._append(c,target,c.value('grab')-1)
+        FollowGuide.picked(c)
         return 'E  /  Zarf al  •  %d / %d   Sağ tık geri koy'%(self.count(c),self._capacity(c))
 
     def after(self,c,dt):
@@ -244,36 +249,49 @@ class Hands:
                 if 34 not in self._visible:
                     show(fill,True)
                 put(fill,point(pivot,g.pitch,g.yaw,0,0,self._print[34]),g.yaw,g.pitch)
+        def prop(i,name,center,yaw,pitch,scale=(1.,1.,1.)):
+            actor=c.pool('extra',i)
+            used.add(i)
+            if self._print.get(i)!=(name,scale):
+                asset=Tray.mesh(name)
+                component=actor.static_mesh_component
+                component.set_static_mesh(asset)
+                component.set_material(0,asset.get_material(0))
+                actor.set_actor_scale3d(u.Vector(*scale))
+                self._print[i]=(name,scale)
+            if i not in self._visible:
+                show(actor,True)
+            put(actor,center,yaw,pitch)
+
         if desk:
             x,y,z=_PARK
-            wood=c.hud.materials['walnut']
-            box(30,(x,y,z-.4),0,0,(24,12,.35),wood)
-            for j,dx in enumerate((-12,12)):
-                box(31+j,(x+dx,y,z+.35),0,0,(.3,12,1.8),wood)
-            for i,record in enumerate(reversed(desk)):
-                box(i,(x+.05*(i%3),y,z+.2*i),1.3*(i%3-1),0,(22,11.2,.16),g.stack_prints[record[-2]])
-            box(33,(x+7.5,y-2.7,z+.2*len(desk)),0,0,(3.3,3,.06),stamp=desk[0][-1])
+            sx,sy,sz=Tray.DESK_SCALE
+            prop(30,'Cradle',_PARK,90.,0.,Tray.DESK_SCALE)
+            for i,name,(dx,dy,dz) in Tray.packets(len(desk)-1):
+                prop(i,name,(x-dy*sy,y+dx*sx,z+dz*sz),90.,0.,Tray.DESK_SCALE)
+            top=z+Tray.top(len(desk)-1)*sz
+            box(Tray.DESK_TOP,(x,y,top),0,0,(22,11.2,.2*sz),g.stack_prints[desk[0][-2]])
+            box(33,(x+7.5,y-2.7,top+.134),0,0,(3.3,3,.06),stamp=desk[0][-1])
         if moving:
             eye,yaw,pitch=g.paper_pose()
-            for j,item in enumerate(self.extra):
-                i=j+1
-                center=point(eye,pitch,yaw,-.13*i,.22*i,-.18*i)
-                box(35+j,center,yaw,pitch,(18,31,.16),g.hand_prints[item[-2]])
+            n=len(self.extra)
             if c.value('tray')>0:
-                metal=c.hud.materials['teal']
-                n=len(self.extra)
-                bottom=-.26-.18*n
-                center=point(eye,pitch,yaw,-.065*n,.11*n,bottom)
-                w=33.+.22*n
-                box(65,center,yaw,pitch,(20+.13*n,w,.32),metal)
-                for j,sign in enumerate((-1,1)):
-                    edge=point(center,pitch,yaw,0,w*.5*sign,.36)
-                    box(66+j,edge,yaw,pitch,(20+.13*n,.32,1.2),metal)
-                for j in range(min(2,max(0,c.value('tray')-1))):
-                    cut=min(n,(j+1)*c.value('hand'))
-                    if cut>0:
-                        lip=point(eye,pitch,yaw,-.13*cut,.22*cut,-.18*cut+.09)
-                        box(68+j,lip,yaw,pitch,(18.3,32,.02),metal)
+                bed=point(eye,pitch,yaw,0,0,-Tray.top(n))
+                prop(65,'Cradle',bed,yaw,pitch)
+                for i,name,delta in Tray.packets(n):
+                    prop(35+i,name,point(bed,pitch,yaw,*delta),yaw,pitch)
+                for j,slot in enumerate(Tray.DIVIDERS,1):
+                    cut=j*c.value('hand')
+                    if cut>n:
+                        break
+                    tab=point(bed,pitch,yaw,-9.39,(j-2)*4.48,(n+1-cut)*Tray.STEP)
+                    prop(slot,'Index',tab,yaw,pitch)
+            else:
+                for j,item in enumerate(self.extra):
+                    i=j+1
+                    center=point(eye,pitch,yaw,-.13*i,.22*i,-.18*i)
+                    # Bare-hand sheets keep their cube mesh even after a campaign reset.
+                    box(39+j,center,yaw,pitch,(18,31,.16),g.hand_prints[item[-2]])
         for i in self._visible-used:
             show(c.pool('extra',i),False)
         self._visible=used

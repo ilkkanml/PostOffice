@@ -18,6 +18,13 @@ class FocusChecks(TestCase):
                   has_space=lambda pick:True)
         self.take='E   /   Ustteki zarfi al'
 
+    def test_parked_top_never_moves_onto_cassette_or_hand_actors(self):
+        from MailTray import DESK_TOP
+        for count in (39,31,30,1):
+            self.c.hands.desk=[0]*count
+            self.c.pool=lambda group,i:{DESK_TOP:self.actor,33:'stamp'}[i]
+            self.assertEqual(_target(self.g,'E  /  Bekleyen tepsi')[4],(self.actor,'stamp'))
+
     def test_no_target_during_sale_or_menu_or_full_bag(self):
         self.assertEqual(_target(self.g,self.take)[0],(100.,0.,0.))
         self.c.page='home'

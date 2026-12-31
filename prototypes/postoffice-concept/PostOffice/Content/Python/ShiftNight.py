@@ -95,6 +95,16 @@ class Night:
             d=lane.data
             mill=lane.manual>0 or (d.processed>0 and (not lane.enabled or d.delivered==d.processed))
             ready=in_view(room,x,y,-r['side']*g.look[0],-r['side']*g.look[1],mill)
+        self._advance(room,dt,ready)
+
+    def menu_step(self,dt):
+        """Finish a running cut behind the ledger, without discovering new scenes."""
+        if self.events.active:
+            self._advance(self.game.active,dt,False)
+
+    def _advance(self,room,dt,ready):
+        g=self.game
+        e=self.events
         before=e.active
         e.step(room,dt,ready)
         n=e.active or before

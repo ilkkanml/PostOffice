@@ -63,7 +63,9 @@ def retrofit(frame,p,owned):
     units=plan['units']
     standard=defaults('1:0' if frame.n else '0:0')
     if not frame.n and units['mill']==[435,295,0]:
-        units['mill']=standard['units']['mill']
+        # Keep the old heated line's pairing if the separator is still at
+        # the historical height. The shorter proposed line is for new installs.
+        units['mill']=[460,295,0] if units['separator']==[435,150,0] else standard['units']['mill']
     sep=units['separator']
     offset=(-135,0,0) if frame.n else (-47,145,270)
     aligned=[*point(sep,*offset[:2]),(sep[2]+offset[2])%360]
@@ -542,9 +544,12 @@ def _strip_boxes(x,y,yaw,w,h):
         yield x+dx*t,y+dy*t,abs(dx)/n+h,abs(dy)/n+h
 
 
-def accessible(bounds,solids,points):
-    """Connect free horizontal spans around the same expanded boxes as the cart planner."""
-    r=C['robot']
+def accessible(bounds,solids,points,radius=None):
+    """Connect route centres. Optional point[2] lets a stop sit inside the route width."""
+    if not points:
+        return True
+    # Admit an exactly dimensioned aisle even when its centreline has zero width.
+    r=(C['robot'] if radius is None else radius)-EPS
     left,top,right,bottom=bounds
     left,top,right,bottom=left+r,top+r,right-r,bottom-r
     boxes=[]
@@ -568,7 +573,7 @@ def accessible(bounds,solids,points):
             i=parents[i]
         return i
     previous=[]
-    found=[]
+    found=[set() for p in points]
     for y1,y2 in zip(levels,levels[1:]):
         row=[]
         x=left
@@ -590,9 +595,12 @@ def accessible(bounds,solids,points):
                 if min(hi,b)>max(lo,a)+EPS:
                     parents[root(j)]=i
             current.append((lo,hi,i))
-            found.extend(i for px,py in points if y1<=py<y2 and lo<px<hi)
+            for j,p in enumerate(points):
+                reach=p[2] if len(p)>2 else 0.
+                if (y1-reach<=p[1]<y2+reach and lo-reach<p[0]<hi+reach):
+                    found[j].add(i)
         previous=current
-    return len(found)==len(points) and len({root(i) for i in found})<=1
+    return bool(set.intersection(*({root(i) for i in choices} for choices in found)))
 
 
 def crossing(a,b,box):
@@ -789,7 +797,7 @@ class FloorPlan:
                     for j in range(0,r['cols']*width,width)]
             for a,b in _runs(filled):
                 y=r['start']+7*(a+b)
-                for x,w,kind in ((55-width*12.5,width*25,'bank'),(100,64,'passage')):
+                for x,w,kind in ((55-width*12.5,width*25,'bank'),(55+C['lane']/2,C['lane'],'passage')):
                     yield (*L.world(r,*L.xy(r,i,x,y))[:2],w,(b-a)*14,kind)
             if getattr(lane,'staged',False):
                 yield (*L.world(r,*L.xy(r,i,448,1025))[:2],336,50,'bank')
@@ -801,12 +809,20 @@ class FloorPlan:
             yield (*f.local((x,y)),0,w,h,'counter' if not f.n and y>0 else 'wall',0)
         for x,y,w,h,kind in self._banks(f):
             yield (*f.local((x,y)),0,w,h,kind,0)
+        turn,walk=C['entrance'],C['walk']
         if f.n:
-            w,h=C['doorSpace']
-            yield (f.r['w']/2,f.r['d']-f.r['base']-h/2,0,w,h,'passage',0)
+            mid=f.r['w']/2
+            edge=f.r['d']-f.r['base']
+            panel=mid+(C['panelOffset'] if f.reflect else -C['panelOffset'])
+            yield (mid,edge-turn/2,0,turn,turn,'passage',0)
+            yield (panel,edge-walk/2,0,walk,walk,'passage',0)
         else:
             from PneumaticDesk import HUB
             yield (*f.local(HUB),0,*TERMINAL['hubFootprint'],'hub',0)
+            x,y=f.local(C['hallPanel'])
+            yield (x,y-walk/2,0,walk,walk,'passage',0)
+            for pos in C['hallEntrances']:
+                yield (*f.local(pos),0,turn,turn,'passage',0)
             for x,y,w,h in C['hallReserved']:
                 yield (*f.local((x,y)),0,w,h,'passage',0)
         for k,peer in self._frames.items():
@@ -876,19 +892,38 @@ class FloorPlan:
                     continue
                 if _hit(shape,rect):
                     return labels[what]+' • yer aç'
-        # Do not seal a robot, its delivery station or an entire bank behind
-        # an unbroken wall of equipment. The door itself must stay reachable.
+        # game-brief / Bant geometrisi. A robot must fit beside its station,
+        # then have a full-width route between work areas. A centred 2 m box
+        # directly on a heater would intersect the cabinet by construction.
+        radius=C['lane']/2
+        reach=radius-C['robot']
+        stops=[o[:2] for o in solids if o[5] in ('pocket','dock')]
         if f.n:
             r=f.r
-            points=[(r['w']/2,r['d']-r['base']-92)]
+            middle=r['w']/2
+            edge=r['d']-r['base']-C['entrance']/2
+            panel=middle+(C['panelOffset'] if f.reflect else -C['panelOffset'])
+            walk=[(middle,edge),(panel,edge)]
+            robots=[]
             for x,y,_,w,h,kind,z in solids:
-                if kind=='passage' and w==64:
-                    points.extend(((x,y-h/2+7),(x,y+h/2-7)))
+                if kind=='bank' and w<=r['banks']*25:
+                    cx=x+math.copysign(w/2+radius,middle-x)
+                    for end in (y-h/2+7,y+h/2-7):
+                        walk.append((cx,end,C['walk']/2-C['robot']))
+                        robots.append((cx,end,reach))
         else:
-            points=[f.local(pos) for pos in ((-125,-19),(460,150),(651,154),(1420,91),(1420,-366))]
-        points.extend(o[:2] for o in solids if o[5] in ('pocket','dock'))
-        if not accessible(f.bounds,solids,points):
+            walk=[f.local(pos) for pos in C['hallWalk']]
+            robots=[f.local(pos) for pos in C['hallRobot']]
+        actual=[p[:2] for p in walk]+stops
+        if not f.n:
+            actual.extend(f.local(pos) for pos in C['hallStops'])
+        if not accessible(f.bounds,solids,actual):
             return 'Yaya veya robot yolu kapalı'
+        if not accessible(f.bounds,solids,walk,C['walk']/2):
+            return 'Yaya yolu veya panoya erişim kapalı'
+        robots.extend((*p,reach) for p in stops)
+        if not accessible(f.bounds,solids,robots,radius):
+            return 'Robot yolu dar'
         return ''
 
     def validate(self,origin,draft):

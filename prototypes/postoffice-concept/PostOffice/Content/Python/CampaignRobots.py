@@ -69,20 +69,35 @@ def deploy(c,k):
     return True
 
 
-def _options(factory,k,lane,a):
+def _banks(c,k,lane):
+    """Always visit the home bank first to break exact ties on the same side."""
+    yield k,lane
+    room,_,side=k.partition(':')
+    peer=room+(':1' if side=='0' else ':0')
+    if peer in c.lanes:
+        yield peer,c.lanes[peer]
+
+
+def pickup_lane(c,k,lane,a):
+    """Old saves stored a local pile index without a source line."""
+    origin=a.get('source',k)
+    if origin==k:
+        return lane
+    return next((bank for key,bank in _banks(c,k,lane) if key==origin),None)
+
+
+def remaining(c,k,lane):
+    """A short cassette is not final while the opposite bank still supplies mail."""
+    return any(bank.remain() for _,bank in _banks(c,k,lane))
+
+
+def _options(c,k,lane,reserve):
     """A visible column may serve several piles. Search the route just once per side."""
-    c=factory.c
     ports=c.floor.sources(k)
     lobby=not lane.r['n']
-    reserve={}
-    size=c.value('robot')
-    for other in factory.data['lines'][k]['cart']:
-        if other is not a and other['mode']=='pick':
-            i=other['index']
-            reserve[i]=reserve.get(i,0)+max(0,size-len(other['load']))
     goals={}
     for i,p in enumerate(lane.data.piles):
-        if p[2]<=reserve.get(i,0) or not lobby and not lane.available(i):
+        if p[2]<=reserve.get((k,i),0) or not lobby and not lane.available(i):
             continue
         for xy in ports[i]:
             # In the lobby the arm approaches either face, closest exposed row first.
@@ -103,7 +118,19 @@ def source(factory,k,lane,a):
     drop,dock=drop[:2],dock[:2]
     net=c.floor._network(k)
     here=tuple(a['xy'])
-    options=_options(factory,k,lane,a)
+    banks=list(_banks(c,k,lane))
+    reserve={}
+    size=c.value('robot')
+    for owner,_ in banks:
+        line=factory.data['lines'][owner]
+        if owner!=k and not line['on']:
+            continue
+        for other in line['cart']:
+            if other is not a and other['mode']=='pick':
+                spot=(other.get('source',owner),other['index'])
+                reserve[spot]=reserve.get(spot,0)+max(0,size-len(other['load']))
+    options=[(math.dist(here,p),rank,i,p) for rank,(key,bank) in enumerate(banks)
+             for p,(_,i) in _options(c,key,bank,reserve).items()]
     if not options:
         return False
     home=_length(drop,net.path(drop,dock))
@@ -111,7 +138,7 @@ def source(factory,k,lane,a):
     short=False
     # Euclidean distance gives a lower bound only. All potentially faster paths
     # are searched, including the far side of a bank when a machine blocks one.
-    for lower,i,goal in sorted((math.dist(here,p),i,p) for p,(_,i) in options.items()):
+    for lower,rank,i,goal in sorted(options):
         if best and lower>best[0]+EPS:
             break
         if lower+math.dist(goal,drop)+home>a['power']+EPS:
@@ -121,15 +148,16 @@ def source(factory,k,lane,a):
         length=_length(here,path)
         if not math.isfinite(length):
             continue
-        if best and (length,i)>=best[:2]:
+        if best and (length,rank,i)>=best[:3]:
             continue
         need=length+_length(goal,net.path(goal,drop))+home
         if need>a['power']+EPS:
             short=True
             continue
-        best=length,i,path
+        best=length,rank,i,path
     if best:
-        a.update(path=best[2],mode='pick',index=best[1])
+        _,rank,i,path=best
+        a.update(path=path,mode='pick',index=i,source=banks[rank][0])
         return True
     line=factory.data['lines'][k]
     if short:

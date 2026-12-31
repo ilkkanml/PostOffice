@@ -94,6 +94,50 @@ def discovered(c):
     return seen
 
 
+def lost(c):
+    """Only originals sold before inspection. Never grant a display print."""
+    return set(_trade(c).get('lostProvince',()))
+
+
+def record_sale(c,raw):
+    sold={stamp for stamp in raw if ORDINARY<=stamp<FIRST_WONDER}
+    if sold:
+        c.trade.data['lostProvince']=sorted(lost(c) | (sold-discovered(c)))
+        _changed(c)
+
+
+def restore_losses(c):
+    """Reconstruct legacy unique originals once at a safe save boundary.
+
+    The removed pile entry alone is insufficient. Its letter may be on a
+    robot or heating, or its original and print may already be separate.
+    """
+    trade=c.trade.data
+    if 'lostProvince' in trade:
+        return
+    stock=c.g.stock
+    live=set(stock.positions) | stock.unchecked | discovered(c)
+    live.update(c.g.bag)
+    live.update(item[-1] for item in c.hands.desk)
+    factory=c.factory.data
+    live.update(factory['carry']['warm'])
+    for line in factory['lines'].values():
+        for key in ('hopper','warm','ready'):
+            live.update(line[key])
+        for cart in line['cart']:
+            live.update(cart['load'])
+    for key in ('raw','province'):
+        live.update(trade.get(key,()))
+    for _,work in c.trade.inspections():
+        live.update(work['queue'])
+        live.update(work['waiting'])
+    for boxes in [*trade['out'].values(),trade['transit'].values()]:
+        for box in boxes:
+            live.update(box['raw'])
+            live.update(box.get('province',()))
+    trade['lostProvince']=[s for s in range(ORDINARY,FIRST_WONDER) if s not in live]
+
+
 def _changed(c):
     if hasattr(c,'save_delay'):
         c.save_delay=.1

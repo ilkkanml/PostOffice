@@ -30,11 +30,11 @@ class SavedPosition(TestCase):
 
 class Balance(TestCase):
     def test_eight_stage_budget(self):
-        """Targets use actual tier prices and never depend on order revenue."""
+        """Sample sales volumes use live tier prices without a time requirement."""
         from EconomyPlan import PLAN, STAGES, ROUTE, budget
-        self.assertEqual([s['minutes'] for s in STAGES],[18,22,30,40,40,45,55,20])
+        self.assertFalse(any('minutes' in s or 'soldPerMinute' in s for s in STAGES))
         self.assertEqual([s['lines'] for s in STAGES],[1,2,3,3,3,3,4,4])
-        self.assertEqual([s['soldPerMinute'] for s in STAGES[1:]],[80,280,850,1200,1650,2160,1200])
+        self.assertEqual([s['sampleSold'] for s in STAGES[1:]],[1760,8400,34000,48000,74250,118800,24000])
         self.assertEqual([s['combo'] for s in STAGES[1:]],[36]+[38]*6)
         rows=list(budget())
         self.assertEqual(PLAN['opening']['sold'],152)
@@ -209,8 +209,9 @@ class Balance(TestCase):
                 self.assertTrue(all(r['sold']>0 and r['minutes']>0 for r in rows))
                 self.assertTrue(all(s[2]>=0 for s in result['stages']))
                 self.assertLessEqual(result['cash']+result['spend'],result['sold']*1.53)
-                self.assertGreaterEqual(result['finish'],240)
-                self.assertLessEqual(result['finish'],300)
+                # Route length now follows the last unique stamp, not a timed quota.
+                self.assertEqual(result['mounted'],375)
+                self.assertGreater(result['finish'],result['doors'][-1])
 
     def test_switch_off_keeps_paid_and_pending_stock_separate(self):
         from CampaignEconomy import Trial

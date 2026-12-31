@@ -26,35 +26,28 @@ def act(k):
     yield from _wait(2)
 
 def prepare_key(c):
-    """Synthetic separation fixture. Consume real tops and verify the free key callback."""
-    from StampStock import ORDINARY
+    """Seed a late room. Its last print must be collected and hung to pass."""
+    import PrintLedger as Prints
+    from ProvinceGallery import province
     n=c.unlocked
-    g=c.g
     assert not Progression.can_buy_key(c)
     before=c.money
     c.buy_key()
     assert c.unlocked==n and c.money==before
-    for lane in g.runs[n]:
-        for i,p in enumerate(lane.data.piles):
-            while p[2] and not Progression.can_buy_key(c):
-                addr=n,lane.side,i,p[2]
-                stamp=g.stock.take(*addr)
-                g.mix.take(*addr)
-                p[2]-=1
-                lane.manual+=1
-                g.stamps+=1
-                g.stock.collect(stamp)
-                if stamp>=ORDINARY:
-                    import PrintLedger
-                    c.trade._inspect(c,stamp,'desk','checker')
-                    PrintLedger.take(c,'desk')
-                else:
-                    c.trade._pool('desk')[stamp]+=1
-            lane.restock(i,True)
-            if Progression.can_buy_key(c):
-                assert c.money==before
-                return
-    raise AssertionError(('no key after processing this room',n))
+    # The separate gallery test exercises normal acquisition. Keep loaded floors
+    # playable here by resolving just the unique IDs, not emptying whole aisles.
+    ids=Progression.room_stamps(n)
+    for stamp in ids:
+        assert c.g.stock.take(*c.g.stock.positions[stamp])==stamp
+    c.album.update(ids[:-1])
+    last=ids[-1]
+    c.g.stock.collect(last)
+    c.trade._inspect(c,last,'desk','checker')
+    assert not Progression.can_buy_key(c)
+    assert last in Prints.take(c,'desk')
+    assert not Progression.can_buy_key(c)
+    assert last in Prints.place(c,province(last))
+    assert Progression.can_buy_key(c) and c.money==before
 
 def journey(g):
     c=g.campaign
@@ -254,12 +247,11 @@ def journey(g):
         c.manual_save()
         u.log('CAMPAIGN saved live parcel en route')
         return
-    for _ in range(540):
-        if c.factory.data['lines']['1:0']['done']>3:
-            break
-        yield None
     line=c.factory.data['lines']['1:0']
-    assert line['done']>0,str(line)[:420]
+    # The robot travels in real seconds. A frame count cuts the route short
+    # on fast machines before the heater and its belt have time to prime.
+    yield from _until(g,lambda:line['done']>3,'robot, heater and first stamps',limit=24.)
+    u.log('CAMPAIGN first stamps on belt '+str(line['done']))
     yield from frame(g,'Belt')
     c.trade.flush('1:0')
     balance=c.money
@@ -272,15 +264,8 @@ def journey(g):
     u.log('CAMPAIGN Gişe 1 reached, payment '+str(c.money-balance))
     yield from frame(g,'Courier')
     from StampStock import ORDINARY,FIRST_WONDER
-    for i in range(5):
-        stamp=ORDINARY+i
-        if stamp in g.stock.positions:
-            assert g.stock.take(*g.stock.positions[stamp])==stamp
-        c.trade._inspect(c,stamp,'desk','case')
-        import PrintLedger
-        PrintLedger.take(c,'desk')
-    PrintLedger.place(c,1)
-    assert len(c.album)==5
+    import PrintLedger
+    assert len(c.album)==25 and PrintLedger.complete(c)
     c.purchase('autoPrint')
     assert PrintLedger.auto(c)
     c.go('album')
@@ -341,7 +326,19 @@ def input_for(g):
 def tick(g):
     global _S,_NEXT
     if _S is None:
-        if '-CharacterTest' in _CMD:
+        if '-TrayTest' in _CMD.split():
+            from TrayTest import check
+            _S=check(g)
+        elif '-DecisionTest' in _CMD.split():
+            from DecisionTest import check
+            _S=check(g)
+        elif '-SaveMenuTest' in _CMD.split():
+            from SaveMenuTest import check
+            _S=check(g)
+        elif '-TutorialPracticeTest' in _CMD.split():
+            from TutorialPracticeTest import check
+            _S=check(g)
+        elif '-CharacterTest' in _CMD:
             from CharacterTest import check
             _S=check(g)
         elif '-StationTest' in _CMD:

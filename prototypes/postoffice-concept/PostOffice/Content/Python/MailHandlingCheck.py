@@ -61,6 +61,22 @@ class MailHandlingChecks(TestCase):
         self.assertEqual(self.rig.render.call_args.args[3],6)
         self.assertEqual(self.cart['yaw'],10.)
 
+    def test_other_bank_animation_stays_on_own_rig(self):
+        other=NS(**vars(self.lane))
+        other.side=0
+        other.data=NS(piles=[[0,0,6]])
+        other.position=lambda x,y,z:(x-400,y-300,z)
+        self.lanes['7:0']=other
+        self.cart.update(source='7:0',xy=[-300,-190])
+        self.draw()
+        self.assertGreater(self.rig.render.call_args.args[1],0.)
+        self.step()
+        self.assertEqual(self.cart['load'],[9,6,5,4,3,2])
+        self.assertEqual(self.lane.data.piles[0][2],8)
+        self.assertEqual(other.data.piles[0][2],1)
+        self.assertEqual(self.rig.transfer.call_args.args[4][:2],(-299.75,-200.16))
+        self.assertEqual(list(self.f.handling),[276])
+
     def test_partial_and_final_hopper_delivery(self):
         self.cart.update(mode='drop',load=[5,6,7,8])
         self.b['hopper']=[1]*(HOPPER[0]-2)

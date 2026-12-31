@@ -289,6 +289,36 @@ class Art:
             card(x+w/2+1,y-1.3,1.95,.67,10,'walnut')
             card(x+w/2+.26,y-1.3,.44,.76,11,'brass')
 
+    def enter_slot(self,g):
+        camera=g.pawn.get_component_by_class(u.CameraComponent)
+        pos=camera.get_editor_property('relative_location')
+        self.saved_view=(u.Vector(pos.x,pos.y,pos.z),g.pc.get_control_rotation())
+        self.hold_slot(g)
+
+    def hold_slot(self,g):
+        # Only the eye leaves the player. The capsule, active room and stock stay put.
+        g.pc.set_control_rotation(u.Rotator(pitch=-42.55,yaw=63.435))
+        camera=g.pawn.get_component_by_class(u.CameraComponent)
+        camera.set_world_location(u.Vector(352.,65.,281.),False,True)
+
+    def exit_slot(self,g):
+        pos,rotation=self.saved_view
+        g.pc.set_control_rotation(rotation)
+        g.pawn.get_component_by_class(u.CameraComponent).set_relative_location(pos,False,True)
+        self.saved_view=None
+
+    def _slot_frame(self):
+        from ShiftPlay import point
+        # The brass inner edge and recessed wooden sides belong to the mail slot.
+        def beam(x,y,z,depth,width,height,kind):
+            p=point((352.,65.,281.),-42.55,63.435,x,y,z)
+            self._spawn(p,(depth,width,height),kind,yaw=63.435,pitch=-42.55)
+        for sign in (-1,1):
+            beam(20,0,sign*11.4,8,64,9,'ebony')
+            beam(23.8,0,sign*6.93,.3,31,.18,'brass')
+            beam(20,sign*21,0,8,13,14,'ebony')
+            beam(23.8,sign*14.5,0,.3,.18,14,'brass')
+
     def draw(self,c,s):
         """Keep actor identity stable through every card reveal and restore."""
         d=s.data
@@ -313,7 +343,9 @@ class Art:
             for item in self.exhibit:
                 show(item,stage>=ACQUITTAL)
         self.i=self.start
-        if (c.page or '').startswith('album'):
+        if c.page=='postbox':
+            self._slot_frame()
+        elif (c.page or '').startswith('album'):
             self._album(c,s)
         else:
             self.open_time=0.

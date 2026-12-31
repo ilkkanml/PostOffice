@@ -6,6 +6,27 @@ from ShiftCourier import Lane
 from ShiftCross import Cross
 import ShiftLayout as L
 from ShiftNight import Events, SECONDS, in_view
+from types import SimpleNamespace as NS
+from unittest import TestCase
+
+
+class MenuClock(TestCase):
+    def test_active_outage_ends_while_reading_without_starting_another(self):
+        from ShiftNight import Night
+        for n,seconds in SECONDS.items():
+            game=NS(active=n, runs={n:[NS(data=NS(powered=False))]})
+            night=Night.__new__(Night)
+            night.game=game
+            night.events=Events()
+            night.beats=()
+            night.events.step(n,.01,True)
+            night.menu_step(seconds-.2)
+            self.assertEqual(night.events.active,n)
+            night.menu_step(.3)
+            self.assertEqual(night.events.active,0)
+            self.assertTrue(game.runs[n][0].data.powered)
+            night.menu_step(seconds)
+            self.assertEqual(night.events.finished,{n})
 
 def bank(n, i=0):
     room=L.ROOMS[n-1]

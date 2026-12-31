@@ -10,6 +10,8 @@ from ShiftPress import Cycle, TRAY
 from EnvelopeMix import Mix
 from StampStock import Stock
 from CampaignHands import Hands
+import MailTray as Tray
+from CampaignStore import ITEMS
 
 
 class Lane:
@@ -93,14 +95,35 @@ class HandsTests(unittest.TestCase):
         self.target=(None,4)
         self.assertIsNone(self.h.before(self,.03,{'E'},{'E'}))
 
+    def test_each_tray_adds_a_bundle_without_changing_grab(self):
+        self.assertEqual(ITEMS['tray'][4:6],[[2,3,4],[4,24,80]])
+        for hand in ITEMS['hand'][4]:
+            for bundles in (0,*ITEMS['tray'][4]):
+                self.values.update(hand=hand,tray=bundles)
+                self.assertEqual(self.h._capacity(self),hand*max(1,bundles))
+        self.values.update(hand=1,grab=1,tray=2)
+        self.press_e()
+        self.assertEqual(self.h.count(self),1)
+        self.press_e()
+        self.press_e()
+        self.assertEqual(self.h.count(self),2)
+
+    def test_desk_and_carried_stacks_share_no_actors(self):
+        desk={Tray.DESK_TOP,30,33}|{i for i,_,_ in Tray.packets(38)}
+        hand={65,*Tray.DIVIDERS}|{35+i for i,_,_ in Tray.packets(39)}
+        self.assertEqual(len(desk|hand),15)
+        self.assertTrue(all(i<34 for i in desk))
+        self.assertTrue(all(34<i<70 or 582<=i<600 for i in hand))
+
     def test_full_and_factory(self):
+        self.values.update(tray=4)
         for _ in range(9):
             self.press_e()
-        self.assertEqual(self.h.count(self),30)
-        self.assertEqual(self.lane.data.piles[0][2],15)
+        self.assertEqual(self.h.count(self),40)
+        self.assertEqual(self.lane.data.piles[0][2],5)
         sent=self.h.unload(self)
-        self.assertEqual(len(sent),30)
-        self.assertEqual(self.lane.manual,30)
+        self.assertEqual(len(sent),40)
+        self.assertEqual(self.lane.manual,40)
         self.assertEqual(self.h.unload(self),[])
         self.assertIsNone(self.order)
         self.assertEqual(self.press.phase,'idle')
@@ -176,13 +199,13 @@ class HandsTests(unittest.TestCase):
         icons={}
         self.prints=S(stack=lambda actor,idx:icons.update({actor.i:idx}))
         actors={i:S(i=i,set_actor_scale3d=lambda v:None,visible=False,
-                    static_mesh_component=S(set_material=lambda *args:None)) for i in range(214,240)}
+                    static_mesh_component=S(set_static_mesh=lambda asset:None,set_material=lambda *args:None)) for i in range(600)}
         self.pool=lambda group,i:actors[i]
         routes=S(put=lambda a,xyz,*args:setattr(a,'xyz',xyz),
                  show=lambda a,state:setattr(a,'visible',state))
         modules={'unreal':S(Vector=lambda *v:v),'ShiftRoute':routes,
                  'ShiftPlay':S(point=lambda p,a,b,x,y,z:(p[0]+x,p[1]+y,p[2]+z))}
-        with patch.dict('sys.modules',modules),patch('PostalCassette.fit') as fit:
+        with patch.dict('sys.modules',modules),patch('PostalCassette.fit') as fit,patch('MailTray.mesh'):
             self.h.after(self,.03)
             self.assertEqual(icons,{218:0,222:1,226:2,230:3})
             self.assertLess(actors[216].xyz[1],actors[220].xyz[1])
@@ -203,6 +226,22 @@ class HandsTests(unittest.TestCase):
             self.level=lambda k:-1
             self.h.after(self,.03)
             self.assertFalse(any(a.visible for a in actors.values()))
+            self.values.update(tray=4)
+            self.paper_pose=lambda:(self.eye,0.,0.)
+            self.stack_prints=self.hand_prints=['a','b','c']
+            self.h.desk=[[1,0,0,0,0] for _ in range(39)]
+            for i in range(8):
+                self.press_e()
+                self.h.after(self,.03)
+                self.assertEqual([actors[j].visible for j in Tray.DIVIDERS],
+                                 [(i+1)*5>n for n in (10,20,30)])
+            self.assertEqual(len(self.h._visible),15)
+            self.assertTrue(actors[Tray.DESK_TOP].visible and actors[38].visible)
+            self.h._undo(self)
+            self.order=None
+            self.h.after(self,.03)
+            self.assertTrue(actors[Tray.DESK_TOP].visible)
+            self.assertFalse(actors[38].visible)
 
 
 if __name__=='__main__':

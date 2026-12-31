@@ -202,7 +202,7 @@ class PlacementChecks(unittest.TestCase):
                 self.assertFalse(self.f.validate(k,self.f.plan(k)))
 
     def test_lobby_and_mirrored_lane(self):
-        for k,pose in [('0:0',(1410,176,0)),('7:0',(950,300,0)),('7:1',(950,300,0))]:
+        for k,pose in [('0:0',(1410,176,0)),('7:0',(825,360,0)),('7:1',(825,360,0))]:
             with self.subTest(k=k):
                 p,off,error=self.f.preview_move(k,'dock',pose)
                 self.assertFalse(error,error)
@@ -288,12 +288,13 @@ class PlacementChecks(unittest.TestCase):
         self.assertFalse(self.f.commit(k,p))
         self.c.placing=(k,'separator')
         self.assertTrue(self.f.preview_move(k,'separator',spot)[2])
-        self.assertFalse(self.f.preview_move(k,'separator',(205,150,0))[2])
+        self.assertTrue(self.f.preview_move(k,'separator',(205,150,0))[2])
+        self.assertFalse(self.f.preview_move(k,'separator',(315,150,0))[2])
 
     def test_two_lines_cannot_share_physical_space(self):
         k='7:1'
         self.c.unplaced={key:[k] for key in F.UNITS}
-        p,_,error=self.f.preview_move('7:0','dock',(860,50,0))
+        p,_,error=self.f.preview_move('7:0','dock',(820,50,0))
         self.assertFalse(error,error)
         self.assertFalse(self.f.commit('7:0',p))
         self.c.placing=(k,'case')
@@ -307,6 +308,42 @@ class PlacementChecks(unittest.TestCase):
         self.assertFalse(F.accessible(bounds,[box,(400,650,0,20,760,'machine',0)],points))
         self.assertFalse(F.accessible(bounds,[box,(400,600,0,20,640,'belt',83)],points))
         self.assertTrue(F.accessible(bounds,[box,(400,600,0,20,640,'belt',260)],points))
+
+    def test_service_widths_and_headroom(self):
+        bounds=(0,0,800,900)
+        points=[(200,400),(600,400)]
+        def corridor(width,span,kind='machine',height=0):
+            boxes=[(400,y,0,100,900-span,kind,height) for y in (0,900)]
+            return F.accessible(bounds,boxes,points,width/2)
+        for width in (140,200):
+            self.assertFalse(corridor(width,width-1))
+            self.assertTrue(corridor(width,width))
+            self.assertFalse(corridor(width,width-1,'belt',219))
+            self.assertTrue(corridor(width,width-1,'belt',220))
+
+    def test_entrance_board_and_robot_lane_stay_open(self):
+        for k,fr in self.f._frames.items():
+            with self.subTest(k=k):
+                self.c.unplaced={u:list(F.origins()) for u in F.UNITS if u!='dock'}
+                if not fr.n:
+                    self.assertTrue(self.f.preview_move(k,'dock',(699,510,0))[2])
+                    continue
+                mid=fr.r['w']/2
+                edge=fr.r['d']-fr.r['base']
+                board=mid+(145 if fr.reflect else -145)
+                y=fr.r['start']-fr.r['base']+fr.r['cols']*7
+                for x,v in ((mid,edge-226),(board,edge-90),(210,y)):
+                    self.assertTrue(self.f.preview_move(k,'dock',(x,v,0))[2],(k,x,v))
+
+    def test_legacy_narrow_lane_preserves_existing_position(self):
+        k='7:0'
+        p=self.f.plan(k)
+        p['units']['dock']=[950,300,0]
+        self.f.data={k:json.loads(json.dumps(p))}
+        self.f.restore(self.c)
+        self.assertEqual(self.f.plan(k),p)
+        self.assertTrue(self.f.validate(k,p))
+        self.assertFalse(self.f.commit(k,F.defaults(k)))
 
     def test_belt_purchase_cannot_route_through_a_column(self):
         k='6:0'
@@ -353,7 +390,7 @@ class PlacementChecks(unittest.TestCase):
         c,f=self.c,self.f
         k='7:0'
         c.g.active=7
-        pos=(920,300,0)
+        pos=(825,360,0)
         c.g.eye=f._frames[k].world(*pos[:2],157)
         self.assertIn('geri çekil',f.preview_move(k,'dock',pos)[2])
         parked=dict(xy=c.g.eye[:2])
@@ -443,10 +480,29 @@ class LayoutChecks(unittest.TestCase):
             self.assertFalse(self.f.validate(k,p))
             self.assertTrue(self.f.route(k)['heat'])
             self.assertFalse(self.f.route(k)['sort'])
-            self.assertEqual(p['units']['mill'][1],295 if k=='0:0' else 415)
+            self.assertEqual(p['units']['mill'][1],282 if k=='0:0' else 415)
             pos=self.f.pose(k,'drop')[:2]
             self.assertFalse(self.f._network(k).blocked(pos,pos))
             self.assertTrue(self.f.path(k,pos,self.f.pose(k,'dock')))
+
+    def test_existing_lobby_line_keeps_both_positions_and_belts(self):
+        k='0:0'
+        p=self.f.plan(k)
+        p['units'].update(separator=[435,150,0],mill=[460,295,0])
+        self.f.data[k]=json.loads(json.dumps(p))
+        self.f.restore(self.c)
+        self.assertEqual(self.f.plan(k),p)
+        self.assertTrue(self.f.route(k)['mill'])
+        self.assertTrue(self.f.route(k)['heat'])
+        self.assertTrue(self.f.validate(k,p))
+        # A saved line may be brought up to the wider aisle one move at a
+        # time. Neither the save loader nor a partial edit may shift its peer.
+        for part,pose in [('mill',(500,282,0)),('separator',(435,142,0)),('mill',(460,282,0))]:
+            draft,off,error=self.f.preview_move(k,part,pose)
+            self.assertFalse(error)
+            self.assertFalse(off)
+            self.assertFalse(self.f.commit(k,draft))
+        self.assertEqual(self.f.plan(k),F.defaults(k))
 
     def test_heater_move_and_disconnect(self):
         k='1:0'

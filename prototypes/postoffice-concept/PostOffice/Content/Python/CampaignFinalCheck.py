@@ -106,11 +106,43 @@ def verify(c):
             sync(desk)
             s.tick(c,A.BOOK['echoDelay']+.2)
             assert s.data['answered']
+        if where in ('print','wire','shutter'):
+            c.go(None)
+            n=A.BOOK['rooms'][where]
+            if n==6:
+                sync((*L.world(L.ROOMS[5],484.,646.)[:2],-22.,0.))
+                g.night.step(.08,set())
+                sync(poses['print'])
+                assert s._missing(c)
+                for _ in range(50):
+                    g.night.step(.08,set())
+                assert 6 in g.night.echoes.visit.seen and not g.night.echoes.active
+            else:
+                from ShiftNightTest import VIEWS
+                from ShiftNight import SECONDS
+                x,y,pitch,yaw=VIEWS[n]
+                sync((*L.world(L.ROOMS[n-1],x,y)[:2],pitch,yaw))
+                for _ in range(8):
+                    g.night.step(.08,set())
+                assert g.night.events.active==n,(n,g.eye,g.look)
+                for _ in range(int(SECONDS[n]/.08)+2):
+                    g.night.menu_step(.08)
+                assert n in g.night.events.finished
         if i==A.SHUTTER:
             lane=g.runs[14][0]
             if sum(a.remain() for a in g.runs[14])==L.ROOMS[13]['count']:
+                sync(poses['shutter'])
+                addr=14,lane.side,0,lane.data.piles[0][2]
+                stamp=g.stock.take(*addr)
                 lane.data.piles[0][2]-=1
                 lane.restock(0,True)
+                c.hands.desk.append([14,lane.side,0,0,stamp])
+                s._advance(c,i)
+                assert s.data['stage']==i and not s.in_platform(g)
+                c.hands.desk.pop()
+                g.stock.collect(stamp)
+                assert not s._missing(c)
+                u.log('CAMPAIGN shutter withheld while letter pending, released after separation')
         if i==16:
             sync(poses['shutter'])
             open_story()
@@ -147,6 +179,10 @@ def verify(c):
         open_story()
         choose(action)
         assert s.data['stage']==i+1,(i,s.data)
+        if i==A.END-2:
+            assert c.page=='postbox'
+            press('RightMouseButton')
+            assert c.page=='story' and not s.data['complete']
         if i==A.SHUTTER:
             sync(A.BOOK['arrival'],False)
             assert s.in_platform(g) and s._near(g,'bell')

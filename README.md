@@ -1,3 +1,28 @@
+# PostOffice · Altıncı Satır
+
+**Windows’ta tek oyunculu kampanya** için Unreal Editor 5.8 (5.8.4 ile sınandı), Git ve Git LFS kurulu olmalı. Bu sürüm Unreal Editor üzerinden oyun penceresinde çalışır. Depo özeldir. İndirirken erişim izni olan GitHub hesabınla oturum aç.
+
+### İlk kurulum
+
+PowerShell’de kısa bir klasör yolunda, örneğin `C:\Oyunlar` içinde çalıştır.
+
+```powershell
+git lfs install
+git clone --branch main --single-branch https://github.com/ilkkanml/PostOffice.git
+cd PostOffice
+git lfs pull
+.\PostOffice.cmd
+```
+
+Sonraki açılışlarda bu klasördeki **PostOffice.cmd** dosyasına çift tıkla. GitHub’ın ZIP indirmesinde büyük oyun dosyaları eksik kalabilir. Yukarıdaki komutlar Git LFS ile indirir.
+
+- Unreal Engine farklı bir konumdaysa aynı PowerShell penceresinde önce `$env:UE_58_ROOT = 'D:\Epic Games\UE_5.8'` yazarak kendi kurulum klasörünü tanımla.
+- [Kampanya başlatıcısı](prototypes/postoffice-concept/PostOffice/Campaign.cmd) bilgisayardaki yerel kaydı açar. İlk açılışta yeni bir vardiya başlar. Kayıtlar GitHub üzerinden eşitlenmez.
+- Güncelleme için oyun kapalıyken depo klasöründe `git pull --ff-only`, ardından `git lfs pull` çalıştır.
+- [Oyun özeti](design/game-brief.md) · [Denemeler ve kontroller](prototypes/postoffice-concept/README.md) · [Tepsinin oyun içi görünümü](production/qa/evidence/mail-tray/TrayFull.png)
+
+---
+
 <div align="center">
 
 <h1>

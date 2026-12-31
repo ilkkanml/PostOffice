@@ -4,6 +4,7 @@
 import math
 
 from FloorPlan import defaults, point
+from CampaignRobots import pickup_lane
 
 DURATION=.85  # Existing idle window after a complete exchange.
 APPROACH=85.  # Distance over which the carrier presents its rear tray.
@@ -22,6 +23,7 @@ def slot(n,lane,index):
 
 def _station(c,k,lane,a,inbound,contact):
     if inbound:
+        lane=pickup_lane(c,k,lane,a)
         i=a['index']
         if not hasattr(lane,'stock') or not hasattr(lane,'locate'):
             return None

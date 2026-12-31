@@ -5,6 +5,27 @@ Date: 2026-12-28 -->
 
 ## Kampanya · Altıncı Satır
 
+**Taşıma tepsisi ve teleks**
+
+Tepsisiz bir deste taşırsın. [Defterde](../../production/qa/evidence/tray-teleks/TrayBook.png) 4, 24 ve 80 P ödeyerek toplam kapasiteyi sırasıyla iki, üç ve dört desteye yükseltirsin. Her destenin büyüklüğünü Yelpaze tutuşu, tek çekişte aldığın zarf sayısını Parmak tekniği belirler. [40 zarflık dolu tepside](../../production/qa/evidence/mail-tray/TrayFull.png) ilk zarf prese girince [39 zarf masada bekler](../../production/qa/evidence/mail-tray/TrayDesk.png).
+
+Tepsi [bir zarfta](../../production/qa/evidence/mail-tray/TrayOne.png) ve [yirmi zarfta](../../production/qa/evidence/mail-tray/Tray20.png) aynı boydadır. Alt katlar gerçek adede göre yükselir. [Sıcak zarflar](../../production/qa/evidence/mail-tray/TrayWarm.png) ve [boş zarflar](../../production/qa/evidence/mail-tray/TrayEmptyMail.png) aynı tepsiyle taşınır. Üstteki pulun görünümü işlemin aşamasına bağlıdır.
+
+Tepsiyi yeniden üretmek için Blender 4.5’te `PostOffice/SourceArt/MailTray/ShapeTray.py` betiğini boş bir arka plan oturumunda çalıştır. Ardından Unreal Editor’da `-PostBuild` ile `Content/Python/BakeMailTray.py` betiğini çalıştır. Harita değişmez. `MailTrayCheck` tüm kapasite değerlerinde kâğıt kenarlarını ve kamera sınırlarını denetler.
+
+Normal ve acil tekliflerin sayaçları bağımsızdır. İkisi de hazırken son boş yeri acil fiş alır. Yer açıldığında normal fiş gelir. İki yer varsa iki fiş de hemen çıkar.
+
+Denemeyi `-ShiftTest -TrayTest -RenderOffscreen` ile çalıştır. Ardından aynı komuta `-RestoreCampaign` ekle. Ayrı `TrayTest.json` kaydından masadaki sonraki zarfın işlenmesi ve sıradaki normal teklifin gelmesi sınanır.
+
+**Hatlar ve kanıtlar**
+
+- 07, 12, 13 ve 14’te toplama robotu iki hattın istiflerini de değerlendirir. Hangi taraftan toplarsa toplasın kendi ısıtıcısına ve şarj istasyonuna döner. Yeni yerleşimlerde oda istifleri önünde ve salonun ana robot güzergâhında 2 m, yürüyüş ve pano erişiminde 1,4 m, kapılarda 2 × 2 m dönüş alanı ayrılır.
+- Elle yüklenen her kontrol cihazının kuyruğu ayrıdır. Bir cihazın özel pul alarmı diğer cihazları bekletmez. Son kaset elde veya bekleme rafındayken kaynak makineyi taşıyamazsın. Otomatik ödemede yalnız kuruş devri değiştiyse açık teklif geçerli kalır.
+- Gişe 2’de ilk desteye, Gişe 1’de açık çekmeceye bak. Öğreticinin 11. adımında [tek zarflık istif](../../production/qa/evidence/campaign-decisions/DecisionSingle.png) işaretli başka bir istife yönlendirir.
+- Devam eden kesinti Tab açıkken biter. İkinci zili bekle, 06’da iz belirdikten sonra çiz, 11 ve 14’te elektrik geri geldiğinde kanıt dosyasını aç. Finaldeki [posta gözü bakışı](../../production/qa/evidence/campaign-decisions/DecisionSlot.png) kendiliğinden biter. E veya sol tıkla geçebilirsin.
+
+Görüntülü doğrulama için kampanyayı ayrı ayrı `-ShiftTest -DecisionTest -RenderOffscreen`, `-ShiftTest -TutorialPracticeTest -RenderOffscreen` ve `-ShiftTest -FinalCheck -RenderOffscreen` seçenekleriyle çalıştır. Her biri kendi deneme kaydını kullanır. Son deneme, ileri aşamalar için hazırlanmış stok ve seyahat verileriyle 14 geçişi, 24 hikâye adımını ve yeni turu sınar.
+
 **İl tabloları ve özel pul alarmı**
 
 Giriş kapısının yanında 06 Ankara var. Birinci koridorda Ankara dışındaki 01–41, ikinci koridorda 42–81 plakalarını bulabilirsin. Her tablonun beş yuvası var. Tab → Pul albümü → İl dizini, hangi koridora gideceğini ve elinde o ilden kaç baskı olduğunu gösterir.
@@ -58,18 +79,29 @@ Normal yürüyüş saniyede 2,5 metre, hızlı yürüyüş saniyede 4,5 metredir
 **İlk vardiya**  
 Gişe 2’ye yürü ve öğreticiyi izle. Bir zarf taşıyabilir, bir pul saklayabilirsin. Sıcak presten sonra pulu sol tuşla tutup sürükle. Gişe 1’de E veya sol tıkla teklif al. Tuşu bırakıp tekrar basarak sat veya sağ tıkla iptal et.
 
-7. İlk ödeme bitince Gişe 1’in [açık çekmecesinden defteri al](../../production/qa/evidence/first-upgrade/Drawer.png). E veya sol tık kullan. Uzaklaşırsan işaret seni tekrar gişeye yönlendirir.
-8. Defterde [Fiziksel ekipmanlar](../../production/qa/evidence/first-upgrade/Book.png) bölümünü aç. Pul çantasını seç, İncele’ye, ardından [Satın al](../../production/qa/evidence/first-upgrade/Buy.png) düğmesine bas. İlk 1 P ile [kapasiten iki pula çıkar](../../production/qa/evidence/first-upgrade/Complete.png).
+7. Ödemeyi alınca Gişe 1’in çekmecesinden **E** veya sol tıkla defteri al.
+8. Fiziksel ekipmanlar bölümünde [Pul çantası](../../production/qa/evidence/first-upgrade/TutorialPracticeBag.png) için İncele ve Satın al düğmelerini kullan. İlk 1 P ile iki pul taşıyabilirsin. İki pulu biriktirip birlikte sat.
+9. **Tab** ile vardiyayı aç ve Memurun not defterine dön. Kişisel becerilerden [Yelpaze tutuşu](../../production/qa/evidence/first-upgrade/TutorialPracticeHand.png) için 2 P öde. Salon istifinden bir zarf al. **E**’yi bırakıp tekrar basarak [ikinci zarfı](../../production/qa/evidence/first-upgrade/TutorialPracticeOneInHand.png) al. İkisini birlikte Gişe 2’ye taşı ve sırayla işle.
+10. Satışlardan 3 P biriktirince aynı bölümden [Parmak tekniği](../../production/qa/evidence/first-upgrade/TutorialPracticeGrab.png) al. Artık elinde iki boş yer varsa tek çekişte iki zarf alırsın.
+11. Çantayı, elini ve tepsiyi boşalt. Masadaki başlangıç destesi tek tek alınır. [Salon istifinden](../../production/qa/evidence/first-upgrade/TutorialPracticeLobby.png) tek seferde iki zarf alıp Gişe 2’deki tepsiye bırak. İlkini ısıt ve pulunu ayır. Tepsiye bakıp **E** ile [ikinci zarfı](../../production/qa/evidence/first-upgrade/TutorialPracticeParked.png) al ve aynı işlemi tekrarla. Gişe 1’de iki pulu birlikte sat. Ödemeyi onayladığında [öğretici biter](../../production/qa/evidence/first-upgrade/TutorialPracticeDone.png).
 
-Defteri kapattıysan Tab ile Memurun not defterine dön. İstediğin başka bir geliştirmeyi de seçebilirsin. [Kampanya öğreticisi](PostOffice/Content/Python/FollowGuide.py) ilk başarılı satın almada biter. Kaydı yükleyince ilk ödeme, defter ve geliştirme bilgileri hangi adımda kaldığını belirler.
+[Kampanya öğreticisi](PostOffice/Content/Python/FollowGuide.py) aldığın geliştirmeleri atlar. Başka bir şey satın almak serbesttir. Sağ tıkla teklifi iptal edersen iki pul da çantanda kalır. İkinci zarf tepsideyken veya satış öncesinde kayıt alıp kaldığın yerden devam edebilirsin.
+
+[Unreal denemesi](PostOffice/Content/Python/TutorialPracticeTest.py) için kampanya komutuna `-ShiftTest -TutorialPracticeTest -RenderOffscreen` eklenir. Kayıttan dönüşü sınamak için ilk çalıştırmada `-ParkPair`, ikincisinde onun yerine `-RestoreCampaign` kullanılır. Deneme kendi TutorialPracticeTest.json dosyasına yazar.
 
 Defterde her beceri, ekipman ve makinenin sıradaki kademesini ilk odada satın alabilirsin. Bakiyen yazan ücrete yetiyorsa işlem gerçekleşir. Oyun anahtar için para ayırmaz. Satın aldığın makineyi çalıştırmak için uygun bağlantıları ve oda gücünü kontrol et.
+
+**Oda anahtarları**
+
+Tab menüsündeki anahtar sayfası önceki odanın tablodaki ve kayıp pullarını ayrı gösterir. 01–03 için 25, 04–13 için 30 il pulu sonuçlanınca ücretsiz anahtarı alabilirsin. Asılan baskı veya kontrolsüz satışla kalıcı kayıp bir kez sayılır. Örneğin 24 asılı baskı ve 1 kayıp ilk kapıyı açar. Son baskı çekmecede veya elindeyse onu da tabloya yerleştir. Yedi Harika ve salon pulları sayılmaz. Eski açık kapılar açık kalır.
+
+Peron kepengi için hikâye adımlarına ek olarak 14’ten alınan en az bir zarfın pulunu ayır. Zarfın elde, robotta, tepside veya henüz ayrılmadan bir makinede beklemesi yetmez.
 
 İçindekiler sayfasındaki sekiz aşama sıradaki yatırımı önerir. Örneğin ilk otomatik hat için 66 P, ilk satış robotu için 38 P gerekir. İlk dolu kaseti Gişe 1’e kendin götürebilirsin. İleride birden fazla hattı hızlandırmadan önce önceki odaların panolarını kontrol et. Düşük güçlü bir hattı geçici olarak durdurabilirsin.
 
 Kişisel becerilerin ikinci sayfasındaki Satış Ustalığı 15, 360 ve 900 P karşılığında normal pul satışlarına sırasıyla %5, %10 ve %15 prim verir. Gişe, satış robotu ve merkez aynı hesabı kullanır. Ustalık primi kombo yüzdesine eklenir. Sipariş çarpanları aynı kalır. Anahtarlar ücretsizdir.
 
-[Ekonomi rotası](PostOffice/Content/Python/EconomyPlan.json) her aşamada hedeflenen süreyi, satış hızını ve alım sırasını içerir. [Bütçe hesabı](PostOffice/Content/Python/EconomyPlan.py) tutarları doğrudan fiyat tablolarından okur. [Hızlandırılmış deneme](PostOffice/Content/Python/CampaignEconomy.py) üretim, şarj, taşıma ve ödeme işlemlerini çalıştırır. El işi, yerleştirme, keşif ve final sürelerini tahmin eder. Content/Python klasöründe motorun Python yorumlayıcısıyla `python -B CampaignEconomy.py normal three four` komutu iki, üç ve dört hatlı rotaları karşılaştırır.
+[Ekonomi rotası](PostOffice/Content/Python/EconomyPlan.json) aşamalara göre örnek satış adedini ve alım sırasını içerir. Kampanyanın sabit süre hedefi yoktur. [Bütçe hesabı](PostOffice/Content/Python/EconomyPlan.py) tutarları doğrudan fiyat tablolarından okur. [Hızlandırılmış deneme](PostOffice/Content/Python/CampaignEconomy.py) üretim, şarj, taşıma ve ödeme işlemlerini çalıştırır. El işi, yerleştirme, keşif ve final sürelerini tahmin eder. Content/Python klasöründe motorun Python yorumlayıcısıyla `python -B CampaignEconomy.py normal three four` komutu iki, üç ve dört hatlı rotaları karşılaştırır.
 
 | Kontrol | İşlev |
 |---|---|
@@ -102,7 +134,9 @@ Yerde her çıkışa 12 zarf sığar. Defterdeki çıkış sepetleri her iki ç�
 Çıkış dolunca üretim bekler. Kısmi kaseti mühürleyebilir ve yakınındayken alabilirsin. Satış robotu yalnızca Gişe 1’e vardığında ödeme alır. Siparişe ayrılan pullar normal satışa girmez. Aşırı yükte makineleri durdur, yükü azalt ve şalteri kaldır. Şebeke kesintisinde elektrik kendiliğinden geri gelir.
 
 **Kayıt ve test**  
-Oyun ilk açılışta yeni bir vardiya oluşturur. Sonraki açılışta yerel `PostOffice/Saved/PostOffice/Vardiya.json` kaydından devam eder. İşlem bitince otomatik kayıt yapılır. Kapatmadan önce elindeki zarfı işle veya geri koy, sonra Tab menüsünden Kaydet’i seç. Açık satış, eldeki zarf ve yarım pul sökme hareketi kayıt noktası oluşturmaz. Sadece duraklatma ekranı işletmeyi durdurur. Para ve süre değerleri deneme amaçlıdır. 4–5 saatlik hedef gerçek zamanlı tam turla henüz doğrulanmadı.
+Oyun sonraki açılışta yerel `PostOffice/Saved/PostOffice/Vardiya.json` kaydından devam eder. Ayrı deneme profilleri kendi kayıtlarını kullanır. **Esc** ile duraklatıp son kayıt saatine bakabilir, **Kaydet** veya **Kaydet ve çık** seçebilirsin. Kayıt için devam eden işlemi tamamla veya iptal et. Beklemen gerekirse sebebi menüde görünür. Kayıt başarısız olursa oyun kapanmaz. Dosya erişimini ve boş alanı kontrol edip yeniden dene. Tab menüsünde de Kaydet bulunur. Yalnızca duraklatma ekranı işletmeyi durdurur.
+
+[Unreal kayıt denemesi](PostOffice/Content/Python/SaveMenuTest.py) için kampanya komutuna `-ShiftTest -SaveMenuTest -RenderOffscreen` ekle. İlk çalışma geçici yazma hatasını sınar ve kayıt başarılı olduğunda menüden çıkar. Aynı komuta `-RestoreCampaign` ekleyerek bakiye, kapı ve koleksiyon sayılarının yüklendiğini doğrula. Deneme yalnızca `SaveMenuTest.json` profiline yazar.
 
 [Oyun içi örnekler](../../production/qa/evidence/campaign/) otomatik denemelerden alınmıştır. Test kaydı `Automation.json` ayrıdır. İleri aşamaları doğrulamak için test parası, örnek pul setleri ve konum geçişleri kullanılır. [Geliştirmeler ve fiyatlar](PostOffice/Content/Python/CampaignData.json), [siparişler](PostOffice/Content/Python/CounterTrade.json) ve [yerleşim](PostOffice/Content/Python/FloorPlan.json) veriden okunur. 
 

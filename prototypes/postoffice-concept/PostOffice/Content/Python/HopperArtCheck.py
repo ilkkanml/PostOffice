@@ -7,6 +7,7 @@ from unittest.mock import patch
 from FloorPlan import Frame, defaults, point
 from CampaignStore import CONFIG
 import HopperArt as H
+import MailTray as Tray
 
 
 class Actor:
@@ -37,6 +38,8 @@ class HopperCheck(TestCase):
         modules['unreal'].TextRenderComponent=object
         H.mesh.cache_clear()
         self.addCleanup(H.mesh.cache_clear)
+        Tray.mesh.cache_clear()
+        self.addCleanup(Tray.mesh.cache_clear)
         fake=patch.dict('sys.modules',modules)
         fake.start()
         self.addCleanup(fake.stop)
@@ -116,7 +119,7 @@ class HopperCheck(TestCase):
                flying=False,sale=S(busy=False),ui=True,till=S(count=1,capacity=30),
                hand_prints=[object()])
         self.c=S(g=game,level={'bag':6,'sorter':0,'checker':0}.get,
-                 value={'tray':3,'bag':30}.get,pool=pool,day_paused=False,
+                 value={'tray':4,'bag':30}.get,pool=pool,day_paused=False,
                  page=None,trade=S(data=d),factory=self.plant)
         return CounterArt(self.c)
 
@@ -140,15 +143,17 @@ class HopperCheck(TestCase):
         self.plant.data['carry']={'warm':[]}
         for kind in ('warm','paper'):
             heights=[]
-            for n in (8,9,20,30):
+            for n in (1,8,9,20,30,40):
                 self.plant.data['carry']['warm']=[300]*n if kind=='warm' else []
                 self.plant.carry=lambda:(kind,n)
                 view._load(self.c)
                 models=[a.mesh.name for a in self.slots.values() if a.visible]
                 self.assertEqual(any(m.endswith('StampSlip') for m in models),kind=='warm')
-                base=self.slots['extra',579]
-                heights.append(base.scale[-1])
-                self.assertLessEqual(view.visibility[575],600)
+                self.assertTrue(self.slots['extra',575].mesh.name.endswith('Cradle'))
+                self.assertEqual(sum(int(m.split('SM_Mail')[1]) for m in models if 'SM_Mail' in m),n-1)
+                first=next(a for a in self.slots.values() if a.visible and a.mesh.name.endswith('Cube'))
+                heights.append(first.pose[0][-1])
+                self.assertLessEqual(view.visibility[575],582)
             self.assertEqual(sorted(set(heights)),heights)
 
     def test_small_scanner_displays_two_separate_stacks_with_no_stale_face(self):

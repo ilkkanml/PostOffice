@@ -80,6 +80,47 @@ class Prints(unittest.TestCase):
         self.assertEqual(self.trade.settle(self,ticket),1)
         self.assertEqual(self.trade.settle(self,ticket),0)
         self.assertEqual((self.money,P.pending(self)),(1,0))
+        self.assertFalse(P.lost(self))
+
+    def test_only_completed_unchecked_sales_record_losses(self):
+        self.g.active=0
+        self.g.bag.update([2,4])
+        self.g.stock.unchecked.add(4)
+        quote=self.trade.receipt(self)
+        self.assertFalse(P.lost(self))
+        self.g.active=1
+        self.assertFalse(self.trade.settle(self,quote))
+        self.assertFalse(P.lost(self))
+        self.g.active=0
+        self.assertEqual(self.trade.settle(self,quote),2)
+        self.reload()
+        self.assertEqual(P.lost(self),{4})
+        self.trade.sold(self,[6,0])
+        self.assertEqual(P.lost(self),{4,6})
+        self.assertFalse(self.album or P.discovered(self) or P.complete(self))
+
+    def test_old_save_reconstructs_only_absent_province_stamps(self):
+        t=self.trade.data
+        t.pop('lostProvince',None)
+        self.g.stock.positions={i:() for i in range(21,FIRST_WONDER)}
+        self.g.bag.update([4])
+        self.hands=NS(desk=[[1,0,2,0,5]])
+        self.g.stock.unchecked.add(6)
+        t['queue']=[7]
+        t['out']={'1:0':[{'raw':[8]}]}
+        t['transit']={'1':{'raw':[9]}}
+        t['raw']=[10]
+        t['prints']=dict(alarms={'desk':[[11,'case']]},outlet={},drawers={'1:0':[12]},held=[13])
+        self.album.add(14)
+        self.factory.data['carry']['warm']=[15]
+        self.factory.data['lines']={'1:0':dict(hopper=[16],warm=[17],ready=[18],cart=[dict(load=[19])])}
+        P.restore_losses(self)
+        self.assertEqual(P.lost(self),{20})
+        self.reload()
+        self.g.stock.positions.clear()
+        P.restore_losses(self)
+        self.assertEqual(P.lost(self),{20})
+        self.assertEqual(self.album,{14})
 
     def test_only_a_complete_display_unlocks_the_purchase(self):
         for s in range(4,9):
@@ -139,6 +180,59 @@ class Prints(unittest.TestCase):
         self.assertFalse(self.trade.deliver(self,boxes,True))
         self.assertEqual(self.trade.data['sold'],257)
         self.assertEqual(P.held(self),[4])
+
+    def test_manual_alarm_is_local_even_across_reload(self):
+        from PortActions import _input
+        first,second='1:0','2:0'
+        self.levels['sorter']=0
+        self.g.bag.update([4,0])
+        _input(self,NS(unit='checker',origin=first),True)
+        self.trade.tick(self,1.)
+        self.assertEqual(P.alarm(self,first),4)
+        self.assertEqual(self.trade.data['queue'],[0])
+        self.reload()
+        self.g.active=2
+        self.g.bag.update([1,5,2])
+        _input(self,NS(unit='checker',origin=second),True)
+        self.assertFalse(self.g.bag)
+        self.trade.tick(self,.5)
+        self.reload()
+        self.trade.tick(self,1.5)
+        self.assertEqual((P.alarm(self,first),P.alarm(self,second)),(4,5))
+        self.assertTrue(self.trade.checking(first))
+        self.assertTrue(self.trade.checking(second))
+        self.trade._sort_one(self,second)
+        self.assertEqual(self.trade._pool(second),[0,1,0,0])
+        self.assertEqual(P.take(self,second),[5])
+        self.trade.tick(self,1.)
+        self.trade._sort_one(self,second)
+        self.assertFalse(self.trade.checking(second))
+        self.assertEqual(self.trade._pool(second),[0,1,1,0])
+        self.assertEqual(P.take(self,first),[4])
+        self.trade.tick(self,1.)
+        self.trade._sort_one(self,first)
+        self.assertFalse(self.trade.checking(first))
+        self.assertEqual(self.trade._pool(first),[1,0,0,0])
+        self.assertEqual(P.held(self),[5,4])
+        self.assertEqual([self.trade.pending(k) for k in (first,second)],[1,1])
+
+    def test_legacy_queue_retains_progress_and_uses_only_local_power(self):
+        self.levels['sorter']=-1
+        self.trade.data.update(counter='1:0',queue=[0],carried=.75)
+        self.reload()
+        self.g.bag.update([2])
+        self.trade._inspect_bag(self,'desk')
+        self.g.night.events.active=1
+        self.day_paused=True
+        self.trade.tick(self,1.)
+        self.assertEqual(self.trade._pool('desk'),[0,0,1,0])
+        self.assertEqual(self.trade._pool('1:0'),[0,0,0,0])
+        self.assertEqual(self.trade.data['carried'],.75)
+        self.day_paused=False
+        self.g.night.events.active=0
+        self.trade.tick(self,.25)
+        self.assertEqual(self.trade._pool('1:0'),[1,0,0,0])
+        self.assertFalse(self.trade.checking('desk'))
 
     def test_only_discovery_line_stops_before_the_next_letter(self):
         self.levels['checker']=4

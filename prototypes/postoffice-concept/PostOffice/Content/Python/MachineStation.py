@@ -6,7 +6,7 @@ import PneumaticDesk as Pipes
 import ShiftPress as Press
 from PlantAccess import level
 from CampaignStore import CONFIG
-from CounterTrade import MOTIFS, CONFIG as TRADE, _group
+from CounterTrade import MOTIFS, CONFIG as TRADE, _group, inspection
 
 DESK={'checker':(518,Press.STATION_Y,83),'sorter':(455,Press.STATION_Y,80),'mill':Press.MOUTH}
 HEIGHT={'heater':92,'separator':90,'mill':94,'checker':85,'sorter':65,'case':67}
@@ -200,33 +200,29 @@ class Stations:
             self.lines+=(f"O   Çıkıştan {q[0]['n']} pul al",)
         if part=='sorter':
             return self.sort(c,k,buttons)
-        local=d.get('counter','desk')==k
+        work=inspection(d,k)
         if k!='desk':
             if 'M' in buttons:
                 c.factory.toggle_raw(k)
             skip=c.factory.data['lines'][k]['raw']
             self.lines+=('M   Hat kontrolünü aç' if skip else 'M   Kontrolü atla  ·  İl pulu kaybı riski',)
-        waiting=d['waiting'] or d['queue']
         tier=level(c,k,'sorter')
         # Before automatic sorters are installed the floor checker has a hand drawer.
         raw=sum(c.g.bag.values()) or sum(len(b['raw']) for b in t._carrying())
         if k!='desk' and 0<=tier<3:
             held=t._carrying()
             checked=any(sum(b['plain'])+sum(b.get('released',())) for b in held)
-            if (local and d['waiting']) or (not raw and (sum(t._pool(k)) or checked)):
+            if work['waiting'] or (not raw and (sum(t._pool(k)) or checked)):
                 return self.sort(c,k,buttons)
         if tier<0 and sum(t._pool(k)):
             if 'X' in buttons:
                 t._transfer(c,place=k)
                 return ''
             self.lines+=('X   Kontrol edilen pulları mühürle',)
-        if waiting:
-            if not local:
-                other=d.get('counter','desk')
-                return 'Kontrol bekliyor  /  '+('Gişe 2' if other=='desk' else other)
-            if d['waiting']:
-                return 'Tasnif çekmecesi  /  Pulu elle ayır'
-            return f"Kontrol sürüyor  /  {len(d['queue'])} pul"
+        if work['waiting']:
+            return 'Tasnif çekmecesi  /  Pulu elle ayır'
+        if work['queue']:
+            return f"Kontrol sürüyor  /  {len(work['queue'])} pul"
         if 'E' in buttons:
             t._inspect_bag(c,k)
         return f'E   /   Kontrol et  ·  {raw} pul' if raw else 'Kontrol  /  Çanta boş'
@@ -235,12 +231,12 @@ class Stations:
         t=c.trade
         d=t.data
         tray=t._pool(k)
-        here=d.get('counter','desk')==k
-        if here and d['waiting']:
-            motif=MOTIFS[d['waiting'][0]]
+        waiting=inspection(d,k)['waiting']
+        if waiting:
+            motif=MOTIFS[waiting[0]]
             if 'E' in buttons:
                 t._sort_one(c,k)
-            return f"E   /   {motif} pulunu ayır  ·  {len(d['waiting'])} bekliyor"
+            return f"E   /   {motif} pulunu ayır  ·  {len(waiting)} bekliyor"
         incoming=sum(sum(b['plain'])+sum(b.get('released',())) for b in t._carrying())
         if incoming and k!='till' and sum(tray)<TRADE['buffer'][level(c,k,'sorter')]:
             if 'O' in buttons or (not sum(tray) and 'E' in buttons):

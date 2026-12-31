@@ -61,14 +61,14 @@ def warning(c,item):
 
 
 def budget():
-    """Replay planned volume using live costs, carrying hundredths between stages."""
+    """Check sample volumes and live costs, carrying hundredths between stages."""
     balance=carry=mastery=0
     for index,(stage,actions) in enumerate(zip(STAGES,ROUTE)):
         if index==0:
             # Historical first till, hand-carried cassette and first robot payment.
             revenue=PLAN['opening']['cash']
         else:
-            count=stage['minutes']*stage['soldPerMinute']
+            count=stage['sampleSold']
             revenue,carry=divmod(carry+count*UNIT_PRICE*(100+stage['combo']+mastery),100)
         cost=sum(price for _,_,_,price in actions)
         balance+=revenue-cost

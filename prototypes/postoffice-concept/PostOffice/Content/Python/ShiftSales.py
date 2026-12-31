@@ -4,6 +4,7 @@
 """Service window 1. The mechanical till presents a quote before taking payment."""
 import math
 from ShiftPress import ease
+import FollowGuide
 from ShiftRoute import put, show
 from ShiftTill import Till, CAPACITY
 from ShiftTillArt import Motion, TRAY
@@ -114,6 +115,8 @@ class Sales:
             if self.armed and 'E' in buttons:
                 if self.ticket:
                     self.paid=c.trade.settle(c,self.ticket)
+                    if self.paid:
+                        FollowGuide.paid(c,self.ticket)
                     t.cancel()
                     self.ticket=None
                     if not self.paid:

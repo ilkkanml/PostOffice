@@ -83,7 +83,7 @@ class Ledger:
             g.shift_home.draw(c,self.hover)
         if c.page=='selection' and g.ui:
             PortMenu.draw(self)
-        elif c.page and c.page!='home' and g.ui and not is_book(c.page):
+        elif c.page and c.page not in ('home','postbox') and g.ui and not is_book(c.page):
             title,rows=c.rows()
             p=c.cursor=min(c.cursor,max(0,len(rows)-1))
             x,w,start=desk(c,len(rows))
@@ -96,8 +96,11 @@ class Ledger:
             self.text(1,title,x,6.25,w-1,1.22)
             for j,(label,fn) in enumerate(rows[start:start+8]):
                 z=4.41-j*1.42
-                active=start+j==p
-                if self.hover==('desk',start+j):
+                inactive=c.page=='pause' and fn is None
+                if inactive and label in ('Kaydet','Kaydet ve çık'):
+                    label+='   /   Beklemede'
+                active=start+j==p and not inactive
+                if not inactive and self.hover==('desk',start+j):
                     self.rect(8,x,z-.61,w-.85,.06,'brass',18.5)
                 if active:
                     self.rect(6,x,z,w-.68,1.34,'teal')
